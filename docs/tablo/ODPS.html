@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODPS tablosu: Yatırma işlemleri: çek, nakit, kredi kartı veya senedin bankaya verilmesi | SAP Business One</title>
+<meta name="description" content="SAP Business One ODPS tablosu: Yatırma işlemleri: çek, nakit, kredi kartı veya senedin bankaya verilmesi. 28 alanın Türkçe açıklaması ve tipi: DeposId, DeposNum, DeposType, DeposDate, TaxDate, BanckAcct.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODPS.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODPS", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODPS.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>ODPS</code> tablosu</h1>
+<p>Yatırma işlemleri: çek, nakit, kredi kartı veya senedin bankaya verilmesi. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DeposId</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DeposId</code></td><td>Yatırma belgesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>DeposNum</code></td><td>Yatırma belgesinin numarası</td><td>int</td></tr>
+<tr><td><code>DeposType</code></td><td>Yatırılan ödeme aracı (K: Çek, C: Nakit, V: Kredi kartı, B: Senet) *</td><td>char (1)</td></tr>
+<tr><td><code>DeposDate</code></td><td>Yatırma tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>BanckAcct</code></td><td>Banka hesabı (ana hesap)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AllocAcct</code></td><td>Kaynak hesap (kasa veya çek hesabı)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DeposCurr</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Belge kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LocTotal</code></td><td>Toplam (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Toplam (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Toplam (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comission</code></td><td>Banka komisyonu</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ComissAct</code></td><td>Komisyon hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ComissDate</code></td><td>Komisyon tarihi</td><td>datetime</td></tr>
+<tr><td><code>VatTotal</code></td><td>Komisyonun KDV&#x27;si</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpsBank</code></td><td>Bankanın adı</td><td>nvarchar (30)</td></tr>
+<tr><td><code>DpostorNam</code></td><td>Yatıran kişi</td><td>nvarchar (30)</td></tr>
+<tr><td><code>ChkType</code></td><td>Çek türü</td><td>char (1)</td></tr>
+<tr><td><code>Canceled</code></td><td>İptal edildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CnclDps</code></td><td>İptal eden belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>TransAbs</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>Memo</code></td><td>Açıklama</td><td>nvarchar (250)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>BanckAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BanckAcct = AcctCode</td></tr>
+<tr><td><code>AllocAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AllocAcct = AcctCode</td></tr>
+<tr><td><code>ComissAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>ComissAct = AcctCode</td></tr>
+<tr><td><code>TransAbs</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransAbs = TransId</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OCHH.html"><code>OCHH</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="DPS1.html"><code>DPS1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#odps">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

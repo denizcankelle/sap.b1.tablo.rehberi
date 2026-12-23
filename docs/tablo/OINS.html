@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OINS tablosu: Müşteri ekipman kartları (satılan seri numaralı ürünler) | SAP Business One</title>
+<meta name="description" content="SAP Business One OINS tablosu: Müşteri ekipman kartları (satılan seri numaralı ürünler). 30 alanın Türkçe açıklaması ve tipi: insID, status, customer, custmrName, contactCod, directCsmr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINS.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OINS", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINS.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m12">Servis</a></nav>
+<h1><code>OINS</code> tablosu</h1>
+<p>Müşteri ekipman kartları (satılan seri numaralı ürünler). SAP Business One veritabanında, Servis modülünde yer alır.</p>
+<p>Birincil anahtar: <code>insID</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>insID</code></td><td>Ekipman kartı numarası</td><td>int</td></tr>
+<tr><td><code>status</code></td><td>Durum (A: Etkin, R: İade, T: Sonlandı, L: Ödünç, I: Onarımda)</td><td>char (1)</td></tr>
+<tr><td><code>customer</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>custmrName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>contactCod</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>directCsmr</code></td><td>Ürünü doğrudan alan muhatap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>itemCode</code></td><td>Kalem kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>itemName</code></td><td>Kalem adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>itemGroup</code></td><td>Kalem grubu</td><td>smallint</td></tr>
+<tr><td><code>manufSN</code></td><td>Üreticinin seri numarası</td><td>nvarchar (36)</td></tr>
+<tr><td><code>internalSN</code></td><td>Seri numarası</td><td>nvarchar (36)</td></tr>
+<tr><td><code>wrrntyStrt</code></td><td>Garanti başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>wrrntyEnd</code></td><td>Garanti bitişi</td><td>datetime</td></tr>
+<tr><td><code>delivery</code></td><td>Teslimatın iç numarası</td><td>int</td></tr>
+<tr><td><code>deliveryNo</code></td><td>Teslimat numarası</td><td>int</td></tr>
+<tr><td><code>dlvryDate</code></td><td>Teslim tarihi</td><td>datetime</td></tr>
+<tr><td><code>invoice</code></td><td>Faturanın iç numarası</td><td>int</td></tr>
+<tr><td><code>invoiceNum</code></td><td>Fatura numarası</td><td>int</td></tr>
+<tr><td><code>contract</code></td><td>Servis sözleşmesi numarası</td><td>int</td></tr>
+<tr><td><code>cntrctStrt</code></td><td>Sözleşme başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>cntrctEnd</code></td><td>Sözleşme bitişi</td><td>datetime</td></tr>
+<tr><td><code>replcIns</code></td><td>Bu kartın yerine geçtiği eski kart</td><td>int</td></tr>
+<tr><td><code>repByIns</code></td><td>Bu kartın yerine geçen yeni kart</td><td>int</td></tr>
+<tr><td><code>technician</code></td><td>Varsayılan teknisyen</td><td>int</td></tr>
+<tr><td><code>territory</code></td><td>Bölge</td><td>int</td></tr>
+<tr><td><code>city</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>instLction</code></td><td>Kurulum yeri</td><td>nvarchar (254)</td></tr>
+<tr><td><code>createDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>updateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>customer</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>customer = CardCode</td></tr>
+<tr><td><code>itemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>itemCode = ItemCode</td></tr>
+<tr><td><code>delivery</code></td><td><a href="ODLN.html"><code>ODLN</code></a></td><td>delivery = DocEntry</td></tr>
+<tr><td><code>invoice</code></td><td><a href="OINV.html"><code>OINV</code></a></td><td>invoice = DocEntry</td></tr>
+<tr><td><code>replcIns</code></td><td><a href="OINS.html"><code>OINS</code></a></td><td>replcIns = insID</td></tr>
+<tr><td><code>technician</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>technician = empID</td></tr>
+<tr><td><code>territory</code></td><td><a href="OTER.html"><code>OTER</code></a></td><td>territory = territryID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OSCL.html"><code>OSCL</code></a>, <a href="CTR1.html"><code>CTR1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/13-servis.md#oins">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

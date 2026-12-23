@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OINC tablosu: Stok sayım belgesi başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One OINC tablosu: Stok sayım belgesi başlığı. 17 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, CountDate, Time, CountType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINC.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OINC", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINC.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OINC</code> tablosu</h1>
+<p>Stok sayım belgesi başlığı. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p class="not">Sayım belgesi stoku değiştirmez. Fark, sayımdan oluşturulan <code>OIQR</code> belgesiyle kayda alınır.</p>
+<p>Birincil anahtar: <code>DocEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>CountDate</code></td><td>Sayım tarihi</td><td>datetime</td></tr>
+<tr><td><code>Time</code></td><td>Sayım saati</td><td>int</td></tr>
+<tr><td><code>CountType</code></td><td>Sayım türü (tek veya çok sayan)</td><td>char (1)</td></tr>
+<tr><td><code>Taker1Type</code></td><td>1. sayanın türü (kullanıcı veya çalışan)</td><td>int</td></tr>
+<tr><td><code>Taker1Id</code></td><td>1. sayanın numarası</td><td>int</td></tr>
+<tr><td><code>Taker2Type</code></td><td>2. sayanın türü</td><td>int</td></tr>
+<tr><td><code>Taker2Id</code></td><td>2. sayanın numarası</td><td>int</td></tr>
+<tr><td><code>Status</code></td><td>Belge durumu (O: Açık, C: Kapalı)</td><td>char (1)</td></tr>
+<tr><td><code>Remarks</code></td><td>Açıklama</td><td>ntext</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OIBQ.html"><code>OIBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="INC2.html"><code>INC2</code></a>, <a href="INC3.html"><code>INC3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oinc">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITR tablosu: İç mutabakat (kapatma) başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One OITR tablosu: İç mutabakat (kapatma) başlığı. 15 alanın Türkçe açıklaması ve tipi: ReconNum, IsCard, ReconType, ReconDate, Total, ReconCurr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m0">Finans ve Muhasebe</a></nav>
+<h1><code>OITR</code> tablosu</h1>
+<p>İç mutabakat (kapatma) başlığı. SAP Business One veritabanında, Finans ve Muhasebe modülünde yer alır.</p>
+<p class="not">Hangi ödemenin hangi faturayı kapattığını gösteren kayıttır. Geçmiş bir tarihteki açık kalemler bu tablo ve <code>ITR1</code> ile hesaplanır.</p>
+<p>Birincil anahtar: <code>ReconNum</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ReconNum</code></td><td>Mutabakat numarası</td><td>int</td></tr>
+<tr><td><code>IsCard</code></td><td>Muhatap mı, hesap mı (C: Muhatap, A: Ana hesap)</td><td>char (1)</td></tr>
+<tr><td><code>ReconType</code></td><td>Mutabakat türü (0: Elle, 1: Otomatik, 2: Yarı otomatik, 3: Ödeme, 4: Alacak dekontu, 5: Ters kayıt, 6: Sıfır değer, 7: İptal, 8: Poliçe/senet, 9: Yatırma, 10: Banka ekstresi)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ReconDate</code></td><td>Mutabakat tarihi</td><td>datetime</td></tr>
+<tr><td><code>Total</code></td><td>Mutabakat toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReconCurr</code></td><td>Mutabakat para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Canceled</code></td><td>İptal edildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CancelAbs</code></td><td>İptal eden veya edilen mutabakatın numarası</td><td>int</td></tr>
+<tr><td><code>IsSystem</code></td><td>Sistem mi oluşturdu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>InitObjTyp</code></td><td>Mutabakatı başlatan belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>InitObjAbs</code></td><td>Mutabakatı başlatan belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>ReconJEId</code></td><td>Kur veya fark fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ReconCurr</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>ReconCurr = CurrCode</td></tr>
+<tr><td><code>CancelAbs</code></td><td><a href="OITR.html"><code>OITR</code></a></td><td>CancelAbs = ReconNum</td></tr>
+<tr><td><code>ReconJEId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>ReconJEId = TransId</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ITR1.html"><code>ITR1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#oitr">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

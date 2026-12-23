@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPM2 tablosu: Ödemenin kapattığı belgeler | SAP Business One</title>
+<meta name="description" content="SAP Business One VPM2 tablosu: Ödemenin kapattığı belgeler. 14 alanın Türkçe açıklaması ve tipi: DocNum, InvoiceId, DocEntry, InvType, DocLine, InstId.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/VPM2.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "VPM2", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/VPM2.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>VPM2</code> tablosu</h1>
+<p>Ödemenin kapattığı belgeler. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td>Ödemenin iç numarası (<code>OVPM.DocEntry</code>)</td><td>int</td></tr>
+<tr><td><code>InvoiceId</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Kapatılan belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>InvType</code></td><td>Kapatılan belgenin nesne türü (18: Satıcı faturası, 19: Satıcı alacak dekontu, 204: Avans faturası, 30: Muhasebe fişi gibi)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocLine</code></td><td>Kapatılan muhasebe fişinin satır numarası</td><td>int</td></tr>
+<tr><td><code>InstId</code></td><td>Taksit numarası</td><td>smallint</td></tr>
+<tr><td><code>SumApplied</code></td><td>Kapatılan tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AppliedFC</code></td><td>Kapatılan tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AppliedSys</code></td><td>Kapatılan tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>vatApplied</code></td><td>Kapatılan KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Dcount</code></td><td>Vade indirimi oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DcntSum</code></td><td>Vade indirimi tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtAppld</code></td><td>Uygulanan stopaj</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTransId</code></td><td>Kapatılan belgenin muhasebe fişi</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td><a href="OVPM.html"><code>OVPM</code></a></td><td>DocNum = DocEntry</td></tr>
+<tr><td><code>DocEntry</code></td><td><a href="OPCH.html"><code>OPCH</code></a></td><td>DocEntry = DocEntry, InvType = 18</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#vpm2">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

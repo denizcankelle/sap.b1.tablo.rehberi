@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWHS tablosu: Depolar | SAP Business One</title>
+<meta name="description" content="SAP Business One OWHS tablosu: Depolar. 23 alanın Türkçe açıklaması ve tipi: WhsCode, WhsName, Location, Inactive, DropShip, Nettable.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWHS.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OWHS", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWHS.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OWHS</code> tablosu</h1>
+<p>Depolar. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p>Birincil anahtar: <code>WhsCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>WhsCode</code></td><td>Depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WhsName</code></td><td>Depo adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Location</code></td><td>Yer (lokasyon) numarası</td><td>int</td></tr>
+<tr><td><code>Inactive</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>DropShip</code></td><td>Doğrudan teslimat deposu mu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Nettable</code></td><td>MRP ihtiyaç hesabında kullanılsın mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>BinActivat</code></td><td>Raf yönetimi açık mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>DftBinAbs</code></td><td>Varsayılan raf yerinin iç numarası</td><td>int</td></tr>
+<tr><td><code>Locked</code></td><td>Kilitli mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Street</code></td><td>Sokak, cadde</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Block</code></td><td>Mahalle</td><td>nvarchar (100)</td></tr>
+<tr><td><code>City</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>County</code></td><td>İlçe</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ZipCode</code></td><td>Posta kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>State</code></td><td>İl veya eyalet kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BPLid</code></td><td>Şube numarası</td><td>int</td></tr>
+<tr><td><code>BalInvntAc</code></td><td>Stok hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SaleCostAc</code></td><td>Satılan malın maliyeti hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TransferAc</code></td><td>Dağıtım hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevenuesAc</code></td><td>Gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpensesAc</code></td><td>Gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Location</code></td><td><a href="OLCT.html"><code>OLCT</code></a></td><td>Location = Code</td></tr>
+<tr><td><code>DftBinAbs</code></td><td><a href="OBIN.html"><code>OBIN</code></a></td><td>DftBinAbs = AbsEntry</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>BPLid</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLid = BPLId</td></tr>
+<tr><td><code>BalInvntAc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalInvntAc = AcctCode</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OGAR.html"><code>OGAR</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT19.html"><code>QUT19</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR19.html"><code>RDR19</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN19.html"><code>DLN19</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR19.html"><code>RRR19</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN19.html"><code>RDN19</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI19.html"><code>DPI19</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN19.html"><code>RIN19</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ19.html"><code>PRQ19</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT19.html"><code>PQT19</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN19.html"><code>PDN19</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR19.html"><code>PRR19</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO19.html"><code>DPO19</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="ITW1.html"><code>ITW1</code></a>, <a href="OINM.html"><code>OINM</code></a>, <a href="OIVL.html"><code>OIVL</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="OITL.html"><code>OITL</code></a>, <a href="OBTQ.html"><code>OBTQ</code></a>, <a href="OBTW.html"><code>OBTW</code></a>, <a href="OSRQ.html"><code>OSRQ</code></a>, <a href="OIBT.html"><code>OIBT</code></a>, <a href="OSRI.html"><code>OSRI</code></a>, <a href="OBIN.html"><code>OBIN</code></a>, <a href="OIBQ.html"><code>OIBQ</code></a>, <a href="OBBQ.html"><code>OBBQ</code></a>, <a href="OSBQ.html"><code>OSBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="INC3.html"><code>INC3</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="MRV1.html"><code>MRV1</code></a>, <a href="OCCS.html"><code>OCCS</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN19.html"><code>IGN19</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR19.html"><code>WTR19</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ19.html"><code>WTQ19</code></a>, <a href="OAT2.html"><code>OAT2</code></a>, <a href="OITT.html"><code>OITT</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="WOR1.html"><code>WOR1</code></a>, <a href="ORSC.html"><code>ORSC</code></a>, <a href="RSC1.html"><code>RSC1</code></a>, <a href="ORCJ.html"><code>ORCJ</code></a>, <a href="WKO1.html"><code>WKO1</code></a>, <a href="MSN1.html"><code>MSN1</code></a>, <a href="MSN3.html"><code>MSN3</code></a>, <a href="ORCM.html"><code>ORCM</code></a>, <a href="FCT1.html"><code>FCT1</code></a>, <a href="IPF1.html"><code>IPF1</code></a>, <a href="OADM.html"><code>OADM</code></a>, <a href="OBPL.html"><code>OBPL</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF19.html"><code>DRF19</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#owhs">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

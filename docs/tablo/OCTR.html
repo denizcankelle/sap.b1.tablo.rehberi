@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCTR tablosu: Servis sözleşmeleri | SAP Business One</title>
+<meta name="description" content="SAP Business One OCTR tablosu: Servis sözleşmeleri. 23 alanın Türkçe açıklaması ve tipi: ContractID, CstmrCode, CstmrName, CntctCode, Status, CntrcType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCTR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCTR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCTR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m12">Servis</a></nav>
+<h1><code>OCTR</code> tablosu</h1>
+<p>Servis sözleşmeleri. SAP Business One veritabanında, Servis modülünde yer alır.</p>
+<p>Birincil anahtar: <code>ContractID</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ContractID</code></td><td>Sözleşme numarası</td><td>int</td></tr>
+<tr><td><code>CstmrCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CstmrName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>Status</code></td><td>Durum (A: Onaylı, F: Beklemede, D: Taslak, T: Sonlandırıldı)</td><td>char (1)</td></tr>
+<tr><td><code>CntrcType</code></td><td>Sözleşme türü (C: Müşteri, G: Kalem grubu, S: Seri numarası)</td><td>char (1)</td></tr>
+<tr><td><code>CntrcTmplt</code></td><td>Sözleşme şablonu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>StartDate</code></td><td>Başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>EndDate</code></td><td>Bitiş tarihi</td><td>datetime</td></tr>
+<tr><td><code>TermDate</code></td><td>Sonlandırma tarihi</td><td>datetime</td></tr>
+<tr><td><code>Renewal</code></td><td>Yenilenir mi</td><td>char (1)</td></tr>
+<tr><td><code>RemindVal</code></td><td>Yenilemeden ne kadar önce hatırlatılacağı</td><td>smallint</td></tr>
+<tr><td><code>RemindUnit</code></td><td>Hatırlatma süresinin birimi</td><td>char (1)</td></tr>
+<tr><td><code>Duration</code></td><td>Sözleşme süresi</td><td>smallint</td></tr>
+<tr><td><code>ResponseV</code></td><td>Yanıt süresi</td><td>smallint</td></tr>
+<tr><td><code>ResponseU</code></td><td>Yanıt süresinin birimi</td><td>char (1)</td></tr>
+<tr><td><code>ResponsVal</code></td><td>Çözüm süresi</td><td>smallint</td></tr>
+<tr><td><code>ResponsUnt</code></td><td>Çözüm süresinin birimi</td><td>char (1)</td></tr>
+<tr><td><code>InclParts</code></td><td>Parça dahil mi</td><td>char (1)</td></tr>
+<tr><td><code>InclWork</code></td><td>İşçilik dahil mi</td><td>char (1)</td></tr>
+<tr><td><code>InclTravel</code></td><td>Yol dahil mi</td><td>char (1)</td></tr>
+<tr><td><code>Owner</code></td><td>Sahibi</td><td>smallint</td></tr>
+<tr><td><code>Descriptio</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CstmrCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CstmrCode = CardCode</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>CntrcTmplt</code></td><td><a href="OCTT.html"><code>OCTT</code></a></td><td>CntrcTmplt = TmpltName</td></tr>
+<tr><td><code>Owner</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>Owner = empID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OSCL.html"><code>OSCL</code></a>, <a href="CTR1.html"><code>CTR1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/13-servis.md#octr">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

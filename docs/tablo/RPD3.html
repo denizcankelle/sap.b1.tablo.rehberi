@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPD3 tablosu: Satıcıya iade: belge düzeyindeki ek masraflar (nakliye, sigorta gibi) | SAP Business One</title>
+<meta name="description" content="SAP Business One RPD3 tablosu: Satıcıya iade: belge düzeyindeki ek masraflar (nakliye, sigorta gibi). 23 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, ExpnsCode, LineTotal, TotalFrgn, TotalSumSy.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RPD3.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "RPD3", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RPD3.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m3">Satın Alma</a></nav>
+<h1><code>RPD3</code> tablosu</h1>
+<p>Satıcıya iade: belge düzeyindeki ek masraflar (nakliye, sigorta gibi). SAP Business One veritabanında, Satın Alma modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DocEntry, LineNum *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>ExpnsCode</code></td><td>Ek masraf kodu</td><td>int</td></tr>
+<tr><td><code>LineTotal</code></td><td>Masraf tutarı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Masraf tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalSumSy</code></td><td>Masraf tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DistrbMthd</code></td><td>Satırlara dağıtım yöntemi</td><td>char (1)</td></tr>
+<tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>Masrafın KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>Masrafın KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Vergi kodu (vergi kodlu yerelleştirmelerde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Stopaja tabi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>BaseType</code></td><td>Kaynak belgenin nesne türü; kaynak yoksa -1</td><td>int</td></tr>
+<tr><td><code>BaseAbsEnt</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseLnNum</code></td><td>Kaynak masraf satırının numarası</td><td>int</td></tr>
+<tr><td><code>TrgType</code></td><td>Hedef belgenin nesne türü</td><td>int</td></tr>
+<tr><td><code>TrgAbsEnt</code></td><td>Hedef belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>PaidToDate</code></td><td>Kapatılan masraf tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Status</code></td><td>Masraf satırının durumu (O: Açık, C: Kapalı) *</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="ORPD.html"><code>ORPD</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ExpnsCode</code></td><td><a href="OEXD.html"><code>OEXD</code></a></td><td>ExpnsCode = ExpnsCode</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/04-satin-alma.md#rpd3">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

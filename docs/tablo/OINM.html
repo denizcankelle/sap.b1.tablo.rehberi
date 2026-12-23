@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OINM tablosu: Stok hareketleri görünümü (stok defteri) | SAP Business One</title>
+<meta name="description" content="SAP Business One OINM tablosu: Stok hareketleri görünümü (stok defteri). 21 alanın Türkçe açıklaması ve tipi: TransNum, Instance, TransType, CreatedBy, BASE_REF, DocLineNum.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OINM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OINM</code> tablosu</h1>
+<p>Stok hareketleri görünümü (stok defteri). SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p class="not">Yeni sürümlerde tablo değil görünümdür; <code>OIVL</code>, <code>OILM</code> ve bağlı tablolardan oluşur. Rapor için en kolay kaynaktır.</p>
+<p class="not">İptal alanı yoktur. İptal eden belge ters yönde yeni bir hareket yazar, bu yüzden toplam doğru çıkar.</p>
+<p>Birincil anahtar: <code>TransNum, Instance</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>TransNum</code></td><td>Hareket numarası</td><td>-</td></tr>
+<tr><td><code>Instance</code></td><td>Örnek numarası</td><td>-</td></tr>
+<tr><td><code>TransType</code></td><td>İşlemin nesne türü (13: Müşteri faturası, 24: Tahsilat, 30: Elle girilen fiş gibi)</td><td>-</td></tr>
+<tr><td><code>CreatedBy</code></td><td>İşlemi oluşturan belgenin iç numarası</td><td>-</td></tr>
+<tr><td><code>BASE_REF</code></td><td>İşlemi oluşturan belgenin numarası</td><td>-</td></tr>
+<tr><td><code>DocLineNum</code></td><td>Belgenin satır numarası</td><td>-</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>-</td></tr>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>-</td></tr>
+<tr><td><code>Dscription</code></td><td>Kalem veya hizmet açıklaması *</td><td>-</td></tr>
+<tr><td><code>Warehouse</code></td><td>Depo kodu</td><td>-</td></tr>
+<tr><td><code>InQty</code></td><td>Giriş miktarı</td><td>-</td></tr>
+<tr><td><code>OutQty</code></td><td>Çıkış miktarı</td><td>-</td></tr>
+<tr><td><code>CalcPrice</code></td><td>Hesaplanan birim maliyet</td><td>-</td></tr>
+<tr><td><code>TransValue</code></td><td>Hareketin stok değerine etkisi (giriş artı, çıkış eksi)</td><td>-</td></tr>
+<tr><td><code>Balance</code></td><td>Hareketten sonraki stok değeri bakiyesi *</td><td>-</td></tr>
+<tr><td><code>Price</code></td><td>Belgedeki birim fiyat *</td><td>-</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi *</td><td>-</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu *</td><td>-</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı *</td><td>-</td></tr>
+<tr><td><code>Comments</code></td><td>Açıklama *</td><td>-</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması *</td><td>-</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>Warehouse</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>Warehouse = WhsCode</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OIVK.html"><code>OIVK</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oinm">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

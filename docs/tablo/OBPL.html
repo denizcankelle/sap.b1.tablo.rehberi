@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBPL tablosu: Şubeler (iş yerleri) | SAP Business One</title>
+<meta name="description" content="SAP Business One OBPL tablosu: Şubeler (iş yerleri). 15 alanın Türkçe açıklaması ve tipi: BPLId, BPLName, BPLFrName, VATRegNum, TaxIdNum, MainBPL.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBPL.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBPL", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBPL.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m16">Yönetim, Kullanıcı Alanları ve Onay</a></nav>
+<h1><code>OBPL</code> tablosu</h1>
+<p>Şubeler (iş yerleri). SAP Business One veritabanında, Yönetim, Kullanıcı Alanları ve Onay modülünde yer alır.</p>
+<p class="not">Çok şubeli çalışma açıksa belgelerdeki <code>BPLId</code> buraya bağlanır.</p>
+<p>Birincil anahtar: <code>BPLId</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Şube adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BPLFrName</code></td><td>Yabancı dildeki şube adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Şubenin vergi numarası</td><td>nvarchar (12)</td></tr>
+<tr><td><code>TaxIdNum</code></td><td>Şubenin vergi kayıt numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>MainBPL</code></td><td>Ana şube mi</td><td>char (1)</td></tr>
+<tr><td><code>Disabled</code></td><td>Kapalı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>DflCust</code></td><td>Varsayılan müşteri</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DflVendor</code></td><td>Varsayılan satıcı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DflWhs</code></td><td>Varsayılan depo</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Address</code></td><td>Adres</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Street</code></td><td>Sokak, cadde</td><td>nvarchar (100)</td></tr>
+<tr><td><code>City</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>County</code></td><td>İlçe</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DflCust</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>DflCust = CardCode</td></tr>
+<tr><td><code>DflVendor</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>DflVendor = CardCode</td></tr>
+<tr><td><code>DflWhs</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>DflWhs = WhsCode</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="OITR.html"><code>OITR</code></a>, <a href="CRD8.html"><code>CRD8</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OINC.html"><code>OINC</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="BOT1.html"><code>BOT1</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="OPWZ.html"><code>OPWZ</code></a>, <a href="OACS.html"><code>OACS</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="OPMG.html"><code>OPMG</code></a>, <a href="USR6.html"><code>USR6</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="NNM1.html"><code>NNM1</code></a>, <a href="ECM2.html"><code>ECM2</code></a>, <a href="ODRF.html"><code>ODRF</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/17-yonetim.md#obpl">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

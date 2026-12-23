@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OHEM tablosu: Çalışan kartları | SAP Business One</title>
+<meta name="description" content="SAP Business One OHEM tablosu: Çalışan kartları. 35 alanın Türkçe açıklaması ve tipi: empID, firstName, middleName, lastName, sex, jobTitle.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OHEM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OHEM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OHEM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m14">İnsan Kaynakları</a></nav>
+<h1><code>OHEM</code> tablosu</h1>
+<p>Çalışan kartları. SAP Business One veritabanında, İnsan Kaynakları modülünde yer alır.</p>
+<p class="not">Satış elemanı (<code>OSLP</code>) ve program kullanıcısı (<code>OUSR</code>) ayrı kayıtlardır; çalışana <code>salesPrson</code> ve <code>userId</code> ile bağlanır.</p>
+<p class="not">Doğum tarihi, maaş ve kimlik numarası kişisel veridir. Raporlarda yalnızca gereken alanları çekin.</p>
+<p>Birincil anahtar: <code>empID</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>empID</code></td><td>Çalışan numarası</td><td>int</td></tr>
+<tr><td><code>firstName</code></td><td>Ad</td><td>nvarchar (50)</td></tr>
+<tr><td><code>middleName</code></td><td>İkinci ad</td><td>nvarchar (50)</td></tr>
+<tr><td><code>lastName</code></td><td>Soyad</td><td>nvarchar (50)</td></tr>
+<tr><td><code>sex</code></td><td>Cinsiyet (M: Erkek, F: Kadın)</td><td>char (1)</td></tr>
+<tr><td><code>jobTitle</code></td><td>Unvan</td><td>nvarchar (20)</td></tr>
+<tr><td><code>position</code></td><td>Pozisyon</td><td>int</td></tr>
+<tr><td><code>dept</code></td><td>Departman</td><td>smallint</td></tr>
+<tr><td><code>branch</code></td><td>Çalışan şubesi</td><td>smallint</td></tr>
+<tr><td><code>manager</code></td><td>Yöneticinin çalışan numarası</td><td>int</td></tr>
+<tr><td><code>userId</code></td><td>Program kullanıcısının iç numarası</td><td>int</td></tr>
+<tr><td><code>salesPrson</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>Active</code></td><td>Etkin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>status</code></td><td>Çalışan durumu</td><td>int</td></tr>
+<tr><td><code>type</code></td><td>Çalışan türü</td><td>int</td></tr>
+<tr><td><code>startDate</code></td><td>İşe giriş tarihi</td><td>datetime</td></tr>
+<tr><td><code>termDate</code></td><td>İşten ayrılış tarihi</td><td>datetime</td></tr>
+<tr><td><code>termReason</code></td><td>Ayrılma nedeni</td><td>int</td></tr>
+<tr><td><code>officeTel</code></td><td>İş telefonu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>mobile</code></td><td>Cep telefonu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>email</code></td><td>E-posta</td><td>nvarchar (100)</td></tr>
+<tr><td><code>birthDate</code></td><td>Doğum tarihi</td><td>datetime</td></tr>
+<tr><td><code>martStatus</code></td><td>Medeni durum (S: Bekâr, M: Evli, D: Boşanmış, W: Dul)</td><td>char (1)</td></tr>
+<tr><td><code>nChildren</code></td><td>Çocuk sayısı</td><td>smallint</td></tr>
+<tr><td><code>govID</code></td><td>Kimlik numarası</td><td>nvarchar (64)</td></tr>
+<tr><td><code>salary</code></td><td>Maaş</td><td>numeric (19,6)</td></tr>
+<tr><td><code>salaryUnit</code></td><td>Maaşın dönemi</td><td>char (1)</td></tr>
+<tr><td><code>salaryCurr</code></td><td>Maaş para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>emplCost</code></td><td>Çalışan maliyeti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>bankCode</code></td><td>Banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>bankAcount</code></td><td>Banka hesap numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>homeStreet</code></td><td>Ev adresi: sokak</td><td>nvarchar (100)</td></tr>
+<tr><td><code>homeCity</code></td><td>Ev adresi: şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>workCity</code></td><td>İş adresi: şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CostCenter</code></td><td>Masraf merkezi</td><td>nvarchar (8)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td><a href="OHPS.html"><code>OHPS</code></a></td><td>position = posID</td></tr>
+<tr><td><code>dept</code></td><td><a href="OUDP.html"><code>OUDP</code></a></td><td>dept = Code</td></tr>
+<tr><td><code>branch</code></td><td><a href="OUBR.html"><code>OUBR</code></a></td><td>branch = Code</td></tr>
+<tr><td><code>manager</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>manager = empID</td></tr>
+<tr><td><code>userId</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>userId = USERID</td></tr>
+<tr><td><code>salesPrson</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>salesPrson = SlpCode</td></tr>
+<tr><td><code>status</code></td><td><a href="OHST.html"><code>OHST</code></a></td><td>status = statusID</td></tr>
+<tr><td><code>type</code></td><td><a href="OHTY.html"><code>OHTY</code></a></td><td>type = typeID</td></tr>
+<tr><td><code>termReason</code></td><td><a href="OHTR.html"><code>OHTR</code></a></td><td>termReason = reasonID</td></tr>
+<tr><td><code>CostCenter</code></td><td><a href="OPRC.html"><code>OPRC</code></a></td><td>CostCenter = PrcCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OPRC.html"><code>OPRC</code></a>, <a href="OCRD.html"><code>OCRD</code></a>, <a href="OSLP.html"><code>OSLP</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="OCPN.html"><code>OCPN</code></a>, <a href="OOAT.html"><code>OOAT</code></a>, <a href="RSC4.html"><code>RSC4</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="SCL6.html"><code>SCL6</code></a>, <a href="OINS.html"><code>OINS</code></a>, <a href="OCTR.html"><code>OCTR</code></a>, <a href="OOPR.html"><code>OOPR</code></a>, <a href="HEM1.html"><code>HEM1</code></a>, <a href="HEM2.html"><code>HEM2</code></a>, <a href="HEM3.html"><code>HEM3</code></a>, <a href="HEM4.html"><code>HEM4</code></a>, <a href="HEM5.html"><code>HEM5</code></a>, <a href="HEM6.html"><code>HEM6</code></a>, <a href="HTM1.html"><code>HTM1</code></a>, <a href="OPMG.html"><code>OPMG</code></a>, <a href="PMG1.html"><code>PMG1</code></a>, <a href="OPHA.html"><code>OPHA</code></a>, <a href="PHA1.html"><code>PHA1</code></a>, <a href="ODRF.html"><code>ODRF</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/15-insan-kaynaklari.md#ohem">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

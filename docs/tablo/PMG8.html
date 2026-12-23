@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PMG8 tablosu: Proje özeti: bütçe, gelir, gider ve maliyet | SAP Business One</title>
+<meta name="description" content="SAP Business One PMG8 tablosu: Proje özeti: bütçe, gelir, gider ve maliyet. 18 alanın Türkçe açıklaması ve tipi: AbsEntry, LineID, PhBudget, OpenAmtAP, InvoicedAP, TotalAP.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PMG8.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PMG8", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PMG8.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m15">Proje Yönetimi</a></nav>
+<h1><code>PMG8</code> tablosu</h1>
+<p>Proje özeti: bütçe, gelir, gider ve maliyet. SAP Business One veritabanında, Proje Yönetimi modülünde yer alır.</p>
+<p>Birincil anahtar: <code>AbsEntry, LineID *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Projenin iç numarası</td><td>int</td></tr>
+<tr><td><code>LineID</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>PhBudget</code></td><td>Bütçe</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenAmtAP</code></td><td>Açık satın alma tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InvoicedAP</code></td><td>Faturalanan satın alma tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalAP</code></td><td>Satın alma toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotVarAP</code></td><td>Satın alma bütçe farkı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PoPhAmt</code></td><td>Olası satış tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenAmtAR</code></td><td>Açık satış tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InvoicedAR</code></td><td>Faturalanan satış tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalAR</code></td><td>Satış toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActICCost</code></td><td>Gerçekleşen malzeme maliyeti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActRCCost</code></td><td>Gerçekleşen kaynak maliyeti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActAddCost</code></td><td>Gerçekleşen ek maliyet</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActPrCost</code></td><td>Gerçekleşen ürün maliyeti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalVar</code></td><td>Toplam fark</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DueDate</code></td><td>Bitmesi gereken tarih</td><td>datetime</td></tr>
+<tr><td><code>CloseDate</code></td><td>Kapanış tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td><a href="OPMG.html"><code>OPMG</code></a></td><td>AbsEntry = AbsEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/16-proje.md#pmg8">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

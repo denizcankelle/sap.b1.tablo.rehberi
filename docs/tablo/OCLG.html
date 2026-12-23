@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCLG tablosu: Aktiviteler: telefon, toplantı, görev ve notlar | SAP Business One</title>
+<meta name="description" content="SAP Business One OCLG tablosu: Aktiviteler: telefon, toplantı, görev ve notlar. 34 alanın Türkçe açıklaması ve tipi: ClgCode, CardCode, CntctCode, Action, CntctType, CntctSbjct.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCLG.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCLG", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCLG.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m13">Fırsat ve Aktivite (CRM)</a></nav>
+<h1><code>OCLG</code> tablosu</h1>
+<p>Aktiviteler: telefon, toplantı, görev ve notlar. SAP Business One veritabanında, Fırsat ve Aktivite (CRM) modülünde yer alır.</p>
+<p>Birincil anahtar: <code>ClgCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ClgCode</code></td><td>Aktivite numarası</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>Action</code></td><td>Aktivite çeşidi (C: Telefon, M: Toplantı, T: Görev, E: Not, P: Kampanya, N: Diğer)</td><td>char (1)</td></tr>
+<tr><td><code>CntctType</code></td><td>Aktivite türü</td><td>smallint</td></tr>
+<tr><td><code>CntctSbjct</code></td><td>Aktivite konusu</td><td>smallint</td></tr>
+<tr><td><code>Details</code></td><td>Kısa açıklama</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Notes</code></td><td>Notlar</td><td>ntext</td></tr>
+<tr><td><code>Recontact</code></td><td>Aktivite tarihi (başlangıç)</td><td>datetime</td></tr>
+<tr><td><code>BeginTime</code></td><td>Başlangıç saati</td><td>int</td></tr>
+<tr><td><code>endDate</code></td><td>Bitiş tarihi</td><td>datetime</td></tr>
+<tr><td><code>ENDTime</code></td><td>Bitiş saati</td><td>int</td></tr>
+<tr><td><code>Duration</code></td><td>Süre</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DurType</code></td><td>Süre birimi</td><td>char (1)</td></tr>
+<tr><td><code>Priority</code></td><td>Öncelik (0: Düşük, 1: Normal, 2: Yüksek)</td><td>char (1)</td></tr>
+<tr><td><code>status</code></td><td>Görev durumu</td><td>int</td></tr>
+<tr><td><code>Closed</code></td><td>Kapandı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CloseDate</code></td><td>Kapanış tarihi</td><td>datetime</td></tr>
+<tr><td><code>inactive</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>AttendUser</code></td><td>Sorumlu kullanıcı</td><td>smallint</td></tr>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>CntctDate</code></td><td>Kaydın açıldığı tarih</td><td>datetime</td></tr>
+<tr><td><code>Reminder</code></td><td>Hatırlatma var mı</td><td>char (1)</td></tr>
+<tr><td><code>RemDate</code></td><td>Hatırlatma tarihi</td><td>datetime</td></tr>
+<tr><td><code>RemTime</code></td><td>Hatırlatma saati</td><td>smallint</td></tr>
+<tr><td><code>DocType</code></td><td>Bağlı belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocNum</code></td><td>Bağlı belgenin numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>parentType</code></td><td>Üst kaydın nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>parentId</code></td><td>Üst kaydın iç numarası</td><td>int</td></tr>
+<tr><td><code>prevActvty</code></td><td>Önceki aktivite</td><td>int</td></tr>
+<tr><td><code>OprId</code></td><td>Fırsat numarası</td><td>int</td></tr>
+<tr><td><code>OprLine</code></td><td>Fırsat satır numarası</td><td>smallint</td></tr>
+<tr><td><code>Location</code></td><td>Toplantı yeri</td><td>smallint</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Ek dosyaların kayıt numarası</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>CntctType</code></td><td><a href="OCLT.html"><code>OCLT</code></a></td><td>CntctType = Code</td></tr>
+<tr><td><code>CntctSbjct</code></td><td><a href="OCLS.html"><code>OCLS</code></a></td><td>CntctSbjct = Code</td></tr>
+<tr><td><code>status</code></td><td><a href="OCLA.html"><code>OCLA</code></a></td><td>status = statusID</td></tr>
+<tr><td><code>AttendUser</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>AttendUser = USERID</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>prevActvty</code></td><td><a href="OCLG.html"><code>OCLG</code></a></td><td>prevActvty = ClgCode</td></tr>
+<tr><td><code>OprId</code></td><td><a href="OOPR.html"><code>OOPR</code></a></td><td>OprId = OpprId</td></tr>
+<tr><td><code>Location</code></td><td><a href="OCLO.html"><code>OCLO</code></a></td><td>Location = Code</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="SCL5.html"><code>SCL5</code></a>, <a href="CLG1.html"><code>CLG1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/14-crm.md#oclg">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

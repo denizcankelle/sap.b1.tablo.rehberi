@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OIQI tablosu: Stok açılış bakiyesi belgesi başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One OIQI tablosu: Stok açılış bakiyesi belgesi başlığı. 15 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, DocDate, TaxDate, PriceSrc.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIQI.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OIQI", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIQI.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OIQI</code> tablosu</h1>
+<p>Stok açılış bakiyesi belgesi başlığı. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DocEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>PriceSrc</code></td><td>Fiyat kaynağı</td><td>char (1)</td></tr>
+<tr><td><code>PriceList</code></td><td>Fiyat listesi numarası</td><td>int</td></tr>
+<tr><td><code>IOffIncAcc</code></td><td>Açılış fazlası hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DOffDecAcc</code></td><td>Açılış noksanı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>JdtNum</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>DocTotal</code></td><td>Belge toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>PriceList</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>PriceList = ListNum</td></tr>
+<tr><td><code>IOffIncAcc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>IOffIncAcc = AcctCode</td></tr>
+<tr><td><code>JdtNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>JdtNum = TransId</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="IQI1.html"><code>IQI1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oiqi">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

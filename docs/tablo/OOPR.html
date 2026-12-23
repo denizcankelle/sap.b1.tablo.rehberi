@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOPR tablosu: Satış fırsatları | SAP Business One</title>
+<meta name="description" content="SAP Business One OOPR tablosu: Satış fırsatları. 33 alanın Türkçe açıklaması ve tipi: OpprId, Name, OpprType, CardCode, CardName, CprCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OOPR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OOPR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OOPR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m13">Fırsat ve Aktivite (CRM)</a></nav>
+<h1><code>OOPR</code> tablosu</h1>
+<p>Satış fırsatları. SAP Business One veritabanında, Fırsat ve Aktivite (CRM) modülünde yer alır.</p>
+<p>Birincil anahtar: <code>OpprId</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>OpprId</code></td><td>Fırsat numarası</td><td>int</td></tr>
+<tr><td><code>Name</code></td><td>Fırsat adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>OpprType</code></td><td>Fırsat türü (R: Satış, P: Satın alma)</td><td>char (1)</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CprCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>Status</code></td><td>Durum (O: Açık, W: Kazanıldı, L: Kaybedildi)</td><td>char (1)</td></tr>
+<tr><td><code>OpenDate</code></td><td>Başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>PredDate</code></td><td>Tahmini kapanış tarihi</td><td>datetime</td></tr>
+<tr><td><code>CloseDate</code></td><td>Kapanış tarihi</td><td>datetime</td></tr>
+<tr><td><code>MaxSumLoc</code></td><td>Olası tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxSumSys</code></td><td>Olası tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtSumLoc</code></td><td>Kapanma yüzdesiyle çarpılmış tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PrcnProf</code></td><td>Brüt kâr oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SumProfL</code></td><td>Brüt kâr (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CloPrcnt</code></td><td>Kapanma yüzdesi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StepLast</code></td><td>Bulunduğu aşama</td><td>smallint</td></tr>
+<tr><td><code>RealSumLoc</code></td><td>Kapanan tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RealProfL</code></td><td>Kapanan brüt kâr (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Source</code></td><td>Bilgi kaynağı</td><td>int</td></tr>
+<tr><td><code>IntRate</code></td><td>İlgi düzeyi</td><td>int</td></tr>
+<tr><td><code>Industry</code></td><td>Sektör</td><td>int</td></tr>
+<tr><td><code>Territory</code></td><td>Bölge</td><td>int</td></tr>
+<tr><td><code>Reason</code></td><td>Kapanma nedeni</td><td>int</td></tr>
+<tr><td><code>ChnCrdCode</code></td><td>Aracı muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PrjCode</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Owner</code></td><td>Sahibi</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Bağlı belgenin nesne türü</td><td>nvarchar (9)</td></tr>
+<tr><td><code>DocNum</code></td><td>Bağlı belgenin numarası</td><td>int</td></tr>
+<tr><td><code>Memo</code></td><td>Açıklama</td><td>ntext</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>CprCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CprCode = CntctCode</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>StepLast</code></td><td><a href="OOST.html"><code>OOST</code></a></td><td>StepLast = Num</td></tr>
+<tr><td><code>Source</code></td><td><a href="OOSR.html"><code>OOSR</code></a></td><td>Source = Num</td></tr>
+<tr><td><code>IntRate</code></td><td><a href="OOIR.html"><code>OOIR</code></a></td><td>IntRate = Num</td></tr>
+<tr><td><code>Industry</code></td><td><a href="OOND.html"><code>OOND</code></a></td><td>Industry = IndCode</td></tr>
+<tr><td><code>Territory</code></td><td><a href="OTER.html"><code>OTER</code></a></td><td>Territory = territryID</td></tr>
+<tr><td><code>Reason</code></td><td><a href="OOFR.html"><code>OOFR</code></a></td><td>Reason = Num</td></tr>
+<tr><td><code>ChnCrdCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>ChnCrdCode = CardCode</td></tr>
+<tr><td><code>PrjCode</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>PrjCode = PrjCode</td></tr>
+<tr><td><code>Owner</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>Owner = empID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="CPN1.html"><code>CPN1</code></a>, <a href="OPR1.html"><code>OPR1</code></a>, <a href="OPR2.html"><code>OPR2</code></a>, <a href="OPR3.html"><code>OPR3</code></a>, <a href="OPR4.html"><code>OPR4</code></a>, <a href="OPR5.html"><code>OPR5</code></a>, <a href="OCLG.html"><code>OCLG</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/14-crm.md#oopr">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

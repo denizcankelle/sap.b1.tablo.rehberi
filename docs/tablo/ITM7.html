@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITM7 tablosu: Duran varlığın amortisman parametreleri: ömür ve başlangıç tarihi | SAP Business One</title>
+<meta name="description" content="SAP Business One ITM7 tablosu: Duran varlığın amortisman parametreleri: ömür ve başlangıç tarihi. 12 alanın Türkçe açıklaması ve tipi: ItemCode, PeriodCat, DprArea, VisOrder, DprStart, DprEnd.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ITM7.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ITM7", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ITM7.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m9">Duran Varlıklar</a></nav>
+<h1><code>ITM7</code> tablosu</h1>
+<p>Duran varlığın amortisman parametreleri: ömür ve başlangıç tarihi. SAP Business One veritabanında, Duran Varlıklar modülünde yer alır.</p>
+<p class="not">Mali yıl (<code>PeriodCat</code>) ve amortisman alanı başına bir satır vardır.</p>
+<p>Birincil anahtar: <code>ItemCode, PeriodCat, DprArea *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td>Duran varlık kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Mali yıl (dönem kategorisi)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>DprArea</code></td><td>Amortisman alanı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VisOrder</code></td><td>Satırın ekrandaki sırası</td><td>int</td></tr>
+<tr><td><code>DprStart</code></td><td>Amortisman başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>DprEnd</code></td><td>Amortisman bitişi</td><td>datetime</td></tr>
+<tr><td><code>UsefulLife</code></td><td>Faydalı ömür (ay)</td><td>int</td></tr>
+<tr><td><code>RemainLife</code></td><td>Kalan ömür (ay)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RemainDays</code></td><td>Kalan ömür (gün)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DprType</code></td><td>Amortisman türü</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TotalUnits</code></td><td>Ömür boyu toplam birim (üretim miktarına göre amortismanda)</td><td>int</td></tr>
+<tr><td><code>RemainUnit</code></td><td>Kalan birim</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>PeriodCat</code></td><td><a href="OACP.html"><code>OACP</code></a></td><td>PeriodCat = PeriodCat</td></tr>
+<tr><td><code>DprArea</code></td><td><a href="ODPA.html"><code>ODPA</code></a></td><td>DprArea = Code</td></tr>
+<tr><td><code>DprType</code></td><td><a href="ODTP.html"><code>ODTP</code></a></td><td>DprType = Code</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/10-duran-varlik.md#itm7">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

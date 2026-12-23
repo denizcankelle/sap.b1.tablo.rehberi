@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSHS tablosu: Biçimlendirilmiş aramalar: ekran alanına bağlanan sorgular | SAP Business One</title>
+<meta name="description" content="SAP Business One CSHS tablosu: Biçimlendirilmiş aramalar: ekran alanına bağlanan sorgular. 9 alanın Türkçe açıklaması ve tipi: FormID, ItemID, ColID, ActionT, QueryId, IndexID.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CSHS.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CSHS", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CSHS.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m16">Yönetim, Kullanıcı Alanları ve Onay</a></nav>
+<h1><code>CSHS</code> tablosu</h1>
+<p>Biçimlendirilmiş aramalar: ekran alanına bağlanan sorgular. SAP Business One veritabanında, Yönetim, Kullanıcı Alanları ve Onay modülünde yer alır.</p>
+<p>Birincil anahtar: <code>IndexID *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>FormID</code></td><td>Ekran numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ItemID</code></td><td>Ekrandaki öğe</td><td>nvarchar (52)</td></tr>
+<tr><td><code>ColID</code></td><td>Sütun</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ActionT</code></td><td>Aramanın türü</td><td>smallint</td></tr>
+<tr><td><code>QueryId</code></td><td>Bağlı sorgu</td><td>int</td></tr>
+<tr><td><code>IndexID</code></td><td>Kayıt sırası</td><td>int</td></tr>
+<tr><td><code>Refresh</code></td><td>Kendiliğinden yenilensin mi</td><td>char (1)</td></tr>
+<tr><td><code>FrceRfrsh</code></td><td>Her seferinde yenilensin mi</td><td>char (1)</td></tr>
+<tr><td><code>FieldID</code></td><td>Yenilemeyi başlatan alan</td><td>nvarchar (60)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>QueryId</code></td><td><a href="OUQR.html"><code>OUQR</code></a></td><td>QueryId = IntrnalKey</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/17-yonetim.md#cshs">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

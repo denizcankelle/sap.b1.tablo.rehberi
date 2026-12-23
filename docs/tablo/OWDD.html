@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWDD tablosu: Onay bekleyen ve onaylanan belgeler | SAP Business One</title>
+<meta name="description" content="SAP Business One OWDD tablosu: Onay bekleyen ve onaylanan belgeler. 16 alanın Türkçe açıklaması ve tipi: WddCode, WtmCode, ObjType, DocEntry, DraftEntry, IsDraft.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWDD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OWDD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWDD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m16">Yönetim, Kullanıcı Alanları ve Onay</a></nav>
+<h1><code>OWDD</code> tablosu</h1>
+<p>Onay bekleyen ve onaylanan belgeler. SAP Business One veritabanında, Yönetim, Kullanıcı Alanları ve Onay modülünde yer alır.</p>
+<p class="not">Belge henüz oluşmadıysa <code>DocEntry</code> taslağı (<code>ODRF</code>) gösterir. <code>IsDraft</code> alanına bakın.</p>
+<p>Birincil anahtar: <code>WddCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>WddCode</code></td><td>Onay kaydı numarası</td><td>int</td></tr>
+<tr><td><code>WtmCode</code></td><td>Onay şablonu</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Onaya giren belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocEntry</code></td><td>Belgenin veya taslağın iç numarası</td><td>int</td></tr>
+<tr><td><code>DraftEntry</code></td><td>Taslağın iç numarası</td><td>int</td></tr>
+<tr><td><code>IsDraft</code></td><td>Taslak mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Status</code></td><td>Durum (W: Bekliyor, Y: Onaylandı, N: Reddedildi, P: Belge oluşturuldu, A: Onaylayan oluşturdu, C: İptal)</td><td>char (1)</td></tr>
+<tr><td><code>ProcesStat</code></td><td>Onay sürecinin durumu</td><td>char (1)</td></tr>
+<tr><td><code>CurrStep</code></td><td>Bulunduğu onay aşaması</td><td>int</td></tr>
+<tr><td><code>OwnerID</code></td><td>Belgeyi hazırlayan kullanıcı</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>MaxReqr</code></td><td>Gereken onay sayısı</td><td>smallint</td></tr>
+<tr><td><code>MaxRejReqr</code></td><td>Reddetmek için gereken ret sayısı</td><td>smallint</td></tr>
+<tr><td><code>Remarks</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>CreateTime</code></td><td>Oluşturulma saati</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>WtmCode</code></td><td><a href="OWTM.html"><code>OWTM</code></a></td><td>WtmCode = WtmCode</td></tr>
+<tr><td><code>DraftEntry</code></td><td><a href="ODRF.html"><code>ODRF</code></a></td><td>DraftEntry = DocEntry</td></tr>
+<tr><td><code>CurrStep</code></td><td><a href="OWST.html"><code>OWST</code></a></td><td>CurrStep = WstCode</td></tr>
+<tr><td><code>OwnerID</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>OwnerID = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="WDD1.html"><code>WDD1</code></a>, <a href="WDD2.html"><code>WDD2</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/17-yonetim.md#owdd">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

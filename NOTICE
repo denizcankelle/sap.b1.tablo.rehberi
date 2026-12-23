@@ -1,0 +1,17 @@
+SAP Business One Tablo Rehberi
+Copyright 2026 Denizcan Kelle
+
+Bu çalışma SAP'nin resmî dokümanı değildir. SAP SE ile bir bağlantısı yoktur ve
+SAP SE tarafından onaylanmamıştır.
+
+Tablo ve alan adları, tipler ve nesne türü numaraları aşağıdaki açık lisanslı
+kaynaklarla karşılaştırıldı. Türkçe açıklamalar bu rehber için yazıldı, bu
+kaynaklardan metin veya kod alınmadı:
+
+- KyleLuoma/SNAILS (Apache License 2.0): tablo adları, alan adları, tipler ve metin uzunlukları
+- AxionCompany/sapb1-datatypes-tables (MIT License): nesne türü numaraları ve birincil anahtarlar
+- heitorctm/PROJ-acme_data_pipeline (MIT License): OINM görünümünün alanları
+
+SAP, SAP Business One, SAP HANA, SAP S/4HANA ve SAP R/3, SAP SE'nin Almanya'daki ve
+diğer ülkelerdeki markaları veya tescilli markalarıdır. Microsoft ve SQL Server,
+Microsoft Corporation'ın markalarıdır.

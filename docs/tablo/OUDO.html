@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUDO tablosu: Kullanıcı tanımlı nesneler (UDO) | SAP Business One</title>
+<meta name="description" content="SAP Business One OUDO tablosu: Kullanıcı tanımlı nesneler (UDO). 14 alanın Türkçe açıklaması ve tipi: Code, Name, TableName, LogTable, TYPE, MngSeries.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OUDO.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OUDO", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OUDO.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m16">Yönetim, Kullanıcı Alanları ve Onay</a></nav>
+<h1><code>OUDO</code> tablosu</h1>
+<p>Kullanıcı tanımlı nesneler (UDO). SAP Business One veritabanında, Yönetim, Kullanıcı Alanları ve Onay modülünde yer alır.</p>
+<p>Birincil anahtar: <code>Code</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Nesne kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Name</code></td><td>Nesne adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>TableName</code></td><td>Başlık tablosu</td><td>nvarchar (19)</td></tr>
+<tr><td><code>LogTable</code></td><td>Geçmiş tablosu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>TYPE</code></td><td>Nesne türü (1: Ana veri, 3: Belge)</td><td>char (1)</td></tr>
+<tr><td><code>MngSeries</code></td><td>Seri kullanıyor mu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CanDelete</code></td><td>Silinebilir mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CanCancel</code></td><td>İptal edilebilir mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CanClose</code></td><td>Kapatılabilir mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CanFind</code></td><td>Aranabilir mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CanLog</code></td><td>Geçmişi tutuluyor mu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CanApprove</code></td><td>Onaya girebilir mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>MenuItem</code></td><td>Menüde görünsün mü</td><td>char (1)</td></tr>
+<tr><td><code>MenuCapt</code></td><td>Menü adı</td><td>nvarchar (254)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>TableName</code></td><td><a href="OUTB.html"><code>OUTB</code></a></td><td>TableName = TableName</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="CUFD.html"><code>CUFD</code></a>, <a href="UDO1.html"><code>UDO1</code></a>, <a href="UDO2.html"><code>UDO2</code></a>, <a href="UDO3.html"><code>UDO3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/17-yonetim.md#oudo">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

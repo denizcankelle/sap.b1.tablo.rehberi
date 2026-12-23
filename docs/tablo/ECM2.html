@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECM2 tablosu: Elektronik belge gönderim kayıtları | SAP Business One</title>
+<meta name="description" content="SAP Business One ECM2 tablosu: Elektronik belge gönderim kayıtları. 15 alanın Türkçe açıklaması ve tipi: AbsEntry, Code, SrcObjType, SrcObjAbs, ActType, ActDesc.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ECM2.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ECM2", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ECM2.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m16">Yönetim, Kullanıcı Alanları ve Onay</a></nav>
+<h1><code>ECM2</code> tablosu</h1>
+<p>Elektronik belge gönderim kayıtları. SAP Business One veritabanında, Yönetim, Kullanıcı Alanları ve Onay modülünde yer alır.</p>
+<p>Birincil anahtar: <code>AbsEntry *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>İç numara (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>Code</code></td><td>İletişim türü</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SrcObjType</code></td><td>Kaynak belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SrcObjAbs</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>ActType</code></td><td>İşlem türü</td><td>char (1)</td></tr>
+<tr><td><code>ActDesc</code></td><td>İşlem açıklaması</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ActStatus</code></td><td>İşlem durumu</td><td>char (1)</td></tr>
+<tr><td><code>ActMessage</code></td><td>İşlem mesajı</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ReportID</code></td><td>Rapor veya belge kimliği</td><td>nvarchar (50)</td></tr>
+<tr><td><code>GUID</code></td><td>Benzersiz kimlik</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Oluşturulma saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Son değişiklik saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td><a href="OECM.html"><code>OECM</code></a></td><td>Code = Code</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/17-yonetim.md#ecm2">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

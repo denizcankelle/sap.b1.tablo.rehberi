@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBOE tablosu: Senetler ve poliçeler (alınan ve verilen) | SAP Business One</title>
+<meta name="description" content="SAP Business One OBOE tablosu: Senetler ve poliçeler (alınan ve verilen). 23 alanın Türkçe açıklaması ve tipi: BoeKey, BoeNum, BoeType, BoeStatus, DueDate, PmntDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBOE.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBOE", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBOE.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>OBOE</code> tablosu</h1>
+<p>Senetler ve poliçeler (alınan ve verilen). SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p>Birincil anahtar: <code>BoeKey</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>BoeKey</code></td><td>Senedin iç numarası</td><td>int</td></tr>
+<tr><td><code>BoeNum</code></td><td>Senet numarası</td><td>int</td></tr>
+<tr><td><code>BoeType</code></td><td>Yönü (I: Alınan, O: Verilen)</td><td>char (1)</td></tr>
+<tr><td><code>BoeStatus</code></td><td>Durum (G: Oluşturuldu, S: Gönderildi, D: Yatırıldı, P: Ödendi, C: İptal, L: Kapalı, F: Başarısız, V: Satıcıya verildi)</td><td>char (1)</td></tr>
+<tr><td><code>DueDate</code></td><td>Senet vadesi</td><td>datetime</td></tr>
+<tr><td><code>PmntDate</code></td><td>Ödeme belgesinin tarihi</td><td>datetime</td></tr>
+<tr><td><code>PmntNum</code></td><td>Ödeme veya tahsilat belgesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BoeSum</code></td><td>Senet tutarı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeSumFC</code></td><td>Senet tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeSumSC</code></td><td>Senet tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeAcct</code></td><td>Senet hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PayMethCod</code></td><td>Ödeme yöntemi kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BPBankCod</code></td><td>Muhatabın banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BPBankAct</code></td><td>Muhatabın banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DepositNum</code></td><td>Yatırma belgesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>DepositTyp</code></td><td>Yatırma türü (C: Tahsile verme, D: İskonto)</td><td>char (1)</td></tr>
+<tr><td><code>TransNum</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>RefNum</code></td><td>Referans numarası</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Printed</code></td><td>Yazdırıldı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>BoeAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BoeAcct = AcctCode</td></tr>
+<tr><td><code>PayMethCod</code></td><td><a href="OPYM.html"><code>OPYM</code></a></td><td>PayMethCod = PayMethCod</td></tr>
+<tr><td><code>DepositNum</code></td><td><a href="ODPS.html"><code>ODPS</code></a></td><td>DepositNum = DeposId</td></tr>
+<tr><td><code>TransNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransNum = TransId</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ORCT.html"><code>ORCT</code></a>, <a href="BOT1.html"><code>BOT1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#oboe">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

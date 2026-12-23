@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWZ3 tablosu: Ödeme sihirbazının önerdiği belgeler | SAP Business One</title>
+<meta name="description" content="SAP Business One PWZ3 tablosu: Ödeme sihirbazının önerdiği belgeler. 19 alanın Türkçe açıklaması ve tipi: IdEntry, Line_ID, PymNum, CardCode, CardName, PymMeth.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PWZ3.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PWZ3", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PWZ3.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>PWZ3</code> tablosu</h1>
+<p>Ödeme sihirbazının önerdiği belgeler. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>IdEntry</code></td><td>Çalıştırma numarası</td><td>int</td></tr>
+<tr><td><code>Line_ID</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>PymNum</code></td><td>Ödeme numarası</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>PymMeth</code></td><td>Ödeme yöntemi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GLAccCode</code></td><td>Ana hesap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>InvKey</code></td><td>Belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>PostDate</code></td><td>Kayıt tarihi</td><td>datetime</td></tr>
+<tr><td><code>TotalLoc</code></td><td>Belge toplamı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DueBal</code></td><td>Kalan tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DueBalFC</code></td><td>Kalan tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PayAmount</code></td><td>Ödenecek tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PayAmntFC</code></td><td>Ödenecek tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSum</code></td><td>Vade indirimi tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InstId</code></td><td>Taksit numarası</td><td>smallint</td></tr>
+<tr><td><code>Checked</code></td><td>Seçili mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>IdEntry</code></td><td><a href="OPWZ.html"><code>OPWZ</code></a></td><td>IdEntry = IdNumber</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>PymMeth</code></td><td><a href="OPYM.html"><code>OPYM</code></a></td><td>PymMeth = PayMethCod</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#pwz3">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

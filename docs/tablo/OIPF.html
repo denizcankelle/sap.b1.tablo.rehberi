@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OIPF tablosu: İthalat masrafı (landed cost) başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One OIPF tablosu: İthalat masrafı (landed cost) başlığı. 34 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, DocDate, DocDueDate, TaxDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIPF.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OIPF", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIPF.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m11">İthalat ve Gümrük Masrafları</a></nav>
+<h1><code>OIPF</code> tablosu</h1>
+<p>İthalat masrafı (landed cost) başlığı. SAP Business One veritabanında, İthalat ve Gümrük Masrafları modülünde yer alır.</p>
+<p class="not">Navlun, gümrük ve sigorta gibi masrafları mal girişlerinin maliyetine dağıtır.</p>
+<p>Birincil anahtar: <code>DocEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>DocDueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>CardCode</code></td><td>Satıcı kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SuppName</code></td><td>Satıcı adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AgentCode</code></td><td>Aracı (gümrük müşaviri) kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AgentName</code></td><td>Aracı adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AgentNum</code></td><td>Dosya numarası</td><td>nvarchar (16)</td></tr>
+<tr><td><code>DocStatus</code></td><td>Belge durumu (O: Açık, C: Kapalı)</td><td>char (1)</td></tr>
+<tr><td><code>Canceled</code></td><td>İptal edildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>OpenForLaC</code></td><td>Yeni masraf dağıtımına açık mı</td><td>char (1)</td></tr>
+<tr><td><code>DocCur</code></td><td>Belge para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Belge kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpCustom</code></td><td>Öngörülen gümrük vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActCustom</code></td><td>Gerçekleşen gümrük vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExCustomFC</code></td><td>Öngörülen gümrük vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>incCustom</code></td><td>Gümrük vergisi maliyete eklensin mi</td><td>char (1)</td></tr>
+<tr><td><code>CostSum</code></td><td>Toplam masraf (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CostSumFC</code></td><td>Toplam masraf (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BeforeVat</code></td><td>Vergi öncesi toplam</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Belge toplamı, vergi dahil (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Belge toplamı, vergi dahil (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BillOfLad</code></td><td>Konşimento numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>JdtNum</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Descr</code></td><td>Açıklama</td><td>nvarchar (250)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>AgentCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>AgentCode = CardCode</td></tr>
+<tr><td><code>DocCur</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>DocCur = CurrCode</td></tr>
+<tr><td><code>JdtNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>JdtNum = TransId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="IPF1.html"><code>IPF1</code></a>, <a href="IPF2.html"><code>IPF2</code></a>, <a href="IPF3.html"><code>IPF3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/12-ithalat.md#oipf">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

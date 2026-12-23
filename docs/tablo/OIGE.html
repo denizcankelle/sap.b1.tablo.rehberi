@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OIGE tablosu: Stok çıkışı başlıkları | SAP Business One</title>
+<meta name="description" content="SAP Business One OIGE tablosu: Stok çıkışı başlıkları. 95 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, DocType, CANCELED, DocStatus, InvntSttus.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIGE.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OIGE", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIGE.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m5">Stok Belgeleri</a></nav>
+<h1><code>OIGE</code> tablosu</h1>
+<p>Stok çıkışı başlıkları. SAP Business One veritabanında, Stok Belgeleri modülünde yer alır.</p>
+<p class="not">Üretime çıkış da buraya yazılır; satırda <code>BaseType = 202</code> olur.</p>
+<p>Birincil anahtar: <code>DocEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Belge türü (I: Kalem, S: Hizmet)</td><td>char (1)</td></tr>
+<tr><td><code>CANCELED</code></td><td>İptal durumu (N: Geçerli, Y: İptal edilmiş belge, C: İptal eden belge)</td><td>char (1)</td></tr>
+<tr><td><code>DocStatus</code></td><td>Belge durumu (O: Açık, C: Kapalı)</td><td>char (1)</td></tr>
+<tr><td><code>InvntSttus</code></td><td>Depo durumu (O: Açık, C: Kapalı)</td><td>char (1)</td></tr>
+<tr><td><code>Handwrtten</code></td><td>Elle numara verildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Printed</code></td><td>Yazdırılma durumu (N: Asıl, Y: Kopya, A: Değiştirilmiş)</td><td>char (1)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü (60)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocSubType</code></td><td>Belge alt türü (--: Alt tür yok, DN: Borç dekontu, IE: Vergiden muaf fatura, RI: Ayrılmış fatura gibi)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>DocDueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı (belge anındaki)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Muhatap referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>int</td></tr>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>Address</code></td><td>Fatura adresi (metin)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Address2</code></td><td>Teslimat adresi (metin)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ShipToCode</code></td><td>Teslimat adresi kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PayToCode</code></td><td>Fatura adresi kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TrnspCode</code></td><td>Sevkiyat türü</td><td>smallint</td></tr>
+<tr><td><code>GroupNum</code></td><td>Ödeme koşulu</td><td>smallint</td></tr>
+<tr><td><code>PeyMethod</code></td><td>Ödeme yöntemi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Installmnt</code></td><td>Taksit sayısı</td><td>smallint</td></tr>
+<tr><td><code>DocCur</code></td><td>Belge para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Belge kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysRate</code></td><td>Sistem para birimi kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CurSource</code></td><td>Gösterilen para birimi (L: Yerel, S: Sistem, C: Muhatap)</td><td>char (1)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Belge indirimi (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSum</code></td><td>Belge indirimi tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSumFC</code></td><td>Belge indirimi tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPercent</code></td><td>Belge KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFC</code></td><td>KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumSy</code></td><td>KDV tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpns</code></td><td>Ek masraf toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpFC</code></td><td>Ek masraf toplamı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSum</code></td><td>Stopaj tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Stopaj tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDif</code></td><td>Yuvarlama farkı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Rounding</code></td><td>Yuvarlama yapılıyor mu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Belge toplamı, vergi dahil (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Belge toplamı, vergi dahil (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalSy</code></td><td>Belge toplamı, vergi dahil (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidToDate</code></td><td>Bugüne kadar ödenen veya kapatılan tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidFC</code></td><td>Bugüne kadar ödenen tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSys</code></td><td>Bugüne kadar ödenen tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrosProfit</code></td><td>Brüt kâr</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAmnt</code></td><td>Avans tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmPrcnt</code></td><td>Avans oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppl</code></td><td>Belgeye uygulanan avans tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>TransId</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>ReceiptNum</code></td><td>Belgeyle birlikte kaydedilen ödemenin numarası</td><td>int</td></tr>
+<tr><td><code>CtlAccount</code></td><td>Muhatabın kontrol hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Indicator</code></td><td>Gösterge</td><td>nvarchar (2)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
+<tr><td><code>PIndicator</code></td><td>Dönem göstergesi</td><td>nvarchar (10)</td></tr>
+<tr><td><code>Confirmed</code></td><td>Onaylı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>WddStatus</code></td><td>Onay süreci durumu (-: Onaysız, W: Bekliyor, Y: Onaylandı, N: Reddedildi, P: Belge oluşturuldu, A: Onaylayan oluşturdu, C: İptal)</td><td>char (1)</td></tr>
+<tr><td><code>draftKey</code></td><td>Kaynak taslağın iç numarası</td><td>int</td></tr>
+<tr><td><code>isIns</code></td><td>Ayrılmış (stok çıkışsız) fatura mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>UpdInvnt</code></td><td>Depo güncelleme türü</td><td>char (1)</td></tr>
+<tr><td><code>PartSupply</code></td><td>Kısmi teslimata izin var mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Ayırma (toplama) durumu</td><td>char (1)</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Şube adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Şubenin vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Çerçeve anlaşma numarası</td><td>int</td></tr>
+<tr><td><code>ReqDate</code></td><td>İstenen tarih</td><td>datetime</td></tr>
+<tr><td><code>CancelDate</code></td><td>İptal tarihi</td><td>datetime</td></tr>
+<tr><td><code>FromDate</code></td><td>Dönem başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>ToDate</code></td><td>Dönem bitişi</td><td>datetime</td></tr>
+<tr><td><code>LangCode</code></td><td>Belge dili</td><td>int</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Ek dosyaların kayıt numarası</td><td>int</td></tr>
+<tr><td><code>FolioPref</code></td><td>Folyo ön eki</td><td>nvarchar (4)</td></tr>
+<tr><td><code>FolioNum</code></td><td>Folyo numarası</td><td>int</td></tr>
+<tr><td><code>EDocNum</code></td><td>Elektronik belge numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EDocStatus</code></td><td>Elektronik belge durumu</td><td>char (1)</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Oluşturulma saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Son değişiklik saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>DocTime</code></td><td>Kayıt saati (SSDD biçiminde sayı)</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>TrnspCode</code></td><td><a href="OSHP.html"><code>OSHP</code></a></td><td>TrnspCode = TrnspCode</td></tr>
+<tr><td><code>GroupNum</code></td><td><a href="OCTG.html"><code>OCTG</code></a></td><td>GroupNum = GroupNum</td></tr>
+<tr><td><code>PeyMethod</code></td><td><a href="OPYM.html"><code>OPYM</code></a></td><td>PeyMethod = PayMethCod</td></tr>
+<tr><td><code>DocCur</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>DocCur = CurrCode</td></tr>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>CtlAccount</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CtlAccount = AcctCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>Indicator</code></td><td><a href="OIDC.html"><code>OIDC</code></a></td><td>Indicator = Code</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>draftKey</code></td><td><a href="ODRF.html"><code>ODRF</code></a></td><td>draftKey = DocEntry</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE2.html"><code>IGE2</code></a>, <a href="IGE3.html"><code>IGE3</code></a>, <a href="IGE4.html"><code>IGE4</code></a>, <a href="IGE5.html"><code>IGE5</code></a>, <a href="IGE6.html"><code>IGE6</code></a>, <a href="IGE7.html"><code>IGE7</code></a>, <a href="IGE8.html"><code>IGE8</code></a>, <a href="IGE9.html"><code>IGE9</code></a>, <a href="IGE10.html"><code>IGE10</code></a>, <a href="IGE11.html"><code>IGE11</code></a>, <a href="IGE12.html"><code>IGE12</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="IGE21.html"><code>IGE21</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/06-stok-belgeleri.md#oige">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

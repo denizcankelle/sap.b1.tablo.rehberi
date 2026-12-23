@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRR6 tablosu: Satıcıya iade talebi: taksitler | SAP Business One</title>
+<meta name="description" content="SAP Business One PRR6 tablosu: Satıcıya iade talebi: taksitler. 20 alanın Türkçe açıklaması ve tipi: DocEntry, InstlmntID, DueDate, Status, InstPrcnt, InsTotal.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRR6.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PRR6", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRR6.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m3">Satın Alma</a></nav>
+<h1><code>PRR6</code> tablosu</h1>
+<p>Satıcıya iade talebi: taksitler. SAP Business One veritabanında, Satın Alma modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DocEntry, InstlmntID</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>InstlmntID</code></td><td>Taksit numarası</td><td>smallint</td></tr>
+<tr><td><code>DueDate</code></td><td>Taksit vadesi</td><td>datetime</td></tr>
+<tr><td><code>Status</code></td><td>Taksit durumu (O: Açık, C: Kapalı)</td><td>char (1)</td></tr>
+<tr><td><code>InstPrcnt</code></td><td>Taksit oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InsTotal</code></td><td>Taksit tutarı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InsTotalFC</code></td><td>Taksit tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InsTotalSy</code></td><td>Taksit tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidToDate</code></td><td>Taksitin ödenen kısmı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidFC</code></td><td>Taksitin ödenen kısmı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSys</code></td><td>Taksitin ödenen kısmı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>Taksitteki KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFC</code></td><td>Taksitteki KDV (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpns</code></td><td>Taksitteki ek masraf</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSum</code></td><td>Taksitteki stopaj</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Uygulanan stopaj</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DunnLevel</code></td><td>İhtar seviyesi</td><td>int</td></tr>
+<tr><td><code>DunDate</code></td><td>Son ihtar tarihi</td><td>datetime</td></tr>
+<tr><td><code>TotalBlck</code></td><td>Ödemesi bloke tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OPRR.html"><code>OPRR</code></a></td><td>DocEntry = DocEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/04-satin-alma.md#prr6">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

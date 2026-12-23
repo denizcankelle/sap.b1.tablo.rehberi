@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OACT tablosu: Hesap planı: ana hesap kartları | SAP Business One</title>
+<meta name="description" content="SAP Business One OACT tablosu: Hesap planı: ana hesap kartları. 35 alanın Türkçe açıklaması ve tipi: AcctCode, FormatCode, AcctName, FrgnName, Postable, Levels.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OACT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OACT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OACT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m0">Finans ve Muhasebe</a></nav>
+<h1><code>OACT</code> tablosu</h1>
+<p>Hesap planı: ana hesap kartları. SAP Business One veritabanında, Finans ve Muhasebe modülünde yer alır.</p>
+<p class="not">Başlık hesapları da bu tablodadır. Yalnızca kayıt yapılabilen hesaplar için <code>Postable = &#x27;Y&#x27;</code> filtresi koyun.</p>
+<p class="not"><code>CurrTotal</code> anlık bakiyedir. Belirli bir tarihteki bakiye için <code>JDT1</code> satırlarını toplayın.</p>
+<p>Birincil anahtar: <code>AcctCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AcctCode</code></td><td>Ana hesap kodu; bölümlü hesapta iç kod</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FormatCode</code></td><td>Bölümlü hesabın birleşik kodu</td><td>nvarchar (210)</td></tr>
+<tr><td><code>AcctName</code></td><td>Hesap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FrgnName</code></td><td>Yabancı dildeki hesap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Postable</code></td><td>Kayıt yapılabilir mi (Y: Evet, N: Başlık hesabı)</td><td>char (1)</td></tr>
+<tr><td><code>Levels</code></td><td>Hesap planındaki seviye</td><td>smallint</td></tr>
+<tr><td><code>FatherNum</code></td><td>Üst hesap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GrpLine</code></td><td>Üst hesap altındaki sıra</td><td>int</td></tr>
+<tr><td><code>GroupMask</code></td><td>Hesap çekmecesi (1: Varlıklar, 2: Yükümlülükler, 3: Öz kaynaklar, 4: Gelirler, 5 ve üstü: maliyet, gider ve diğerleri) *</td><td>smallint</td></tr>
+<tr><td><code>ActType</code></td><td>Hesap türü (I: Gelir, E: Gider, N: Diğer)</td><td>char (1)</td></tr>
+<tr><td><code>CurrTotal</code></td><td>Güncel bakiye (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Güncel bakiye (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Güncel bakiye (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActCurr</code></td><td>Hesabın para birimi (##: Bütün para birimleri)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Finanse</code></td><td>Nakit hesabı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>LocManTran</code></td><td>Kontrol hesabı mı (Y: Evet, N: Hayır); evetse elle doğrudan kayıt yapılmaz</td><td>char (1)</td></tr>
+<tr><td><code>Budget</code></td><td>Bütçeye bağlı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>RealAcct</code></td><td>Gerçek hesap mı</td><td>char (1)</td></tr>
+<tr><td><code>RevalMatch</code></td><td>Kur değerlemesi yapılsın mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>RateTrans</code></td><td>Kur çevrimi yapılsın mı</td><td>char (1)</td></tr>
+<tr><td><code>Protected</code></td><td>Gizli hesap mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Segment_0</code></td><td>Hesap kodunun 1. bölümü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_1</code></td><td>Hesap kodunun 2. bölümü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Details</code></td><td>Ayrıntı açıklaması</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ExportCode</code></td><td>Dışa aktarma kodu</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ValidFor</code></td><td>Etkin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>ValidTo</code></td><td>Geçerlilik bitişi</td><td>datetime</td></tr>
+<tr><td><code>FrozenFor</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>FrozenFrom</code></td><td>Pasif olduğu dönemin başı</td><td>datetime</td></tr>
+<tr><td><code>FrozenTo</code></td><td>Pasif olduğu dönemin sonu</td><td>datetime</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>FatherNum</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>FatherNum = AcctCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="JDT2.html"><code>JDT2</code></a>, <a href="BTF1.html"><code>BTF1</code></a>, <a href="OACP.html"><code>OACP</code></a>, <a href="OBGT.html"><code>OBGT</code></a>, <a href="BGT1.html"><code>BGT1</code></a>, <a href="ITR1.html"><code>ITR1</code></a>, <a href="RCR1.html"><code>RCR1</code></a>, <a href="TRT1.html"><code>TRT1</code></a>, <a href="FRC1.html"><code>FRC1</code></a>, <a href="OCFT.html"><code>OCFT</code></a>, <a href="OGAR.html"><code>OGAR</code></a>, <a href="OCRD.html"><code>OCRD</code></a>, <a href="CRD3.html"><code>CRD3</code></a>, <a href="ODUT.html"><code>ODUT</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT5.html"><code>QUT5</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR5.html"><code>RDR5</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN5.html"><code>DLN5</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR5.html"><code>RRR5</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN5.html"><code>RDN5</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI5.html"><code>DPI5</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV5.html"><code>INV5</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN5.html"><code>RIN5</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ5.html"><code>PRQ5</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT5.html"><code>PQT5</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR5.html"><code>POR5</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN5.html"><code>PDN5</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR5.html"><code>PRR5</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD5.html"><code>RPD5</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO5.html"><code>DPO5</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH5.html"><code>PCH5</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC5.html"><code>RPC5</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="OITB.html"><code>OITB</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OIVL.html"><code>OIVL</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN5.html"><code>IGN5</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE5.html"><code>IGE5</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR5.html"><code>WTR5</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ5.html"><code>WTQ5</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="RCT1.html"><code>RCT1</code></a>, <a href="RCT3.html"><code>RCT3</code></a>, <a href="RCT4.html"><code>RCT4</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="VPM1.html"><code>VPM1</code></a>, <a href="VPM4.html"><code>VPM4</code></a>, <a href="PDF4.html"><code>PDF4</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="ODPT.html"><code>ODPT</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="DSC1.html"><code>DSC1</code></a>, <a href="OCRC.html"><code>OCRC</code></a>, <a href="OCRH.html"><code>OCRH</code></a>, <a href="OCRV.html"><code>OCRV</code></a>, <a href="OPYM.html"><code>OPYM</code></a>, <a href="OBTC.html"><code>OBTC</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OADT.html"><code>OADT</code></a>, <a href="ACQ1.html"><code>ACQ1</code></a>, <a href="ACD1.html"><code>ACD1</code></a>, <a href="FTR1.html"><code>FTR1</code></a>, <a href="RTI1.html"><code>RTI1</code></a>, <a href="MDP1.html"><code>MDP1</code></a>, <a href="OVTG.html"><code>OVTG</code></a>, <a href="OWHT.html"><code>OWHT</code></a>, <a href="OSTA.html"><code>OSTA</code></a>, <a href="TAX1.html"><code>TAX1</code></a>, <a href="WTX1.html"><code>WTX1</code></a>, <a href="IPF2.html"><code>IPF2</code></a>, <a href="IPF3.html"><code>IPF3</code></a>, <a href="OALC.html"><code>OALC</code></a>, <a href="OARG.html"><code>OARG</code></a>, <a href="OEXD.html"><code>OEXD</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF5.html"><code>DRF5</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#oact">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

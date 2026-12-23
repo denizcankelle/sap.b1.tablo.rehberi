@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCPR tablosu: İlgili kişiler | SAP Business One</title>
+<meta name="description" content="SAP Business One OCPR tablosu: İlgili kişiler. 22 alanın Türkçe açıklaması ve tipi: CntctCode, CardCode, Name, Title, FirstName, MiddleName.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCPR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCPR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCPR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m1">İş Ortakları</a></nav>
+<h1><code>OCPR</code> tablosu</h1>
+<p>İlgili kişiler. SAP Business One veritabanında, İş Ortakları modülünde yer alır.</p>
+<p>Birincil anahtar: <code>CntctCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Name</code></td><td>İlgili kişi kodu (kısa ad)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Title</code></td><td>Unvan</td><td>nvarchar (10)</td></tr>
+<tr><td><code>FirstName</code></td><td>Ad</td><td>nvarchar (50)</td></tr>
+<tr><td><code>MiddleName</code></td><td>İkinci ad</td><td>nvarchar (50)</td></tr>
+<tr><td><code>LastName</code></td><td>Soyadı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Position</code></td><td>Görevi</td><td>nvarchar (90)</td></tr>
+<tr><td><code>Address</code></td><td>Adres</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Tel1</code></td><td>Telefon 1</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Tel2</code></td><td>Telefon 2</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Cellolar</code></td><td>Cep telefonu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Fax</code></td><td>Faks</td><td>nvarchar (20)</td></tr>
+<tr><td><code>E_MailL</code></td><td>E-posta</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BirthDate</code></td><td>Doğum tarihi</td><td>datetime</td></tr>
+<tr><td><code>Gender</code></td><td>Cinsiyet</td><td>char (1)</td></tr>
+<tr><td><code>Profession</code></td><td>Meslek</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EmlGrpCode</code></td><td>E-posta grubu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BlockComm</code></td><td>Pazarlama iletişimi engelli mi</td><td>char (1)</td></tr>
+<tr><td><code>Active</code></td><td>Etkin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Notes1</code></td><td>Not 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Notes2</code></td><td>Not 2</td><td>nvarchar (100)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>EmlGrpCode</code></td><td><a href="OEGP.html"><code>OEGP</code></a></td><td>EmlGrpCode = EmlGrpCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="CPN1.html"><code>CPN1</code></a>, <a href="OOAT.html"><code>OOAT</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="OCTR.html"><code>OCTR</code></a>, <a href="OOPR.html"><code>OOPR</code></a>, <a href="OPR1.html"><code>OPR1</code></a>, <a href="OCLG.html"><code>OCLG</code></a>, <a href="ODRF.html"><code>ODRF</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/02-is-ortaklari.md#ocpr">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

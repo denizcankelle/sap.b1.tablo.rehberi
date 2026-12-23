@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCT3 tablosu: Tahsilatın kredi kartı ödemeleri | SAP Business One</title>
+<meta name="description" content="SAP Business One RCT3 tablosu: Tahsilatın kredi kartı ödemeleri. 15 alanın Türkçe açıklaması ve tipi: DocNum, LineID, CreditCard, CreditAcct, CrCardNum, CardValid.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RCT3.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "RCT3", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RCT3.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>RCT3</code> tablosu</h1>
+<p>Tahsilatın kredi kartı ödemeleri. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p class="not">Kart numarası ve kart sahibi bilgisi hassas veridir; raporlara koymayın.</p>
+<p>Birincil anahtar: <code>DocNum, LineID *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td>Tahsilatın iç numarası (<code>ORCT.DocEntry</code>)</td><td>int</td></tr>
+<tr><td><code>LineID</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>CreditCard</code></td><td>Kredi kartı türü</td><td>smallint</td></tr>
+<tr><td><code>CreditAcct</code></td><td>Kredi kartı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CrCardNum</code></td><td>Kart numarası (hassas veri)</td><td>nvarchar (64)</td></tr>
+<tr><td><code>CardValid</code></td><td>Kartın son kullanma tarihi</td><td>datetime</td></tr>
+<tr><td><code>VoucherNum</code></td><td>Slip numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CrTypeCode</code></td><td>Kredi kartı ödeme yöntemi</td><td>smallint</td></tr>
+<tr><td><code>NumOfPmnts</code></td><td>Taksit sayısı</td><td>smallint</td></tr>
+<tr><td><code>FirstDue</code></td><td>İlk ödeme tarihi</td><td>datetime</td></tr>
+<tr><td><code>FirstSum</code></td><td>İlk ödeme tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AddPmntSum</code></td><td>Diğer taksitlerin tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CreditSum</code></td><td>Toplam tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CreditCur</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ConfNum</code></td><td>Onay numarası</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td><a href="ORCT.html"><code>ORCT</code></a></td><td>DocNum = DocEntry</td></tr>
+<tr><td><code>CreditCard</code></td><td><a href="OCRC.html"><code>OCRC</code></a></td><td>CreditCard = CreditCard</td></tr>
+<tr><td><code>CreditAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CreditAcct = AcctCode</td></tr>
+<tr><td><code>CrTypeCode</code></td><td><a href="OCRP.html"><code>OCRP</code></a></td><td>CrTypeCode = CrTypeCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#rct3">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

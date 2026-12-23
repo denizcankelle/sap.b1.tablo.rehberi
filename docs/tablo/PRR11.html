@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRR11 tablosu: Satıcıya iade talebi: düşülen avansların KDV grubu bazında ayrıntısı | SAP Business One</title>
+<meta name="description" content="SAP Business One PRR11 tablosu: Satıcıya iade talebi: düşülen avansların KDV grubu bazında ayrıntısı. 18 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, LineSeq, BaseAbs, BaseType, VatGroup.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRR11.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PRR11", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRR11.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m3">Satın Alma</a></nav>
+<h1><code>PRR11</code> tablosu</h1>
+<p>Satıcıya iade talebi: düşülen avansların KDV grubu bazında ayrıntısı. SAP Business One veritabanında, Satın Alma modülünde yer alır.</p>
+<p class="not">Avans düşülmeyen belgelerde boştur.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>LineSeq</code></td><td>Ayrıntı satırının sırası</td><td>int</td></tr>
+<tr><td><code>BaseAbs</code></td><td>Avans faturasının iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseType</code></td><td>Avans faturasının nesne türü</td><td>int</td></tr>
+<tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineTotal</code></td><td>Düşülen net tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Düşülen net tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>Düşülen KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>Düşülen KDV (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Gross</code></td><td>Düşülen brüt tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseNet</code></td><td>Avans faturasındaki net tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVat</code></td><td>Avans faturasındaki KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseGross</code></td><td>Avans faturasındaki brüt tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Vergi kodu (vergi kodlu yerelleştirmelerde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>IsGross</code></td><td>Tutarlar brüt mü girildi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OPRR.html"><code>OPRR</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/04-satin-alma.md#prr11">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

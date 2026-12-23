@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OADT tablosu: Duran varlık hesap belirleme: hangi işlem hangi ana hesaba yazılır | SAP Business One</title>
+<meta name="description" content="SAP Business One OADT tablosu: Duran varlık hesap belirleme: hangi işlem hangi ana hesaba yazılır. 15 alanın Türkçe açıklaması ve tipi: Code, Descr, BalanceAct, ClrAcqAct, OrdDprAct, OrdDprAcc.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OADT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OADT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OADT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m9">Duran Varlıklar</a></nav>
+<h1><code>OADT</code> tablosu</h1>
+<p>Duran varlık hesap belirleme: hangi işlem hangi ana hesaba yazılır. SAP Business One veritabanında, Duran Varlıklar modülünde yer alır.</p>
+<p>Birincil anahtar: <code>Code</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Hesap belirleme kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Descr</code></td><td>Açıklama</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BalanceAct</code></td><td>Duran varlığın bilanço hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ClrAcqAct</code></td><td>Alış ara hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OrdDprAct</code></td><td>Olağan amortisman gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OrdDprAcc</code></td><td>Olağan birikmiş amortisman hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UnpDprAct</code></td><td>Plan dışı amortisman gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UnpDprAcc</code></td><td>Plan dışı birikmiş amortisman hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SpDprAct</code></td><td>Özel amortisman gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SpDprAcc</code></td><td>Özel birikmiş amortisman hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevResvAct</code></td><td>Yeniden değerleme fonu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevReAct</code></td><td>Elden çıkarma gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SaRevNAct</code></td><td>Satış geliri hesabı (net yöntem)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReExpNAct</code></td><td>Elden çıkarma zararı hesabı (net yöntem)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReRevNAct</code></td><td>Elden çıkarma kârı hesabı (net yöntem)</td><td>nvarchar (15)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>BalanceAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalanceAct = AcctCode</td></tr>
+<tr><td><code>OrdDprAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>OrdDprAct = AcctCode</td></tr>
+<tr><td><code>OrdDprAcc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>OrdDprAcc = AcctCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="DRN1.html"><code>DRN1</code></a>, <a href="DRN2.html"><code>DRN2</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/10-duran-varlik.md#oadt">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

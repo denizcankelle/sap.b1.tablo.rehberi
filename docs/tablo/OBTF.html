@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBTF tablosu: Fiş yığını: henüz kaydedilmemiş muhasebe fişi başlıkları | SAP Business One</title>
+<meta name="description" content="SAP Business One OBTF tablosu: Fiş yığını: henüz kaydedilmemiş muhasebe fişi başlıkları. 18 alanın Türkçe açıklaması ve tipi: BatchNum, TransId, BtfStatus, RefDate, DueDate, TaxDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBTF.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBTF", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBTF.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m0">Finans ve Muhasebe</a></nav>
+<h1><code>OBTF</code> tablosu</h1>
+<p>Fiş yığını: henüz kaydedilmemiş muhasebe fişi başlıkları. SAP Business One veritabanında, Finans ve Muhasebe modülünde yer alır.</p>
+<p class="not">Buradaki kayıtlar bakiyelere girmez. Yığın kaydedilince fiş <code>OJDT</code> tablosuna yazılır.</p>
+<p>Birincil anahtar: <code>BatchNum, TransId</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>BatchNum</code></td><td>Fiş yığını numarası</td><td>int</td></tr>
+<tr><td><code>TransId</code></td><td>Yığındaki fişin numarası</td><td>int</td></tr>
+<tr><td><code>BtfStatus</code></td><td>Durum (O: Açık, C: Kaydedildi) *</td><td>char (1)</td></tr>
+<tr><td><code>RefDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>DueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>Memo</code></td><td>Açıklama</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>LocTotal</code></td><td>Fiş toplamı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Fiş toplamı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Fiş toplamı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TransCurr</code></td><td>Fişin para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>TransRate</code></td><td>Fiş kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>BatchNum</code></td><td><a href="OBTD.html"><code>OBTD</code></a></td><td>BatchNum = BatchNum</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="BTF1.html"><code>BTF1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#obtf">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRQ10 tablosu: Satın alma talebi: metin ve ara toplam satırları | SAP Business One</title>
+<meta name="description" content="SAP Business One PRQ10 tablosu: Satın alma talebi: metin ve ara toplam satırları. 7 alanın Türkçe açıklaması ve tipi: DocEntry, LineSeq, AftLineNum, OrderNum, LineType, LineText.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRQ10.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PRQ10", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRQ10.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m3">Satın Alma</a></nav>
+<h1><code>PRQ10</code> tablosu</h1>
+<p>Satın alma talebi: metin ve ara toplam satırları. SAP Business One veritabanında, Satın Alma modülünde yer alır.</p>
+<p class="not">Kalem satırları burada değil, belgenin <code>1</code> numaralı tablosundadır.</p>
+<p>Birincil anahtar: <code>DocEntry, LineSeq *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineSeq</code></td><td>Özel satırın sırası</td><td>int</td></tr>
+<tr><td><code>AftLineNum</code></td><td>Hangi kalem satırından sonra geldiği</td><td>int</td></tr>
+<tr><td><code>OrderNum</code></td><td>Aynı yerdeki özel satırların sırası</td><td>int</td></tr>
+<tr><td><code>LineType</code></td><td>Satır türü (T: Metin, S: Ara toplam) *</td><td>char (1)</td></tr>
+<tr><td><code>LineText</code></td><td>Satır metni</td><td>ntext</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OPRQ.html"><code>OPRQ</code></a></td><td>DocEntry = DocEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/04-satin-alma.md#prq10">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

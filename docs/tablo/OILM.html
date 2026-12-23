@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OILM tablosu: Stok hareket günlüğü: hareketin belge ve muhatap bilgileri | SAP Business One</title>
+<meta name="description" content="SAP Business One OILM tablosu: Stok hareket günlüğü: hareketin belge ve muhatap bilgileri. 29 alanın Türkçe açıklaması ve tipi: MessageID, DocEntry, TransType, DocLineNum, ItemCode, Dscription.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OILM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OILM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OILM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OILM</code> tablosu</h1>
+<p>Stok hareket günlüğü: hareketin belge ve muhatap bilgileri. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p>Birincil anahtar: <code>MessageID *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>MessageID</code></td><td>Günlük kaydının numarası</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>İşlemin nesne türü (13: Müşteri faturası, 24: Tahsilat, 30: Elle girilen fiş gibi)</td><td>int</td></tr>
+<tr><td><code>DocLineNum</code></td><td>Belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Dscription</code></td><td>Kalem veya hizmet açıklaması</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Quantity</code></td><td>Miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EffectQty</code></td><td>Stoka etki eden miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LocType</code></td><td>Yer türü (64: Depo)</td><td>smallint</td></tr>
+<tr><td><code>LocCode</code></td><td>Yer (depo) kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>TotalLC</code></td><td>Toplam (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFC</code></td><td>Toplam (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Price</code></td><td>Birim fiyat</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BPCardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>BaseType</code></td><td>Kaynak belgenin nesne türü; kaynak yoksa -1</td><td>int</td></tr>
+<tr><td><code>BaseAbsEnt</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Kaynak belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>ActionType</code></td><td>İşlem türü (giriş, çıkış, değerleme gibi)</td><td>int</td></tr>
+<tr><td><code>AccumType</code></td><td>Birikim türü</td><td>int</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>PrjCode</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>LocCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>LocCode = WhsCode</td></tr>
+<tr><td><code>BPCardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>BPCardCode = CardCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>PrjCode</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>PrjCode = PrjCode</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OIVL.html"><code>OIVL</code></a>, <a href="ILM1.html"><code>ILM1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oilm">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>
