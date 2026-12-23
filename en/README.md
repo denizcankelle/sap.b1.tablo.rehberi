@@ -43,7 +43,7 @@ In the sales, purchasing, inventory document and draft modules, the child tables
 
 - [List of all tables](https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html): a separate page for each table
 - [Quick start, object types (`ObjType`) and code lists](guide/tables.md)
-- [Ready-made reports](reports/README.md): aging, business partner balances, trial balance, stock, open orders, monthly sales, best-selling items, slow-moving stock, cash and bank, checks, purchasing differences, master data changes, pending approvals, expiration dates, production orders, sales by sales employee. Each report is written separately for SQL Server and HANA.
+- [Ready-made reports](reports/README.md): aging, business partner balances, trial balance, stock, open orders, monthly sales, best-selling items, slow-moving stock, cash and bank, checks, purchasing differences, master data changes, pending approvals, expiration dates, production orders, sales by sales employee, profitability, inventory turnover, purchasing performance, VAT check. Each report is written separately for SQL Server and HANA.
 - [Table relationships](guide/relations.md)
 - [Common mistakes](guide/common-mistakes.md): canceled documents, `DocEntry` and `DocNum`, down payment invoices, double quotes in HANA
 - [Information specific to Türkiye](guide/turkey.md)

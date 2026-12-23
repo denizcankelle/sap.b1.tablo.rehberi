@@ -25,6 +25,10 @@ Each report has two versions with the same result: SQL Server and SAP HANA. The 
 | [Batches close to expiration](17-son-kullanma-tarihi.sql) | Batches in stock that have expired or will expire within 90 days |
 | [Open production orders](18-acik-uretim-emirleri.sql) | Planned, produced and remaining quantity of released orders and their delay |
 | [Sales by sales employee](19-satis-elemani-satislari.sql) | Sales, returns and net sales; excluding VAT and canceled documents |
+| [Item profitability](20-urun-karliligi.sql) | Net sales, cost, profit and margin by item |
+| [Inventory turnover](21-stok-devir-hizi.sql) | Issues divided by average stock, and days on hand |
+| [Purchasing performance](22-satinalma-performansi.sql) | On-time delivery, delay and fill rate by vendor |
+| [VAT check](23-kdv-kontrolu.sql) | Differences between recorded VAT and VAT calculated from the rate |
 
 ## HANA versions
 
@@ -47,6 +51,10 @@ Each report has two versions with the same result: SQL Server and SAP HANA. The 
 - [Batches close to expiration](17-son-kullanma-tarihi-hana.sql)
 - [Open production orders](18-acik-uretim-emirleri-hana.sql)
 - [Sales by sales employee](19-satis-elemani-satislari-hana.sql)
+- [Item profitability](20-urun-karliligi-hana.sql)
+- [Inventory turnover](21-stok-devir-hizi-hana.sql)
+- [Purchasing performance](22-satinalma-performansi-hana.sql)
+- [VAT check](23-kdv-kontrolu-hana.sql)
 
 ## Before you run them
 
