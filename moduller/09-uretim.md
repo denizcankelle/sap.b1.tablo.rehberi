@@ -1,14 +1,14 @@
 # Üretim ve MRP Modülü
 
-[← Ana sayfa](../README.md) · 28 tablo
+[← Ana sayfa](../README.md) · 36 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
 | [`OITT`](#oitt) | Reçete (ürün ağacı) başlığı | 13 |
 | [`ITT1`](#itt1) | Reçete bileşenleri | 20 |
 | [`ITT2`](#itt2) | Reçetenin rota aşamaları | 6 |
-| [`OWOR`](#owor) | Üretim emri başlığı | 31 |
-| [`WOR1`](#wor1) | Üretim emri bileşenleri ve kaynakları | 25 |
+| [`OWOR`](#owor) | Üretim emri başlığı | 60 |
+| [`WOR1`](#wor1) | Üretim emri bileşenleri ve kaynakları | 43 |
 | [`WOR2`](#wor2) | Üretim emrinin bağlı olduğu satış siparişleri | 4 |
 | [`WOR4`](#wor4) | Üretim emrinin rota aşamaları | 10 |
 | [`WOR5`](#wor5) | Üretim emrinin ilişkili belgeleri | 8 |
@@ -32,6 +32,14 @@
 | [`ORCM`](#orcm) | MRP sipariş önerileri | 9 |
 | [`OFCT`](#ofct) | Satış tahminleri başlığı | 6 |
 | [`FCT1`](#fct1) | Satış tahmini satırları | 6 |
+| [`WOR3`](#wor3) | Üretim emri kapanışında sapmaların stoka dağıtımı | 9 |
+| [`RSC3`](#rsc3) | Kaynağa bağlı duran varlıklar | 2 |
+| [`RSC5`](#rsc5) | Kaynağın tercih edilen satıcıları | 2 |
+| [`ORTL`](#ortl) | Üretim kaynaklarının (makine, işçilik) hareketleri | 16 |
+| [`RTL1`](#rtl1) | Kaynak hareketinin maliyet bileşenleri | 7 |
+| [`ODRC`](#odrc) | Kaynaklar için gelişmiş hesap belirleme ölçütleri | 6 |
+| [`OGRS`](#ogrs) | Kaynaklar için gelişmiş hesap belirleme kuralları | 12 |
+| [`ODPH`](#odph) | Talep planlama şablonları | 4 |
 
 ## OITT
 
@@ -180,6 +188,35 @@ Reçetenin rota aşamaları
 | `PickRmrk` | nvarchar | 254 | Ayırma açıklaması |
 | `CreateDate` | datetime |  | Oluşturulma tarihi |
 | `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `LineDirty` | int |  | Satırlar değiştirildi mi |
+| `Printed` | char | 1 | Yazdırıldı mı (Y: Evet, N: Hayır) |
+| `PIndicator` | nvarchar | 10 | Dönem göstergesi |
+| `OcrCode2` | nvarchar | 8 | 2. boyutun dağıtım kuralı |
+| `OcrCode3` | nvarchar | 8 | 3. boyutun dağıtım kuralı |
+| `OcrCode4` | nvarchar | 8 | 4. boyutun dağıtım kuralı |
+| `OcrCode5` | nvarchar | 8 | 5. boyutun dağıtım kuralı |
+| `SeqCode` | smallint |  | Mali sıra kodu (Brezilya) |
+| `Serial` | int |  | Mali seri numarası (Brezilya) |
+| `SeriesStr` | nvarchar | 3 | Mali seri metni (Brezilya) |
+| `SubStr` | nvarchar | 3 | Mali alt seri metni (Brezilya) |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `UserSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+| `SupplCode` | nvarchar | 254 | Ek kod |
+| `SysCloseDt` | datetime |  | Sistemin kapattığı tarih |
+| `SysCloseTm` | smallint |  | Sistemin kapattığı saat |
+| `CloseVerNm` | nvarchar | 11 | Kapatan program sürümü |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `RouDatCalc` | char | 1 | Rota tarihlerinin hesaplanma yöntemi |
+| `UpdAlloc` | char | 1 | Kaynak ayırma güncellensin mi |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `UpdateTS` | int |  | Son değişiklik saati (SSDDSN biçiminde sayı) |
+| `VersionNum` | nvarchar | 11 | Kaydı oluşturan program sürümü |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `SAPPassprt` | ntext |  | Teknik izleme bilgisi (SAP Passport) |
+| `AtcEntry` | int |  | Ek dosyaların kayıt numarası |
+| `Attachment` | ntext |  | Ek dosya yolu |
+| `ReopOriDoc` | char |  | İade kaynak siparişi yeniden açsın mı |
 
 **İlişkiler**
 
@@ -195,6 +232,11 @@ Reçetenin rota aşamaları
 | `Project` | [`OPRJ`](01-finans.md#oprj) | `Project` = `PrjCode` |
 | `TransId` | [`OJDT`](01-finans.md#ojdt) | `TransId` = `TransId` |
 | `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
+| `OcrCode2` | [`OOCR`](01-finans.md#oocr) | `OcrCode2` = `OcrCode` |
+| `OcrCode3` | [`OOCR`](01-finans.md#oocr) | `OcrCode3` = `OcrCode` |
+| `OcrCode4` | [`OOCR`](01-finans.md#oocr) | `OcrCode4` = `OcrCode` |
+| `OcrCode5` | [`OOCR`](01-finans.md#oocr) | `OcrCode5` = `OcrCode` |
+| `AtcEntry` | [`OATC`](17-yonetim.md#oatc) | `AtcEntry` = `AbsEntry` |
 
 ## WOR1
 
@@ -231,6 +273,24 @@ Reçetenin rota aşamaları
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `LineText` | ntext |  | Satır metni |
+| `OcrCode2` | nvarchar | 8 | 2. boyutun dağıtım kuralı |
+| `OcrCode3` | nvarchar | 8 | 3. boyutun dağıtım kuralı |
+| `OcrCode4` | nvarchar | 8 | 4. boyutun dağıtım kuralı |
+| `OcrCode5` | nvarchar | 8 | 5. boyutun dağıtım kuralı |
+| `LocCode` | int |  | Yer kodu |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `UomEntry` | int |  | Ölçü biriminin iç numarası |
+| `PickIdNo` | int |  | Ayırma listesinin numarası |
+| `ResAlloc` | char | 1 | Kaynak ayırma yöntemi (S: Başlangıçta, D: Bitişte, F: Başlangıçtan ileri gibi) |
+| `BaseQtyNum` | numeric | 19,6 | Temel miktarın payı |
+| `BaseQtyDen` | numeric | 19,6 | Temel miktarın paydası |
+| `ReqDays` | numeric | 19,6 | Gereken gün sayısı |
+| `RtCalcProp` | numeric | 19,6 | Rota hesaplama oranı |
+| `PoDocType` | int |  | Bağlı satın alma belgesinin türü |
+| `PoDocNum` | int |  | Bağlı satın alma belgesinin numarası |
+| `PoDocEntry` | int |  | Bağlı satın alma belgesinin iç numarası |
+| `PoLineNum` | int |  | Oluşan satın alma siparişinin satır numarası |
+| `PoQuantity` | numeric |  | Bağlı satın alma belgesindeki miktar |
 
 **İlişkiler**
 
@@ -241,6 +301,11 @@ Reçetenin rota aşamaları
 | `wareHouse` | [`OWHS`](05-stok.md#owhs) | `wareHouse` = `WhsCode` |
 | `OcrCode` | [`OOCR`](01-finans.md#oocr) | `OcrCode` = `OcrCode` |
 | `Project` | [`OPRJ`](01-finans.md#oprj) | `Project` = `PrjCode` |
+| `OcrCode2` | [`OOCR`](01-finans.md#oocr) | `OcrCode2` = `OcrCode` |
+| `OcrCode3` | [`OOCR`](01-finans.md#oocr) | `OcrCode3` = `OcrCode` |
+| `OcrCode4` | [`OOCR`](01-finans.md#oocr) | `OcrCode4` = `OcrCode` |
+| `OcrCode5` | [`OOCR`](01-finans.md#oocr) | `OcrCode5` = `OcrCode` |
+| `UomEntry` | [`OUOM`](05-stok.md#ouom) | `UomEntry` = `UomEntry` |
 
 ## WOR2
 
@@ -789,3 +854,195 @@ Satış tahmini satırları
 | `AbsID` | [`OFCT`](#ofct) | `AbsID` = `AbsID` |
 | `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
 | `WhsCode` | [`OWHS`](05-stok.md#owhs) | `WhsCode` = `WhsCode` |
+
+## WOR3
+
+Üretim emri kapanışında sapmaların stoka dağıtımı
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `LayerID` | int |  | Stok katmanı numarası |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `RToStock` | numeric | 19,6 | Stoka yazılan tutar |
+| `RToStockSc` | numeric | 19,6 | Stoka yazılan tutar (sistem para birimi) |
+| `IVLTransSe` | int |  | Stok değerleme hareketinin numarası |
+| `SnbAbsEnt` | int |  | Seri veya parti kartının iç numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OWOR`](#owor) | `DocEntry` = `DocEntry` |
+| `WhsCode` | [`OWHS`](05-stok.md#owhs) | `WhsCode` = `WhsCode` |
+| `IVLTransSe` | [`OIVL`](05-stok.md#oivl) | `IVLTransSe` = `TransSeq` |
+
+## RSC3
+
+Kaynağa bağlı duran varlıklar
+
+**Birincil anahtar:** `ResCode`, `ItemCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ResCode` | nvarchar | 50 | Kaynak kodu |
+| `ItemCode` | nvarchar | 50 | Duran varlık kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ResCode` | [`ORSC`](#orsc) | `ResCode` = `ResCode` |
+| `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
+
+## RSC5
+
+Kaynağın tercih edilen satıcıları
+
+**Birincil anahtar:** `ResCode`, `VendorCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ResCode` | nvarchar | 50 | Kaynak kodu |
+| `VendorCode` | nvarchar | 15 | Satıcı kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ResCode` | [`ORSC`](#orsc) | `ResCode` = `ResCode` |
+| `VendorCode` | [`OCRD`](02-is-ortaklari.md#ocrd) | `VendorCode` = `CardCode` |
+
+## ORTL
+
+Üretim kaynaklarının (makine, işçilik) hareketleri
+
+> Kalemlerdeki stok hareketinin kaynak karşılığıdır.
+
+**Birincil anahtar:** `LogEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `LogEntry` | int |  | Hareket numarası |
+| `ResCode` | nvarchar | 50 | Kaynak kodu |
+| `DocType` | int |  | Belgenin nesne türü |
+| `DocEntry` | int |  | Belgenin iç numarası |
+| `DocNum` | nvarchar | 11 | Belge numarası |
+| `DocLine` | int |  | Belgenin satır numarası |
+| `BaseType` | int |  | Kaynak belgenin nesne türü |
+| `BaseEntry` | int |  | Kaynak belgenin iç numarası |
+| `BaseLine` | int |  | Kaynak belgenin satır numarası |
+| `LocCode` | nvarchar | 8 | Depo kodu |
+| `PostDate` | datetime |  | Kayıt tarihi |
+| `DocQty` | numeric | 19,6 | Miktar |
+| `OpenQty` | numeric | 19,6 | Açık miktar |
+| `Price` | numeric | 19,6 | Birim maliyet |
+| `LineTotal` | numeric | 19,6 | Satır tutarı (yerel para birimi) |
+| `StgSeqNum` | int |  | Üretim aşamasının sırası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ResCode` | [`ORSC`](#orsc) | `ResCode` = `ResCode` |
+| `LocCode` | [`OWHS`](05-stok.md#owhs) | `LocCode` = `WhsCode` |
+
+## RTL1
+
+Kaynak hareketinin maliyet bileşenleri
+
+**Birincil anahtar:** `LogEntry`, `StdCostNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `LogEntry` | int |  | Hareket numarası |
+| `StdCostNum` | int |  | Standart maliyet bileşeni numarası |
+| `BaseLogEnt` | int |  | Kaynak hareketin numarası |
+| `DocQty` | numeric | 19,6 | Miktar |
+| `Price` | numeric | 19,6 | Birim maliyet |
+| `Total` | numeric | 19,6 | Tutar |
+| `OpenTotal` | numeric | 19,6 | Açık tutar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `LogEntry` | [`ORTL`](#ortl) | `LogEntry` = `LogEntry` |
+
+## ODRC
+
+Kaynaklar için gelişmiş hesap belirleme ölçütleri
+
+**Birincil anahtar:** `DmcId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DmcId` | int |  | Ölçüt numarası |
+| `DmcAlias` | nvarchar | 100 | Ölçüt alanı |
+| `Active` | char | 1 | Etkin mi (Y: Evet, N: Hayır) |
+| `Priority` | smallint |  | Öncelik sırası |
+| `AdvRulCol` | smallint |  | Kural tablosundaki karşılık alanı |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+## OGRS
+
+Kaynaklar için gelişmiş hesap belirleme kuralları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `RuleCode` | nvarchar | 20 | Kural kodu |
+| `PeriodCat` | nvarchar | 10 | Mali yıl (dönem kategorisi) |
+| `ResCode` | nvarchar | 50 | Kaynak kodu |
+| `ResGrpCod` | smallint |  | Kaynak grubu numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `BPGrpCod` | smallint |  | Muhatap grubu |
+| `ShipCountr` | nvarchar | 3 | Teslimat ülkesi |
+| `GLMethod` | char | 1 | Hesabın nereden alınacağı |
+| `Comments` | nvarchar | 254 | Açıklama |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ResCode` | [`ORSC`](#orsc) | `ResCode` = `ResCode` |
+| `ResGrpCod` | [`ORSB`](#orsb) | `ResGrpCod` = `ResGrpCod` |
+| `WhsCode` | [`OWHS`](05-stok.md#owhs) | `WhsCode` = `WhsCode` |
+| `BPGrpCod` | [`OCRG`](02-is-ortaklari.md#ocrg) | `BPGrpCod` = `GroupCode` |
+
+## ODPH
+
+Talep planlama şablonları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `TmpltName` | nvarchar | 100 | Şablon adı |
+| `TmpltCnt` | ntext |  | Şablon içeriği |
+| `CrtDate` | datetime |  | Oluşturulma tarihi |

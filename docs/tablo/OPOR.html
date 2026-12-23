@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OPOR tablosu: Satın alma siparişi başlıkları | SAP Business One</title>
-<meta name="description" content="SAP Business One OPOR tablosu: Satın alma siparişi başlıkları. 95 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, DocType, CANCELED, DocStatus, InvntSttus.">
+<meta name="description" content="SAP Business One OPOR tablosu: Satın alma siparişi başlıkları. 428 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, DocType, CANCELED, DocStatus, InvntSttus.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OPOR.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -34,9 +34,9 @@
 <tr><td><code>DocDueDate</code></td><td>Teslim tarihi</td><td>datetime</td></tr>
 <tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
 <tr><td><code>CardCode</code></td><td>Satıcı kodu</td><td>nvarchar (15)</td></tr>
-<tr><td><code>CardName</code></td><td>Satıcı adı (belge anındaki)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardName</code></td><td>Satıcı adı (belge anındaki)</td><td>nvarchar (200)</td></tr>
 <tr><td><code>LicTradNum</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
-<tr><td><code>NumAtCard</code></td><td>Satıcı referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Satıcı referans numarası</td><td>nvarchar (200)</td></tr>
 <tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
 <tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>int</td></tr>
 <tr><td><code>SlpCode</code></td><td>Satın alma sorumlusu kodu</td><td>int</td></tr>
@@ -76,7 +76,7 @@
 <tr><td><code>DpmPrcnt</code></td><td>Avans oranı (%)</td><td>numeric (19,6)</td></tr>
 <tr><td><code>DpmAppl</code></td><td>Belgeye uygulanan avans tutarı</td><td>numeric (19,6)</td></tr>
 <tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
-<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (254)</td></tr>
 <tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
 <tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
 <tr><td><code>TransId</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
@@ -114,6 +114,339 @@
 <tr><td><code>UpdateTS</code></td><td>Son değişiklik saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
 <tr><td><code>DocTime</code></td><td>Kayıt saati (SSDD biçiminde sayı)</td><td>smallint</td></tr>
 <tr><td><code>UserSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>Transfered</code></td><td>Sonraki yıla aktarıldı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>GrosProfFC</code></td><td>Brüt kâr (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossBase</code></td><td>Brüt kârın hesaplandığı fiyat listesi</td><td>smallint</td></tr>
+<tr><td><code>ImportEnt</code></td><td>İthalat dosyası numarası</td><td>int</td></tr>
+<tr><td><code>CreateTran</code></td><td>Muhasebe fişi oluşturulsun mu</td><td>char (1)</td></tr>
+<tr><td><code>SummryType</code></td><td>Yazdırmada özetleme yöntemi (N: Özet yok, I: Kaleme göre, D: Belgeye göre)</td><td>char (1)</td></tr>
+<tr><td><code>UpdCardBal</code></td><td>Muhatabın hangi bakiyesinin güncelleneceği (N: Hiçbiri, O: Sipariş, D: Teslimat)</td><td>char (1)</td></tr>
+<tr><td><code>Instance</code></td><td>Örnek numarası (yıl devri için)</td><td>smallint</td></tr>
+<tr><td><code>Flags</code></td><td>Belge işaretleri (teknik)</td><td>int</td></tr>
+<tr><td><code>InvntDirec</code></td><td>Stok yönü (X: Çıkış, E: Giriş)</td><td>char (1)</td></tr>
+<tr><td><code>ShowSCN</code></td><td>Muhatabın katalog numarası gösterilsin mi</td><td>char (1)</td></tr>
+<tr><td><code>FatherCard</code></td><td>Belgenin birleştirildiği ana muhatap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DiscSumSy</code></td><td>Belge indirimi tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FatherType</code></td><td>Birleştirme türü (P: Ödeme, D: Teslimat)</td><td>char (1)</td></tr>
+<tr><td><code>GrosProfSy</code></td><td>Brüt kâr (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsICT</code></td><td>Fatura ve tahsilat birlikte mi kaydedildi (perakende satış)</td><td>char (1)</td></tr>
+<tr><td><code>Volume</code></td><td>Toplam hacim</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VolUnit</code></td><td>Hacim birimi</td><td>smallint</td></tr>
+<tr><td><code>Weight</code></td><td>Toplam ağırlık</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WeightUnit</code></td><td>Ağırlık birimi</td><td>smallint</td></tr>
+<tr><td><code>Filler</code></td><td>Kaynak depo (transfer belgelerinde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DataSource</code></td><td>Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi)</td><td>char (1)</td></tr>
+<tr><td><code>StampNum</code></td><td>Damga numarası</td><td>nvarchar (16)</td></tr>
+<tr><td><code>isCrin</code></td><td>Düzeltme faturası mı</td><td>char (1)</td></tr>
+<tr><td><code>selfInv</code></td><td>Alıcının kestiği fatura mı</td><td>char (1)</td></tr>
+<tr><td><code>VatPaid</code></td><td>Bugüne kadar ödenen KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPaidFC</code></td><td>Bugüne kadar ödenen KDV (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPaidSys</code></td><td>Bugüne kadar ödenen KDV (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpSC</code></td><td>Ek masraf toplamı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DunnLevel</code></td><td>İhtar seviyesi</td><td>int</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>Exported</code></td><td>Dışa aktarıldı mı</td><td>char (1)</td></tr>
+<tr><td><code>StationID</code></td><td>Belgenin girildiği bilgisayarın numarası</td><td>int</td></tr>
+<tr><td><code>NetProc</code></td><td>Net yöntem mi</td><td>char (1)</td></tr>
+<tr><td><code>AqcsTax</code></td><td>AB içi alım vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AqcsTaxFC</code></td><td>AB içi alım vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AqcsTaxSC</code></td><td>AB içi alım vergisi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscPr</code></td><td>Erken ödeme indirimi (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscnt</code></td><td>Erken ödeme indirimi tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscFC</code></td><td>Erken ödeme indirimi tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscSC</code></td><td>Erken ödeme indirimi tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaymentRef</code></td><td>Ödeme referans numarası</td><td>nvarchar (27)</td></tr>
+<tr><td><code>WTSumSC</code></td><td>Stopaj tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDifFC</code></td><td>Yuvarlama farkı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDifSy</code></td><td>Yuvarlama farkı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CheckDigit</code></td><td>Kontrol basamağı</td><td>char (1)</td></tr>
+<tr><td><code>Form1099</code></td><td>1099 form kodu (ABD)</td><td>int</td></tr>
+<tr><td><code>Box1099</code></td><td>1099 kutu numarası (ABD)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>submitted</code></td><td>Gönderildi mi</td><td>char (1)</td></tr>
+<tr><td><code>PoPrss</code></td><td>Satın alma siparişi süreci başlatıldı mı</td><td>char (1)</td></tr>
+<tr><td><code>RevisionPo</code></td><td>Satın alma siparişi bölünsün mü</td><td>char (1)</td></tr>
+<tr><td><code>Segment</code></td><td>Numara bölümü</td><td>smallint</td></tr>
+<tr><td><code>Pick</code></td><td>Ayırma (toplama) listesine alındı mı</td><td>char (1)</td></tr>
+<tr><td><code>BlockDunn</code></td><td>İhtar gönderilmesin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>PayBlock</code></td><td>Ödeme blokajı var mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>PayBlckRef</code></td><td>Ödeme blokajı nedeninin iç numarası</td><td>int</td></tr>
+<tr><td><code>MaxDscn</code></td><td>En yüksek indirim verildi mi</td><td>char (1)</td></tr>
+<tr><td><code>Reserve</code></td><td>Ayrılmış belge mi</td><td>char (1)</td></tr>
+<tr><td><code>Max1099</code></td><td>En yüksek 1099 tutarı (ABD)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CntrlBnk</code></td><td>Merkez bankası göstergesi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PickRmrk</code></td><td>Ayırma açıklaması</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ISRCodLine</code></td><td>Ödeme fişi kod satırı (İsviçre)</td><td>nvarchar (53)</td></tr>
+<tr><td><code>ExpAppl</code></td><td>Hedef belgeye aktarılan ek masraf</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpApplFC</code></td><td>Hedef belgeye aktarılan ek masraf (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpApplSC</code></td><td>Hedef belgeye aktarılan ek masraf (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DeferrTax</code></td><td>Ertelenmiş vergi mi</td><td>char (1)</td></tr>
+<tr><td><code>LetterNum</code></td><td>Vergi muafiyet yazısının numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Uygulanan stopaj</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedF</code></td><td>Uygulanan stopaj (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeReserev</code></td><td>Senede ayrıldı mı</td><td>char (1)</td></tr>
+<tr><td><code>AgentCode</code></td><td>Aracı kodu</td><td>nvarchar (32)</td></tr>
+<tr><td><code>WTAppliedS</code></td><td>Uygulanan stopaj (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSum</code></td><td>Eşitleme vergisi toplamı (İspanya)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSumF</code></td><td>Eşitleme vergisi toplamı (İspanya) (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSumS</code></td><td>Eşitleme vergisi toplamı (İspanya) (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VATFirst</code></td><td>KDV ilk taksitte mi alınıyor</td><td>char (1)</td></tr>
+<tr><td><code>NnSbAmnt</code></td><td>Stopaja tabi olmayan tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NnSbAmntSC</code></td><td>Stopaja tabi olmayan tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NbSbAmntFC</code></td><td>Stopaja tabi olmayan tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExepAmnt</code></td><td>Stopajdan muaf tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExepAmntSC</code></td><td>Stopajdan muaf tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExepAmntFC</code></td><td>Stopajdan muaf tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatDate</code></td><td>KDV tarihi</td><td>datetime</td></tr>
+<tr><td><code>CorrExt</code></td><td>Düzeltilen dış belgenin numarası</td><td>nvarchar (25)</td></tr>
+<tr><td><code>CorrInv</code></td><td>Düzeltilen belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>NCorrInv</code></td><td>Sonraki düzeltme belgesi</td><td>int</td></tr>
+<tr><td><code>CEECFlag</code></td><td>Hedef düzeltme belgesi engellensin mi</td><td>char (1)</td></tr>
+<tr><td><code>BaseAmnt</code></td><td>Stopaj matrahı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntSC</code></td><td>Stopaj matrahı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntFC</code></td><td>Stopaj matrahı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TxInvRptNo</code></td><td>Vergi faturası raporu numarası</td><td>nvarchar (10)</td></tr>
+<tr><td><code>TxInvRptDt</code></td><td>Vergi faturası raporu tarihi</td><td>datetime</td></tr>
+<tr><td><code>KVVATCode</code></td><td>Vergi faturası raporunun KDV kodu</td><td>ntext</td></tr>
+<tr><td><code>WTDetails</code></td><td>Stopaj ayrıntısı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SumAbsId</code></td><td>KDV özet raporunun iç numarası</td><td>int</td></tr>
+<tr><td><code>SumRptDate</code></td><td>KDV özet raporunun tarihi</td><td>datetime</td></tr>
+<tr><td><code>ManualNum</code></td><td>Elle girilen numara</td><td>nvarchar (20)</td></tr>
+<tr><td><code>UseShpdGd</code></td><td>Sevk edilen mallar hesabı kullanılsın mı</td><td>char (1)</td></tr>
+<tr><td><code>BaseVtAt</code></td><td>Stopaj matrahındaki KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtSC</code></td><td>Stopaj matrahındaki KDV (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtFC</code></td><td>Stopaj matrahındaki KDV (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NnSbVAt</code></td><td>Stopaja tabi olmayan KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NnSbVAtSC</code></td><td>Stopaja tabi olmayan KDV tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NbSbVAtFC</code></td><td>Stopaja tabi olmayan KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExptVAt</code></td><td>Stopajdan muaf KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExptVAtSC</code></td><td>Stopajdan muaf KDV tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExptVAtFC</code></td><td>Stopajdan muaf KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LYPmtAt</code></td><td>Geçen yılki ödemeler</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LYPmtAtSC</code></td><td>Geçen yılki ödemeler (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LYPmtAtFC</code></td><td>Geçen yılki ödemeler (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmStatus</code></td><td>Avans faturasının durumu</td><td>char (1)</td></tr>
+<tr><td><code>DpmAmntSC</code></td><td>Avans tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAmntFC</code></td><td>Avans tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmDrawn</code></td><td>Avanstan düşüldü mü</td><td>char (1)</td></tr>
+<tr><td><code>PaidSum</code></td><td>Ödenen toplam</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSumFc</code></td><td>Ödenen toplam (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSumSc</code></td><td>Ödenen toplam (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmApplFc</code></td><td>Belgeye uygulanan avans (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmApplSc</code></td><td>Belgeye uygulanan avans (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LPgFolioN</code></td><td>Belgenin son sayfasındaki folyo numarası</td><td>int</td></tr>
+<tr><td><code>Header</code></td><td>Belge başındaki açıklama metni</td><td>ntext</td></tr>
+<tr><td><code>Footer</code></td><td>Belge sonundaki açıklama metni</td><td>ntext</td></tr>
+<tr><td><code>Posted</code></td><td>Muhasebeleşti mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>BPChCode</code></td><td>Aracı muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BPChCntc</code></td><td>Aracı muhatabın ilgili kişisi</td><td>int</td></tr>
+<tr><td><code>IsPaytoBnk</code></td><td>Bankaya mı ödenecek</td><td>char (1)</td></tr>
+<tr><td><code>BnkCntry</code></td><td>Ödeme yapılacak bankanın ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BankCode</code></td><td>Ödeme yapılacak banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BnkAccount</code></td><td>Ödeme yapılacak banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BnkBranch</code></td><td>Ödeme yapılacak banka şubesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TrackNo</code></td><td>Kargo takip numarası</td><td>nvarchar (30)</td></tr>
+<tr><td><code>VersionNum</code></td><td>Kaydı oluşturan program sürümü</td><td>nvarchar (11)</td></tr>
+<tr><td><code>BPNameOW</code></td><td>Muhatap adı elle değiştirildi mi</td><td>char (1)</td></tr>
+<tr><td><code>BillToOW</code></td><td>Fatura adresi elle değiştirildi mi</td><td>char (1)</td></tr>
+<tr><td><code>ShipToOW</code></td><td>Teslimat adresi elle değiştirildi mi</td><td>char (1)</td></tr>
+<tr><td><code>RetInvoice</code></td><td>İade faturası mı</td><td>char (1)</td></tr>
+<tr><td><code>ClsDate</code></td><td>Belgenin kapanma tarihi</td><td>datetime</td></tr>
+<tr><td><code>MInvNum</code></td><td>Aylık fatura numarası</td><td>int</td></tr>
+<tr><td><code>MInvDate</code></td><td>Aylık fatura tarihi</td><td>datetime</td></tr>
+<tr><td><code>SeqCode</code></td><td>Mali sıra kodu (Brezilya)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Mali seri numarası (Brezilya)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Mali seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Mali alt seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Model</code></td><td>Mali belge modeli (Brezilya)</td><td>nvarchar (6)</td></tr>
+<tr><td><code>TaxOnExp</code></td><td>Ek masrafın vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExpFc</code></td><td>Ek masrafın vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExpSc</code></td><td>Ek masrafın vergisi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExAp</code></td><td>Aktarılan ek masrafın vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExApF</code></td><td>Aktarılan ek masrafın vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExApS</code></td><td>Aktarılan ek masrafın vergisi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LastPmnTyp</code></td><td>Son ödemenin türü</td><td>char (1)</td></tr>
+<tr><td><code>LndCstNum</code></td><td>İthalat masrafı numarası</td><td>int</td></tr>
+<tr><td><code>UseCorrVat</code></td><td>Düzeltme KDV grubu kullanılsın mı</td><td>char (1)</td></tr>
+<tr><td><code>BlkCredMmo</code></td><td>Hedef alacak dekontu engellensin mi</td><td>char (1)</td></tr>
+<tr><td><code>OpenForLaC</code></td><td>İthalat masrafı dağıtımına açık mı</td><td>char (1)</td></tr>
+<tr><td><code>Excised</code></td><td>Özel tüketim vergisi işlendi mi (Hindistan)</td><td>char (1)</td></tr>
+<tr><td><code>ExcRefDate</code></td><td>Özel tüketim vergisi referans tarihi (Hindistan)</td><td>datetime</td></tr>
+<tr><td><code>ExcRmvTime</code></td><td>Özel tüketim vergisi çıkış saati (Hindistan)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SrvGpPrcnt</code></td><td>Hizmet belgesinde brüt kâr oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DepositNum</code></td><td>Yatırma numarası</td><td>int</td></tr>
+<tr><td><code>CertNum</code></td><td>Sertifika numarası</td><td>nvarchar (31)</td></tr>
+<tr><td><code>DutyStatus</code></td><td>Vergi durumu (ödemeli veya ödemesiz)</td><td>char (1)</td></tr>
+<tr><td><code>AutoCrtFlw</code></td><td>Takip belgesi kendiliğinden oluşsun mu</td><td>char (1)</td></tr>
+<tr><td><code>FlwRefDate</code></td><td>Takip belgesinin referans tarihi</td><td>datetime</td></tr>
+<tr><td><code>FlwRefNum</code></td><td>Takip belgesinin referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VatJENum</code></td><td>KDV fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>DpmVat</code></td><td>Avansın KDV&#x27;si</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmVatFc</code></td><td>Avansın KDV&#x27;si (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmVatSc</code></td><td>Avansın KDV&#x27;si (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppVat</code></td><td>Uygulanan avansın KDV&#x27;si</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppVatF</code></td><td>Uygulanan avansın KDV&#x27;si (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppVatS</code></td><td>Uygulanan avansın KDV&#x27;si (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InsurOp347</code></td><td>347 beyanı sigorta işlemi (İspanya)</td><td>char (1)</td></tr>
+<tr><td><code>IgnRelDoc</code></td><td>Arşivlemede bağlı belge dikkate alınmasın mı</td><td>char (1)</td></tr>
+<tr><td><code>BuildDesc</code></td><td>Kaydı oluşturan program derlemesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ResidenNum</code></td><td>Mukim numarası</td><td>char (1)</td></tr>
+<tr><td><code>Checker</code></td><td>Kontrol eden</td><td>int</td></tr>
+<tr><td><code>Payee</code></td><td>Ödeme alıcısı</td><td>int</td></tr>
+<tr><td><code>CopyNumber</code></td><td>Yazdırılan kopya sayısı</td><td>int</td></tr>
+<tr><td><code>SSIExmpt</code></td><td>SSI beyanı dışında mı</td><td>char (1)</td></tr>
+<tr><td><code>PQTGrpSer</code></td><td>Satın alma teklif grubunun serisi</td><td>int</td></tr>
+<tr><td><code>PQTGrpNum</code></td><td>Satın alma teklif grubunun numarası</td><td>int</td></tr>
+<tr><td><code>PQTGrpHW</code></td><td>Satın alma teklif grubu elle mi verildi</td><td>char (1)</td></tr>
+<tr><td><code>ReopOriDoc</code></td><td>İade kaynak siparişi yeniden açsın mı</td><td>char (1)</td></tr>
+<tr><td><code>ReopManCls</code></td><td>Elle kapatılan siparişler yeniden açılsın mı</td><td>char (1)</td></tr>
+<tr><td><code>DocManClsd</code></td><td>Belge elle mi kapatıldı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ClosingOpt</code></td><td>Kapatma kaydında kullanılacak tarih seçeneği</td><td>smallint</td></tr>
+<tr><td><code>SpecDate</code></td><td>Kullanıcının verdiği kapatma tarihi</td><td>datetime</td></tr>
+<tr><td><code>Ordered</code></td><td>Ödeme emrine alındı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>NTSApprov</code></td><td>Vergi idaresi onayladı mı (Güney Kore)</td><td>char (1)</td></tr>
+<tr><td><code>NTSWebSite</code></td><td>E-vergi sitesi (Güney Kore)</td><td>smallint</td></tr>
+<tr><td><code>NTSeTaxNo</code></td><td>E-vergi numarası (Güney Kore)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>NTSApprNo</code></td><td>Vergi idaresi onay numarası (Güney Kore)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PayDuMonth</code></td><td>Vade başlangıcı (E: Ay sonu, H: Ay ortası gibi)</td><td>char (1)</td></tr>
+<tr><td><code>ExtraMonth</code></td><td>Vadeye eklenen ay</td><td>smallint</td></tr>
+<tr><td><code>ExtraDays</code></td><td>Vadeye eklenen gün</td><td>smallint</td></tr>
+<tr><td><code>CdcOffset</code></td><td>Erken ödeme indirimi gün farkı</td><td>smallint</td></tr>
+<tr><td><code>SignMsg</code></td><td>Dijital imza girdi metni</td><td>ntext</td></tr>
+<tr><td><code>SignDigest</code></td><td>Dijital imza özeti</td><td>ntext</td></tr>
+<tr><td><code>CertifNum</code></td><td>İmza sertifikası numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>KeyVersion</code></td><td>İmza anahtarının sürümü</td><td>int</td></tr>
+<tr><td><code>EDocGenTyp</code></td><td>Elektronik belge üretme türü</td><td>char (1)</td></tr>
+<tr><td><code>ESeries</code></td><td>Elektronik seri</td><td>smallint</td></tr>
+<tr><td><code>EDocExpFrm</code></td><td>Elektronik belge dosya biçimi</td><td>int</td></tr>
+<tr><td><code>OnlineQuo</code></td><td>Çevrimiçi teklif oluşturulsun mu</td><td>char (1)</td></tr>
+<tr><td><code>POSEqNum</code></td><td>Yazarkasa cihaz numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>POSManufSN</code></td><td>Yazarkasa üretici seri numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>POSCashN</code></td><td>Kasiyer numarası</td><td>int</td></tr>
+<tr><td><code>EDocCntnt</code></td><td>Elektronik belgenin içeriği</td><td>ntext</td></tr>
+<tr><td><code>EDocProces</code></td><td>Elektronik belge işlem durumu</td><td>char (1)</td></tr>
+<tr><td><code>EDocErrCod</code></td><td>Elektronik belge hata kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EDocErrMsg</code></td><td>Elektronik belge hata mesajı</td><td>ntext</td></tr>
+<tr><td><code>EDocCancel</code></td><td>Elektronik belge iptal durumu</td><td>char (1)</td></tr>
+<tr><td><code>EDocTest</code></td><td>Deneme elektronik belgesi mi</td><td>char (1)</td></tr>
+<tr><td><code>EDocPrefix</code></td><td>Elektronik belge ön eki</td><td>nvarchar (10)</td></tr>
+<tr><td><code>CUP</code></td><td>Proje tekil kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>İhale sözleşme kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>DpmAsDscnt</code></td><td>Avans indirim olarak mı düşüldü</td><td>char (1)</td></tr>
+<tr><td><code>Attachment</code></td><td>Ek dosya yolu</td><td>ntext</td></tr>
+<tr><td><code>SupplCode</code></td><td>Ek kod</td><td>nvarchar (254)</td></tr>
+<tr><td><code>GTSRlvnt</code></td><td>Altın vergi sistemine girsin mi (Çin)</td><td>char (1)</td></tr>
+<tr><td><code>BaseDisc</code></td><td>Belge indiriminin matrahtaki tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseDiscSc</code></td><td>Belge indiriminin matrahtaki tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseDiscFc</code></td><td>Belge indiriminin matrahtaki tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseDiscPr</code></td><td>Matrah indirim oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SrvTaxRule</code></td><td>Hizmet vergisi kuralı uygulansın mı (Hindistan)</td><td>char (1)</td></tr>
+<tr><td><code>AnnInvDecR</code></td><td>Yıllık fatura beyanı referansı</td><td>int</td></tr>
+<tr><td><code>Supplier</code></td><td>Mal çıkışını yapan kişi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Releaser</code></td><td>Mal çıkışını onaylayan kişi</td><td>int</td></tr>
+<tr><td><code>Receiver</code></td><td>Malı teslim alan kişi</td><td>int</td></tr>
+<tr><td><code>ToWhsCode</code></td><td>Hedef depo (transfer belgelerinde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>AssetDate</code></td><td>Duran varlık değer tarihi</td><td>datetime</td></tr>
+<tr><td><code>Requester</code></td><td>Talep eden kullanıcı veya çalışan</td><td>nvarchar (25)</td></tr>
+<tr><td><code>ReqName</code></td><td>Talep edenin adı</td><td>nvarchar (155)</td></tr>
+<tr><td><code>Branch</code></td><td>Talep edenin şubesi</td><td>smallint</td></tr>
+<tr><td><code>Department</code></td><td>Talep edenin departmanı</td><td>smallint</td></tr>
+<tr><td><code>Email</code></td><td>Talep edenin e-postası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Notify</code></td><td>Talep edene bildirim gönderilsin mi</td><td>char (1)</td></tr>
+<tr><td><code>ReqType</code></td><td>Talep edenin türü (12: Kullanıcı, 171: Çalışan)</td><td>int</td></tr>
+<tr><td><code>OriginType</code></td><td>Belgenin nereden oluştuğu</td><td>char (1)</td></tr>
+<tr><td><code>IsReuseNum</code></td><td>Belge numarası yeniden mi kullanılıyor</td><td>char (1)</td></tr>
+<tr><td><code>IsReuseNFN</code></td><td>Mali fatura numarası yeniden mi kullanılıyor (Brezilya)</td><td>char (1)</td></tr>
+<tr><td><code>DocDlvry</code></td><td>Belgenin gönderilme durumu</td><td>char (1)</td></tr>
+<tr><td><code>PaidDpm</code></td><td>Avansla ödenen tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidDpmF</code></td><td>Avansla ödenen tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidDpmS</code></td><td>Avansla ödenen tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EnvTypeNFe</code></td><td>Elektronik fatura ortamı (Brezilya)</td><td>int</td></tr>
+<tr><td><code>IsAlt</code></td><td>Değişiklik belgesi mi</td><td>char (1)</td></tr>
+<tr><td><code>AltBaseTyp</code></td><td>Değiştirilen belgenin türü</td><td>int</td></tr>
+<tr><td><code>AltBaseEnt</code></td><td>Değiştirilen belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>AuthCode</code></td><td>Yetki (onay) kodu</td><td>nvarchar (250)</td></tr>
+<tr><td><code>StDlvDate</code></td><td>Sevkiyat başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>StDlvTime</code></td><td>Sevkiyat başlangıç saati</td><td>int</td></tr>
+<tr><td><code>EndDlvDate</code></td><td>Sevkiyat bitiş tarihi</td><td>datetime</td></tr>
+<tr><td><code>EndDlvTime</code></td><td>Sevkiyat bitiş saati</td><td>int</td></tr>
+<tr><td><code>VclPlate</code></td><td>Araç plakası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ElCoStatus</code></td><td>Elektronik iletişim durumu</td><td>nvarchar (10)</td></tr>
+<tr><td><code>AtDocType</code></td><td>Vergi idaresi belge türü (Portekiz)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ElCoMsg</code></td><td>Elektronik iletişim mesajı</td><td>nvarchar (254)</td></tr>
+<tr><td><code>PrintSEPA</code></td><td>SEPA otomatik ödeme bildirimi yazdırılsın mı</td><td>char (1)</td></tr>
+<tr><td><code>FreeChrg</code></td><td>Bedelsiz verilen tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FreeChrgFC</code></td><td>Bedelsiz verilen tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FreeChrgSC</code></td><td>Bedelsiz verilen tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NfeValue</code></td><td>Elektronik fatura tutarı (Brezilya)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FiscDocNum</code></td><td>Mali belge numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>RelatedTyp</code></td><td>İlişkili belgenin nesne türü</td><td>int</td></tr>
+<tr><td><code>RelatedEnt</code></td><td>İlişkili belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>CCDEntry</code></td><td>Gümrük beyannamesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>NfePrntFo</code></td><td>Elektronik fatura yazdırma biçimi (Brezilya)</td><td>int</td></tr>
+<tr><td><code>ZrdAbs</code></td><td>Yazarkasa günlük özetinin numarası</td><td>int</td></tr>
+<tr><td><code>POSRcptNo</code></td><td>Yazarkasa fişi numarası</td><td>int</td></tr>
+<tr><td><code>FoCTax</code></td><td>Bedelsiz teslimin vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCTaxFC</code></td><td>Bedelsiz teslimin vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCTaxSC</code></td><td>Bedelsiz teslimin vergisi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TpCusPres</code></td><td>Son kullanıcının satışta bulunma şekli (Brezilya)</td><td>int</td></tr>
+<tr><td><code>ExcDocDate</code></td><td>Özel tüketim vergisi belge tarihi</td><td>datetime</td></tr>
+<tr><td><code>FoCFrght</code></td><td>Bedelsiz teslimin ek masrafı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCFrghtFC</code></td><td>Bedelsiz teslimin ek masrafı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCFrghtSC</code></td><td>Bedelsiz teslimin ek masrafı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InterimTyp</code></td><td>Ara hesap türü</td><td>smallint</td></tr>
+<tr><td><code>PTICode</code></td><td>Belge kesim noktası kodu (Arjantin)</td><td>nvarchar (5)</td></tr>
+<tr><td><code>Letter</code></td><td>Folyo harfi (Arjantin)</td><td>char (1)</td></tr>
+<tr><td><code>FolNumFrom</code></td><td>Folyo numarası başlangıcı</td><td>int</td></tr>
+<tr><td><code>FolNumTo</code></td><td>Folyo numarası bitişi</td><td>int</td></tr>
+<tr><td><code>FolSeries</code></td><td>Folyo serisi</td><td>int</td></tr>
+<tr><td><code>SplitTax</code></td><td>Bölünmüş ödeme vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SplitTaxFC</code></td><td>Bölünmüş ödeme vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SplitTaxSC</code></td><td>Bölünmüş ödeme vergisi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToBinCode</code></td><td>Hedef raf yeri</td><td>nvarchar (228)</td></tr>
+<tr><td><code>PriceMode</code></td><td>Fiyat türü (net veya brüt)</td><td>char (1)</td></tr>
+<tr><td><code>PoDropPrss</code></td><td>Doğrudan teslimat siparişi oluşturulsun mu</td><td>char (1)</td></tr>
+<tr><td><code>PermitNo</code></td><td>İzin numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>MYFtype</code></td><td>MYF beyan türü (Yunanistan)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>DocTaxID</code></td><td>Belgedeki vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>DateReport</code></td><td>Beyan tarihi</td><td>datetime</td></tr>
+<tr><td><code>RepSection</code></td><td>Beyan bölümü</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ExclTaxRep</code></td><td>Kontrol beyanı dışında mı</td><td>char (1)</td></tr>
+<tr><td><code>PosCashReg</code></td><td>Yazarkasa kayıt numarası</td><td>int</td></tr>
+<tr><td><code>DmpTransID</code></td><td>Avans fişinin iç numarası</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ECommerBP</code></td><td>E-ticaret işletmecisi muhatap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EComerGSTN</code></td><td>E-ticaret işletmecisinin vergi numarası (Hindistan)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Revision</code></td><td>Düzeltilmiş belge mi</td><td>char (1)</td></tr>
+<tr><td><code>RevRefNo</code></td><td>Asıl belgenin referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>RevRefDate</code></td><td>Asıl belgenin referans tarihi</td><td>datetime</td></tr>
+<tr><td><code>RevCreRefN</code></td><td>Asıl dekontun referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>RevCreRefD</code></td><td>Asıl dekontun referans tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxInvNo</code></td><td>Vergi faturası numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FrmBpDate</code></td><td>Belgenin satıcıdan geliş tarihi</td><td>datetime</td></tr>
+<tr><td><code>GSTTranTyp</code></td><td>Mal ve hizmet vergisi işlem türü (Hindistan)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>BaseType</code></td><td>Kaynak belgenin nesne türü; kaynak yoksa -1</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>ComTrade</code></td><td>Komisyonlu ticaret işareti</td><td>char (1)</td></tr>
+<tr><td><code>UseBilAddr</code></td><td>Vergi fatura adresine göre mi belirlensin (Hindistan)</td><td>char (1)</td></tr>
+<tr><td><code>IssReason</code></td><td>Dekontun düzenlenme nedeni</td><td>smallint</td></tr>
+<tr><td><code>ComTradeRt</code></td><td>Komisyonlu ticaret iadesi mi</td><td>char (1)</td></tr>
+<tr><td><code>SplitPmnt</code></td><td>Bölünmüş ödeme mi</td><td>char (1)</td></tr>
+<tr><td><code>SOIWizId</code></td><td>Beyan sihirbazı numarası</td><td>int</td></tr>
+<tr><td><code>SelfPosted</code></td><td>Alıcı faturası oluşturuldu mu</td><td>char (1)</td></tr>
+<tr><td><code>EnBnkAcct</code></td><td>Banka hesabının şifreli hâli</td><td>ntext</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Şifreleme başlangıç değeri (teknik)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DPPStatus</code></td><td>Kişisel veri koruma durumu (N: Yok, D: Silindi)</td><td>char (1)</td></tr>
+<tr><td><code>SAPPassprt</code></td><td>Teknik izleme bilgisi (SAP Passport)</td><td>ntext</td></tr>
+<tr><td><code>EWBGenType</code></td><td>Elektronik irsaliye üretme türü (Hindistan)</td><td>char (1)</td></tr>
+<tr><td><code>CtActTax</code></td><td>Alıcının hesapladığı vergi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CtActTaxFC</code></td><td>Alıcının hesapladığı vergi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CtActTaxSC</code></td><td>Alıcının hesapladığı vergi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EDocType</code></td><td>Elektronik belge türü</td><td>char</td></tr>
+<tr><td><code>QRCodeSrc</code></td><td>Karekodun kaynak metni</td><td>ntext</td></tr>
+<tr><td><code>AggregDoc</code></td><td>Toplu belge mi</td><td>char</td></tr>
+<tr><td><code>DataVers</code></td><td>Veri sürümü (teknik)</td><td>int</td></tr>
+<tr><td><code>QRCodeSPGn</code></td><td>Ödeme karekodunun metni</td><td>ntext</td></tr>
+<tr><td><code>FCEPmnMean</code></td><td>Elektronik kredi faturasının ödeme şekli (Arjantin)</td><td>char</td></tr>
+<tr><td><code>NotRel4MI</code></td><td>Aylık faturaya girmesin mi</td><td>char</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>

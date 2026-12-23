@@ -1,6 +1,6 @@
 # SAP Business One Tablo Rehberi
 
-SAP Business One'ın en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 732 tablo ve 12.435 alan; anahtarları, tipleri, açıklamaları ve ilişkileriyle burada. SQL Server ve SAP HANA sürümleri için geçerlidir.
+SAP Business One'ın en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 1198 tablo ve 22.316 alan; anahtarları, tipleri, açıklamaları ve ilişkileriyle burada. SQL Server ve SAP HANA sürümleri için geçerlidir.
 
 > **Not:** Açıklamalar yapay zekâ yardımıyla hazırlanmıştır. Bu proje SAP'nin resmî dokümanı değildir ve hata içerebilir. Tablolar sürüme ve ülke yerelleştirmesine göre değişir; kullanmadan önce kendi sisteminizde kontrol edin.
 
@@ -14,32 +14,34 @@ SAP Business One küçük ve orta ölçekli şirketler için ayrı bir programd�
 
 | Modül | Tablo sayısı |
 |---|---|
-| [Finans ve Muhasebe](moduller/01-finans.md) | 42 |
-| [İş Ortakları](moduller/02-is-ortaklari.md) | 33 |
-| [Satış](moduller/03-satis.md) | 120 |
-| [Satın Alma](moduller/04-satin-alma.md) | 135 |
-| [Stok ve Depo](moduller/05-stok.md) | 58 |
+| [Finans ve Muhasebe](moduller/01-finans.md) | 60 |
+| [İş Ortakları](moduller/02-is-ortaklari.md) | 40 |
+| [Satış](moduller/03-satis.md) | 137 |
+| [Satın Alma](moduller/04-satin-alma.md) | 147 |
+| [Stok ve Depo](moduller/05-stok.md) | 87 |
 | [Stok Belgeleri](moduller/06-stok-belgeleri.md) | 60 |
 | [Fiyat, İndirim ve Kampanya](moduller/07-fiyat.md) | 19 |
-| [Banka, Kasa, Çek ve Senet](moduller/08-banka.md) | 44 |
-| [Üretim ve MRP](moduller/09-uretim.md) | 28 |
-| [Duran Varlıklar](moduller/10-duran-varlik.md) | 31 |
-| [Vergi, Stopaj ve İhtar](moduller/11-vergi.md) | 16 |
+| [Banka, Kasa, Çek ve Senet](moduller/08-banka.md) | 71 |
+| [Üretim ve MRP](moduller/09-uretim.md) | 36 |
+| [Duran Varlıklar](moduller/10-duran-varlik.md) | 47 |
+| [Vergi, Stopaj ve İhtar](moduller/11-vergi.md) | 30 |
 | [İthalat ve Gümrük Masrafları](moduller/12-ithalat.md) | 7 |
-| [Servis](moduller/13-servis.md) | 21 |
+| [Servis](moduller/13-servis.md) | 24 |
 | [Fırsat ve Aktivite (CRM)](moduller/14-crm.md) | 20 |
-| [İnsan Kaynakları](moduller/15-insan-kaynaklari.md) | 16 |
-| [Proje Yönetimi](moduller/16-proje.md) | 15 |
-| [Yönetim, Kullanıcı Alanları ve Onay](moduller/17-yonetim.md) | 52 |
-| [Belge Taslakları](moduller/18-taslak.md) | 15 |
+| [İnsan Kaynakları](moduller/15-insan-kaynaklari.md) | 19 |
+| [Proje Yönetimi](moduller/16-proje.md) | 26 |
+| [Yönetim, Kullanıcı Alanları ve Onay](moduller/17-yonetim.md) | 94 |
+| [Belge Taslakları](moduller/18-taslak.md) | 16 |
+| [Rapor, Sorgu ve Entegrasyon](moduller/19-rapor-entegrasyon.md) | 37 |
+| [Geçmiş (Değişiklik Kayıtları)](moduller/20-gecmis.md) | 221 |
 
-Satış, satın alma, stok belgeleri ve taslak modüllerinde her belge türünün alt tabloları (`INV1`, `RDR1`, `POR1` gibi) aynı yapıdadır; aradığınız belgeye doğrudan bakabilmeniz için hepsi ayrı ayrı yazıldı.
+Satış, satın alma, stok belgeleri ve taslak modüllerinde her belge türünün alt tabloları (`INV1`, `RDR1`, `POR1` gibi) aynı yapıdadır; aradığınız belgeye doğrudan bakabilmeniz için hepsi ayrı ayrı yazıldı. Geçmiş modülündeki tablolar da ana tabloların eski hâlleridir.
 
 ## Diğer dosyalar
 
 - [Bütün tabloların listesi](https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html): her tablo için ayrı sayfa
 - [Hızlı başlangıç, nesne türleri (`ObjType`) ve kod listeleri](b1/tablolar.md)
-- [Hazır raporlar](b1/raporlar/README.md): yaşlandırma, cari bakiyeleri, mizan, stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stoklar, kasa ve banka, çekler, satın alma farkları. Her rapor SQL Server ve HANA için ayrı yazıldı.
+- [Hazır raporlar](b1/raporlar/README.md): yaşlandırma, cari bakiyeleri, mizan, stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stoklar, kasa ve banka, çekler, satın alma farkları, kart değişiklikleri, onay bekleyenler, son kullanma tarihi, üretim emirleri, satış elemanı satışları. Her rapor SQL Server ve HANA için ayrı yazıldı.
 - [Tablo ilişki şeması](b1/iliski-semasi.md)
 - [Sık yapılan hatalar](b1/sik-yapilan-hatalar.md): iptal belgeleri, `DocEntry` ve `DocNum`, avans faturası, HANA'da çift tırnak
 - [Türkiye'ye özel bilgiler](b1/turkiye.md)
@@ -50,14 +52,15 @@ Birden çok programda arama ve tablo karşılıkları: [ERP Tablo Rehberi](https
 
 ## Okuma notları
 
-- Her tabloda anahtarlar ve öne çıkan alanlar bulunur, alanların tamamı değil. `OINV` ve `OITM` gibi tablolarda yüzlerce alan vardır.
+- Ana tablolarda (`OCRD`, `OITM`, `OITW`, `OINV`, `INV1`, `ORDR`, `ODLN`, `ORIN`, `OPOR`, `OPDN`, `OPCH` ve satırları, `OJDT`, `JDT1`, `OACT`, `ORCT`, `OVPM`, `OWOR`, `WOR1`, `OWHS`, `OITB`, `OCPR`, `CRD1`) anlamı kaynaklarda bulunan bütün alanlar yazıldı (7307 alandan 6940 tanesi). Diğer tablolarda anahtarlar ve öne çıkan alanlar vardır.
+- Önce çok kullanılan alanlar, sonra kalanlar sıralanır. Parantez içinde ülke adı yazan alanlar Türkiye'de boş kalır.
 - Bütün alan adları açık bir şema kaynağıyla karşılaştırıldı ve orada bulundu. Tek istisna üç eski yapı görünümüdür (`OINM`, `OIBT`, `OSRI`); onlarda doğrulanamayan alanlar işaretlidir.
-- Sonunda `*` olan açıklamalar en az emin olunanlardır: alanın anlamı ya da kod karşılıkları doğrulanamadı (159 alan). Kullanmadan önce kendi sisteminizde kontrol edin.
+- Sonunda `*` olan açıklamalar en az emin olunanlardır: alanın anlamı ya da kod karşılıkları doğrulanamadı (61 alan). Kullanmadan önce kendi sisteminizde kontrol edin.
 - `*` olmayan kod listelerinin bir bölümü SAP Help Portal'da görüldü, kalanı yaygın kullanım bilgisine dayanır. Rapor yazmadan önce kendi verinizdeki değerlere bakın.
 - Tipler SQL Server içindir. HANA'da metinler `NVARCHAR`, tarihler `TIMESTAMP`, sayılar `DECIMAL` ve `INTEGER`, uzun metinler `NCLOB` olur.
-- Metin uzunlukları 9.3 sürümünden alındı; sonraki sürümlerde bazı alanlar uzadı. Uzunluğu boş olan metin alanlarının uzunluğu bilinmiyor.
+- Metin uzunlukları 9.3 sürümünden alındı; 10.0'da uzadığı görülen birkaç alan güncellendi, uzayan başka alanlar da olabilir. Uzunluğu boş olan metin alanlarının uzunluğu bilinmiyor.
 - Alan adlarının büyük ve küçük harfleri tablodan tabloya değişir. HANA'da burada yazıldığı gibi, çift tırnakla kullanın.
-- Birincil anahtarı `*` ile biten tablolarda anahtar açık kaynakta görülmedi, tablonun yapısına göre yazıldı (331 tablo). Anahtarı hiç bilinmeyen 106 tabloda ise belirtilmedi.
+- Birincil anahtarı `*` ile biten tablolarda anahtar açık kaynakta görülmedi, tablonun yapısına göre yazıldı (691 tablo; 221 tanesi geçmiş tablosudur ve anahtarı ana tablonunkine `LogInstanc` eklenmiş hâlidir). Anahtarı hiç bilinmeyen 110 tabloda ise belirtilmedi.
 - Kullanıcı tanımlı alanlar (`U_`) ve tablolar (`@`) şirkete özeldir; [bu raporla](b1/raporlar/14-kullanici-alanlari.sql) listeleyebilirsiniz.
 - Sorgular yalnızca okuma yapar. Tablolara SQL ile yazmayın.
 

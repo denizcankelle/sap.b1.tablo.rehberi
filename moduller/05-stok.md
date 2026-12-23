@@ -1,16 +1,16 @@
 # Stok ve Depo Modülü
 
-[← Ana sayfa](../README.md) · 58 tablo
+[← Ana sayfa](../README.md) · 87 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`OITM`](#oitm) | Kalem (stok) ana verileri: malzeme, hizmet ve duran varlık kartları | 90 |
-| [`OITW`](#oitw) | Kalemin depo bazında miktarları ve hesapları (depo bakiyesi) | 23 |
+| [`OITM`](#oitm) | Kalem (stok) ana verileri: malzeme, hizmet ve duran varlık kartları | 326 |
+| [`OITW`](#oitw) | Kalemin depo bazında miktarları ve hesapları (depo bakiyesi) | 75 |
 | [`ITW1`](#itw1) | Kalemin depoda sayım döngüsü ayarı | 7 |
-| [`OITB`](#oitb) | Kalem grupları | 16 |
+| [`OITB`](#oitb) | Kalem grupları | 82 |
 | [`OITG`](#oitg) | Kalem özelliklerinin adları | 2 |
 | [`OMRC`](#omrc) | Üreticiler | 2 |
-| [`OWHS`](#owhs) | Depolar | 23 |
+| [`OWHS`](#owhs) | Depolar | 103 |
 | [`OLCT`](#olct) | Yerler (lokasyonlar) | 10 |
 | [`OINM`](#oinm) | Stok hareketleri görünümü (stok defteri) | 21 |
 | [`OIVL`](#oivl) | Stok değerleme hareketleri | 26 |
@@ -62,6 +62,35 @@
 | [`OSCN`](#oscn) | Muhatap katalog numaraları | 5 |
 | [`OCYC`](#ocyc) | Tekrar döngüleri (sayım, MRP gibi) | 9 |
 | [`OCCS`](#occs) | Depo sayım döngüsü ayarı | 3 |
+| [`INC4`](#inc4) | Stok sayımında ekip hâlinde sayanlar | 6 |
+| [`INC8`](#inc8) | Stok sayımında bireysel sayanlar | 6 |
+| [`INC5`](#inc5) | Stok sayımında ekip hâlinde sayılan miktarlar | 4 |
+| [`INC9`](#inc9) | Stok sayımında bireysel sayılan miktarlar | 4 |
+| [`INC6`](#inc6) | Stok sayımında ekip hâlinde sayılan miktarların ölçü birimi ayrıntısı | 6 |
+| [`INC10`](#inc10) | Stok sayımında bireysel sayılan miktarların ölçü birimi ayrıntısı | 6 |
+| [`INC7`](#inc7) | Stok sayımında ekip hâlinde sayılan seri ve partiler | 8 |
+| [`INC11`](#inc11) | Stok sayımında bireysel sayılan seri ve partiler | 8 |
+| [`INC12`](#inc12) | Stok sayımında ilişkili belge referansları | 8 |
+| [`OICD`](#oicd) | Stok sayım taslakları | 17 |
+| [`ICD1`](#icd1) | Stok sayım taslağı satırları | 16 |
+| [`OIPD`](#oipd) | Stok sayım farkı taslakları | 17 |
+| [`IPD1`](#ipd1) | Stok sayım farkı taslakları: satırlar | 16 |
+| [`OIOD`](#oiod) | Açılış stoku taslakları | 17 |
+| [`IOD1`](#iod1) | Açılış stoku taslakları: satırlar | 16 |
+| [`IQR2`](#iqr2) | Sayım farkı kaydının ölçü birimi ayrıntısı | 8 |
+| [`IQR3`](#iqr3) | Sayım farkı kaydının seri ve parti ayrıntısı | 7 |
+| [`IQI2`](#iqi2) | Açılış stokunun seri ve parti ayrıntısı | 7 |
+| [`CCS1`](#ccs1) | Dönemsel sayım planının depo bazındaki ayarları ve sıradaki sayım tarihi | 9 |
+| [`OIGW`](#oigw) | Kalem grubunun depodaki varsayılan rafı | 7 |
+| [`IVL2`](#ivl2) | Üretimde kullanılan bileşenlerin stok değerleme ayrıntısı | 14 |
+| [`OSRW`](#osrw) | Seri numarasının depodaki ek özellikleri | 7 |
+| [`OBTL`](#obtl) | Raf hareketleri: stok hareketinin raf bazında ayrıntısı | 6 |
+| [`MRV3`](#mrv3) | Stok yeniden değerlemenin seri ve parti ayrıntısı | 12 |
+| [`OBVL`](#obvl) | Seri ve parti değerleme kayıtları (seri/parti maliyet yöntemi) | 17 |
+| [`ODBN`](#odbn) | Taslak belgelerdeki parti kartları | 13 |
+| [`ODSN`](#odsn) | Taslak belgelerdeki seri numarası kartları | 13 |
+| [`ITM10`](#itm10) | Kalemin Intrastat bilgileri (AB ticaret bildirimi) | 10 |
+| [`ODMC`](#odmc) | Gelişmiş hesap belirlemede kullanılan ölçütler (stok) | 7 |
 
 ## OITM
 
@@ -167,6 +196,242 @@ Kalem (stok) ana verileri: malzeme, hizmet ve duran varlık kartları
 | `CreateDate` | datetime |  | Oluşturulma tarihi |
 | `UpdateDate` | datetime |  | Son değişiklik tarihi |
 | `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `IncomeAcct` | nvarchar | 15 | Gelir hesabı |
+| `ExmptIncom` | nvarchar | 15 | Vergiden muaf gelir hesabı |
+| `CustomPer` | numeric | 19,6 | Gümrük oranı (%) |
+| `Canceled` | char | 1 | İptal edildi mi (Y: Evet, N: Hayır) |
+| `MnufctTime` | int |  | Üretim süresi (gün) |
+| `WholSlsTax` | char | 1 | Toptan satış vergi oranı (%) |
+| `RetilrTax` | char | 1 | Perakende satış vergi oranı (%) |
+| `SpcialDisc` | numeric | 19,6 | Özel indirim (%) |
+| `DscountCod` | smallint |  | İndirim kodu |
+| `TrackSales` | char | 1 | Satışı izleniyor mu |
+| `Consig` | numeric | 19,6 | Konsinye miktar |
+| `QueryGroup` | int |  | Özelliklerin birleşik değeri |
+| `Counted` | numeric | 19,6 | Sayılan miktar |
+| `OpenBlnc` | numeric | 19,6 | Açılış stoku |
+| `FREE` | char | 1 | Bedelsiz mi |
+| `Transfered` | char | 1 | Sonraki yıla aktarıldı mı (Y: Evet, N: Hayır) |
+| `BlncTrnsfr` | char | 1 | Bakiye sonraki yıla aktarıldı mı |
+| `SerialNum` | nvarchar | 17 | Seri numarası (metin) |
+| `CommisPcnt` | numeric | 19,6 | Kalem komisyon oranı (%) |
+| `CommisSum` | numeric | 19,6 | Kalem komisyon tutarı |
+| `CommisGrp` | smallint |  | Komisyon grubu |
+| `TreeQty` | numeric | 19,6 | Reçetedeki üretim miktarı |
+| `ExitCur` | nvarchar | 3 | Çıkış fiyatının para birimi |
+| `ExitPrice` | numeric | 19,6 | Çıkış fiyatı |
+| `ExitWH` | nvarchar | 8 | Çıkış deposu |
+| `WasCounted` | char | 1 | Sayıldı mı (Y: Evet, N: Hayır) |
+| `SHght1Unit` | smallint |  | Satış birimi yüksekliği 1'in birimi |
+| `SHeight2` | numeric | 19,6 | Satış birimi yüksekliği 2 |
+| `SHght2Unit` | smallint |  | Satış birimi yüksekliği 2'nin birimi |
+| `SWdth1Unit` | smallint |  | Satış birimi genişliği 1'in birimi |
+| `SWidth2` | numeric | 19,6 | Satış birimi genişliği 2 |
+| `SWdth2Unit` | smallint |  | Satış birimi genişliği 2'nin birimi |
+| `SLen1Unit` | smallint |  | Satış birimi uzunluğu 1'in birimi |
+| `Slength2` | numeric | 19,6 | Satış birimi uzunluğu 2 |
+| `SLen2Unit` | smallint |  | Satış birimi uzunluğu 2'nin birimi |
+| `SVolUnit` | smallint |  | Satış birimi hacminin birimi |
+| `SWght1Unit` | smallint |  | Satış birimi ağırlığı 1'in birimi |
+| `SWeight2` | numeric | 19,6 | Satış birimi ağırlığı 2 |
+| `SWght2Unit` | smallint |  | Satış birimi ağırlığı 2'nin birimi |
+| `BHeight1` | numeric | 19,6 | Alış birimi yüksekliği 1 |
+| `BHght1Unit` | smallint |  | Alış birimi yüksekliği 1'in birimi |
+| `BHeight2` | numeric | 19,6 | Alış birimi yüksekliği 2 |
+| `BHght2Unit` | smallint |  | Alış birimi yüksekliği 2'nin birimi |
+| `BWidth1` | numeric | 19,6 | Alış birimi genişliği 1 |
+| `BWdth1Unit` | smallint |  | Alış birimi genişliği 1'in birimi |
+| `BWidth2` | numeric | 19,6 | Alış birimi genişliği 2 |
+| `BWdth2Unit` | smallint |  | Alış birimi genişliği 2'nin birimi |
+| `BLength1` | numeric | 19,6 | Alış birimi uzunluğu 1 |
+| `BLen1Unit` | smallint |  | Alış birimi uzunluğu 1'in birimi |
+| `Blength2` | numeric | 19,6 | Alış birimi uzunluğu 2 |
+| `BLen2Unit` | smallint |  | Alış birimi uzunluğu 2'nin birimi |
+| `BVolume` | numeric | 19,6 | Alış birimi hacmi |
+| `BVolUnit` | smallint |  | Alış birimi hacminin birimi |
+| `BWeight1` | numeric | 19,6 | Alış birimi ağırlığı 1 |
+| `BWght1Unit` | smallint |  | Alış birimi ağırlığı 1'in birimi |
+| `BWeight2` | numeric | 19,6 | Alış birimi ağırlığı 2 |
+| `BWght2Unit` | smallint |  | Alış birimi ağırlığı 2'nin birimi |
+| `FixCurrCms` | nvarchar | 3 | Sabit komisyonun para birimi |
+| `LstSalDate` | datetime |  | Son satış tarihi |
+| `QryGroup2` | char | 1 | 2 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup3` | char | 1 | 3 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup4` | char | 1 | 4 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup5` | char | 1 | 5 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup6` | char | 1 | 6 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup7` | char | 1 | 7 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup8` | char | 1 | 8 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup9` | char | 1 | 9 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup10` | char | 1 | 10 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup11` | char | 1 | 11 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup12` | char | 1 | 12 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup13` | char | 1 | 13 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup14` | char | 1 | 14 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup15` | char | 1 | 15 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup16` | char | 1 | 16 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup17` | char | 1 | 17 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup18` | char | 1 | 18 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup19` | char | 1 | 19 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup20` | char | 1 | 20 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup21` | char | 1 | 21 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup22` | char | 1 | 22 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup23` | char | 1 | 23 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup24` | char | 1 | 24 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup25` | char | 1 | 25 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup26` | char | 1 | 26 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup27` | char | 1 | 27 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup28` | char | 1 | 28 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup29` | char | 1 | 29 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup30` | char | 1 | 30 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup31` | char | 1 | 31 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup32` | char | 1 | 32 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup33` | char | 1 | 33 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup34` | char | 1 | 34 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup35` | char | 1 | 35 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup36` | char | 1 | 36 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup37` | char | 1 | 37 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup38` | char | 1 | 38 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup39` | char | 1 | 39 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup40` | char | 1 | 40 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup41` | char | 1 | 41 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup42` | char | 1 | 42 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup43` | char | 1 | 43 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup44` | char | 1 | 44 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup45` | char | 1 | 45 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup46` | char | 1 | 46 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup47` | char | 1 | 47 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup48` | char | 1 | 48 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup49` | char | 1 | 49 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup50` | char | 1 | 50 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup51` | char | 1 | 51 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup52` | char | 1 | 52 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup53` | char | 1 | 53 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup54` | char | 1 | 54 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup55` | char | 1 | 55 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup56` | char | 1 | 56 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup57` | char | 1 | 57 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup58` | char | 1 | 58 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup59` | char | 1 | 59 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup60` | char | 1 | 60 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup61` | char | 1 | 61 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup62` | char | 1 | 62 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup63` | char | 1 | 63 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup64` | char | 1 | 64 numaralı özellik işaretli mi (Y/N) |
+| `ExportCode` | nvarchar | 20 | Dışa aktarma kodu |
+| `SalFactor1` | numeric | 19,6 | Satış miktarı çarpanı 1 |
+| `SalFactor2` | numeric | 19,6 | Satış miktarı çarpanı 2 |
+| `SalFactor3` | numeric | 19,6 | Satış miktarı çarpanı 3 |
+| `SalFactor4` | numeric | 19,6 | Satış miktarı çarpanı 4 |
+| `PurFactor1` | numeric | 19,6 | Alış miktarı çarpanı 1 |
+| `PurFactor2` | numeric | 19,6 | Alış miktarı çarpanı 2 |
+| `PurFactor3` | numeric | 19,6 | Alış miktarı çarpanı 3 |
+| `PurFactor4` | numeric | 19,6 | Alış miktarı çarpanı 4 |
+| `SalFormula` | nvarchar | 40 | Satış miktarı formülü |
+| `PurFormula` | nvarchar | 40 | Alış miktarı formülü |
+| `PurPackMsr` | nvarchar | 30 | Alış paketinin birimi |
+| `PurPackUn` | numeric | 19,6 | Alış paketindeki miktar |
+| `SCNCounter` | smallint |  | Katalog numarası sayacı (teknik) |
+| `ManOutOnly` | char | 1 | Seri numarası yalnızca çıkışta mı izleniyor |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `frozenTo` | datetime |  | Pasif dönemin sonu |
+| `BlockOut` | char | 1 | Çıkışta seri numarası zorunlu mu |
+| `ValidComm` | nvarchar | 30 | Etkin olma açıklaması |
+| `FrozenComm` | nvarchar | 30 | Pasif olma açıklaması |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `ExpensAcct` | nvarchar | 15 | Gider hesabı |
+| `FrgnInAcct` | nvarchar | 15 | Yurt dışı gelir hesabı |
+| `ECInAcct` | nvarchar | 15 | AB gelir hesabı |
+| `FrgnExpAcc` | nvarchar | 15 | Yurt dışı gider hesabı |
+| `ECExpAcc` | nvarchar | 15 | AB gider hesabı |
+| `TaxType` | char | 1 | Vergi türü |
+| `WarrntTmpl` | nvarchar | 20 | Garanti (sözleşme) şablonu |
+| `BaseUnit` | nvarchar | 20 | Temel birim adı |
+| `FREE1` | char | 1 | Verim (%) |
+| `PricingPrc` | numeric | 19,6 | Fiyatlandırma oranı (%) |
+| `ReorderPnt` | numeric | 19,6 | Yeniden sipariş noktası |
+| `IndirctTax` | char | 1 | Dolaylı vergiye tabi mi |
+| `TaxCodeAR` | nvarchar | 8 | Satış vergi kodu |
+| `TaxCodeAP` | nvarchar | 8 | Satın alma vergi kodu |
+| `OSvcCode` | int |  | Verilen hizmet kodu (Brezilya) |
+| `ISvcCode` | int |  | Alınan hizmet kodu (Brezilya) |
+| `ServiceGrp` | int |  | Hizmet grubu (Brezilya) |
+| `NCMCode` | int |  | Mal sınıfı kodu (Brezilya, NCM) |
+| `MatType` | nvarchar | 3 | Malzeme türü (Brezilya) |
+| `MatGrp` | int |  | Malzeme grubu (Brezilya) |
+| `ProductSrc` | nvarchar | 2 | Ürünün kaynağı (Brezilya) |
+| `ServiceCtg` | int |  | Hizmet kategorisi (Hindistan) |
+| `ItemClass` | char | 1 | Hizmet mi, malzeme mi |
+| `Excisable` | char | 1 | Özel tüketim vergisine tabi mi (Hindistan) |
+| `ChapterID` | int |  | Gümrük tarife bölümü (Hindistan) |
+| `NotifyASN` | nvarchar | 40 | Muafiyet bildirimi sıra numarası (Hindistan) |
+| `ProAssNum` | nvarchar | 20 | Geçici değerleme numarası (Hindistan) |
+| `AssblValue` | numeric | 19,6 | Vergiye esas değer (Hindistan) |
+| `DNFEntry` | int |  | DNF kodunun iç numarası (Brezilya) |
+| `UserSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `Spec` | nvarchar | 30 | Kalem özelliği |
+| `TaxCtg` | nvarchar | 4 | Vergi kategorisi |
+| `Number` | int |  | Numara |
+| `FuelCode` | int |  | Yakıt kodu (Brezilya) |
+| `BeverTblC` | nvarchar | 2 | İçecek tablosu kodu (Brezilya) |
+| `BeverGrpC` | nvarchar | 2 | İçecek grubu kodu (Brezilya) |
+| `BeverTM` | int |  | İçecek markası (Brezilya) |
+| `Attachment` | ntext |  | Ek dosya yolu |
+| `ToleranDay` | int |  | Tolerans günü |
+| `IssuePriBy` | smallint |  | Çıkış önceliği (seri/parti veya raf) |
+| `StatAsset` | char | 1 | Varlık şirkete mi ait |
+| `Cession` | char | 1 | Bedelsiz kullanıma mı verildi |
+| `DeacAftUL` | char | 1 | Faydalı ömür bitince pasif olsun mu |
+| `AsstStatus` | char | 1 | Duran varlığın durumu (yeni, etkin veya pasif gibi) |
+| `AcqDate` | datetime |  | Alış tarihi |
+| `RetDate` | datetime |  | Elden çıkarma tarihi |
+| `GLPickMeth` | char | 1 | Muhasebe hesabını seçme yöntemi |
+| `MgrByQty` | char | 1 | Varlık miktarla mı yönetiliyor |
+| `AssetRmk1` | nvarchar | 100 | Varlık açıklaması 1 |
+| `AssetRmk2` | nvarchar | 100 | Varlık açıklaması 2 |
+| `AssetAmnt1` | numeric | 19,6 | Varlık tutarı 1 |
+| `AssetAmnt2` | numeric | 19,6 | Varlık tutarı 2 |
+| `DeprGroup` | nvarchar | 15 | Amortisman grubu |
+| `CntUnitMsr` | nvarchar | 100 | Sayım ölçü birimi adı |
+| `NumInCnt` | numeric | 19,6 | Sayım birimindeki stok birimi sayısı |
+| `INUoMEntry` | int |  | Sayım ölçü biriminin iç numarası |
+| `OneBOneRec` | char | 1 | Her girişte ayrı parti mi açılsın |
+| `RuleCode` | nvarchar | 2 | Kontrol kuralı kodu |
+| `ScsCode` | nvarchar | 10 | Standart mal sınıfı kodu |
+| `SpProdType` | nvarchar | 2 | Özel ürün türü |
+| `IWeight1` | numeric | 19,6 | Stok birimi ağırlığı 1 |
+| `IWght1Unit` | smallint |  | Stok birimi ağırlığı 1'in birimi |
+| `IWeight2` | numeric | 19,6 | Stok birimi ağırlığı 2 |
+| `IWght2Unit` | smallint |  | Stok birimi ağırlığı 2'nin birimi |
+| `CompoWH` | char | 1 | Üretim bileşenlerinin alınacağı depo |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `UpdateTS` | int |  | Son değişiklik saati (SSDDSN biçiminde sayı) |
+| `VirtAstItm` | char | 1 | Sanal duran varlık mı |
+| `SouVirAsst` | nvarchar | 50 | Kaynak sanal duran varlık |
+| `InCostRoll` | char | 1 | Üretim maliyeti toplamına girsin mi |
+| `PrdStdCst` | numeric | 19,6 | Üretim standart maliyeti |
+| `EnAstSeri` | char | 1 | Duran varlıkta seri numarası zorunlu mu |
+| `LinkRsc` | nvarchar | 50 | Bağlı üretim kaynağı |
+| `OnHldPert` | numeric | 19,6 | Bekletilen yatırım malı vergisi oranı (Hindistan) |
+| `onHldLimt` | numeric | 19,6 | Bekletilen yatırım malı vergisi sınırı (Hindistan) |
+| `PriceUnit` | int |  | Fiyatın geçerli olduğu ölçü birimi |
+| `GSTRelevnt` | char | 1 | Mal ve hizmet vergisine tabi mi (Hindistan) |
+| `SACEntry` | int |  | Hizmet hesap kodunun iç numarası (Hindistan) |
+| `GstTaxCtg` | char | 1 | Mal ve hizmet vergisi sınıfı (Hindistan) |
+| `AssVal4WTR` | numeric | 19,6 | Transferde vergiye esas değer (Hindistan) |
+| `ExcImpQUoM` | int |  | İthal miktarın ölçü birimi |
+| `ExcFixAmnt` | numeric | 19,6 | Sabit özel tüketim vergisi tutarı |
+| `ExcRate` | numeric | 19,6 | Özel tüketim vergisi oranı (%) |
+| `SOIExc` | char | 1 | İthalat beyanında özel tüketim vergisine tabi mi |
+| `TNVED` | nvarchar | 10 | Gümrük mal kodu (Rusya) |
+| `Imported` | char | 1 | İthal kalem mi |
+| `AutoBatch` | char | 1 | Parti numarası kendiliğinden mi verilsin |
+| `CstmActing` | char | 1 | Vergiyi alıcı mı hesaplıyor |
+| `DataVers` | int |  | Veri sürümü (teknik) |
+| `LegalText` | nvarchar |  | Yasal metin |
+| `QRCodeSrc` | ntext |  | Karekodun kaynak metni |
+| `Traceable` | char |  | İzlenebilir ürün mü |
 
 **İlişkiler**
 
@@ -226,6 +491,58 @@ Kalemin depo bazında miktarları ve hesapları (depo bakiyesi)
 | `ReturnAc` | nvarchar | 15 | Satış iade hesabı |
 | `ExpensesAc` | nvarchar | 15 | Gider hesabı |
 | `DftBinAbs` | int |  | Varsayılan raf yerinin iç numarası |
+| `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `DecreasAc` | nvarchar | 15 | Stok azalış karşı hesabı |
+| `IncreasAc` | nvarchar | 15 | Stok artış karşı hesabı |
+| `EURevenuAc` | nvarchar | 15 | AB gelir hesabı |
+| `EUExpensAc` | nvarchar | 15 | AB gider hesabı |
+| `FrRevenuAc` | nvarchar | 15 | Yurt dışı gelir hesabı |
+| `FrExpensAc` | nvarchar | 15 | Yurt dışı gider hesabı |
+| `ExmptIncom` | nvarchar | 15 | Vergiden muaf gelir hesabı |
+| `ExchangeAc` | nvarchar | 15 | Kur farkı hesabı |
+| `BalanceAcc` | nvarchar | 15 | Mal ara (takas) hesabı |
+| `PurchaseAc` | nvarchar | 15 | Satın alma hesabı |
+| `PAReturnAc` | nvarchar | 15 | Satın alma iade hesabı |
+| `PurchOfsAc` | nvarchar | 15 | Satın alma karşı hesabı |
+| `ShpdGdsAct` | nvarchar | 15 | Sevk edilen mallar hesabı |
+| `VatRevAct` | nvarchar | 15 | Gelirdeki KDV hesabı |
+| `DecresGlAc` | nvarchar | 15 | Stok azalış ana hesabı |
+| `IncresGlAc` | nvarchar | 15 | Stok artış ana hesabı |
+| `StokRvlAct` | nvarchar | 15 | Stok enflasyon düzeltme hesabı |
+| `StkOffsAct` | nvarchar | 15 | Stok enflasyon karşı hesabı |
+| `WipAcct` | nvarchar | 15 | Yarı mamul (üretim) hesabı |
+| `WipVarAcct` | nvarchar | 15 | Üretim fark hesabı |
+| `CostRvlAct` | nvarchar | 15 | Maliyet enflasyon düzeltme hesabı |
+| `CstOffsAct` | nvarchar | 15 | Maliyet enflasyon karşı hesabı |
+| `ExpClrAct` | nvarchar | 15 | Gider ara hesabı |
+| `ExpOfstAct` | nvarchar | 15 | Gider karşı hesabı |
+| `Object` | nvarchar | 20 | Nesne türü kodu |
+| `logInstanc` | int |  | Geçmiş kaydı numarası |
+| `createDate` | datetime |  | Oluşturulma tarihi |
+| `userSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `updateDate` | datetime |  | Son değişiklik tarihi |
+| `ARCMAct` | nvarchar | 15 | Satış alacak dekontu hesabı |
+| `ARCMFrnAct` | nvarchar | 15 | Satış alacak dekontu hesabı (yurt dışı) |
+| `ARCMEUAct` | nvarchar | 15 | Satış alacak dekontu hesabı (AB) |
+| `ARCMExpAct` | nvarchar | 15 | Vergiden muaf alacak dekontu hesabı |
+| `APCMAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı |
+| `APCMFrnAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı (yurt dışı) |
+| `APCMEUAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı (AB) |
+| `RevRetAct` | nvarchar | 15 | Satış iade gelir hesabı |
+| `NegStckAct` | nvarchar | 15 | Eksi stok düzeltme hesabı |
+| `StkInTnAct` | nvarchar | 15 | Yoldaki mal hesabı |
+| `PurBalAct` | nvarchar | 15 | Satın alma bakiye hesabı |
+| `WhICenAct` | nvarchar | 15 | Giriş CENVAT hesabı (Hindistan) |
+| `WhOCenAct` | nvarchar | 15 | Çıkış CENVAT hesabı (Hindistan) |
+| `WipOffset` | nvarchar | 15 | Üretim karşı kâr/zarar hesabı |
+| `StockOffst` | nvarchar | 15 | Stok karşı kâr/zarar hesabı |
+| `DftBinEnfd` | char | 1 | Varsayılan raf zorunlu mu |
+| `Freezed` | char | 1 | Sayım için donduruldu mu (Y: Evet, N: Hayır) |
+| `FreezeDoc` | int |  | Donduran sayım belgesinin iç numarası |
+| `FreeChrgSA` | nvarchar | 15 | Bedelsiz satış hesabı |
+| `FreeChrgPU` | nvarchar | 15 | Bedelsiz satın alma hesabı |
+| `IndEscala` | char |  | Üretim ölçeği göstergesi (Brezilya) |
+| `CNJPMan` | nvarchar |  | Üreticinin vergi numarası (Brezilya) |
 
 **İlişkiler**
 
@@ -235,6 +552,7 @@ Kalemin depo bazında miktarları ve hesapları (depo bakiyesi)
 | `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
 | `BalInvntAc` | [`OACT`](01-finans.md#oact) | `BalInvntAc` = `AcctCode` |
 | `DftBinAbs` | [`OBIN`](#obin) | `DftBinAbs` = `AbsEntry` |
+| `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
 
 ## ITW1
 
@@ -288,6 +606,72 @@ Kalem grupları
 | `MinOrdrQty` | numeric | 19,6 | En düşük sipariş miktarı |
 | `CycleCode` | smallint |  | Sayım döngüsü |
 | `Locked` | char | 1 | Kilitli mi (Y: Evet, N: Hayır) |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `VarianceAc` | nvarchar | 15 | Sapma hesabı |
+| `DecreasAc` | nvarchar | 15 | Stok azalış karşı hesabı |
+| `IncreasAc` | nvarchar | 15 | Stok artış karşı hesabı |
+| `EURevenuAc` | nvarchar | 15 | AB gelir hesabı |
+| `EUExpensAc` | nvarchar | 15 | AB gider hesabı |
+| `FrRevenuAc` | nvarchar | 15 | Yurt dışı gelir hesabı |
+| `FrExpensAc` | nvarchar | 15 | Yurt dışı gider hesabı |
+| `ExmptIncom` | nvarchar | 15 | Vergiden muaf gelir hesabı |
+| `Alert` | char | 1 | Uyarı verilsin mi |
+| `ExchangeAc` | nvarchar | 15 | Kur farkı hesabı |
+| `BalanceAcc` | nvarchar | 15 | Mal ara (takas) hesabı |
+| `PurchaseAc` | nvarchar | 15 | Satın alma hesabı |
+| `PAReturnAc` | nvarchar | 15 | Satın alma iade hesabı |
+| `PurchOfsAc` | nvarchar | 15 | Satın alma karşı hesabı |
+| `ShpdGdsAct` | nvarchar | 15 | Sevk edilen mallar hesabı |
+| `VatRevAct` | nvarchar | 15 | Gelirdeki KDV hesabı |
+| `DecresGlAc` | nvarchar | 15 | Stok azalış ana hesabı |
+| `IncresGlAc` | nvarchar | 15 | Stok artış ana hesabı |
+| `OrdrIntrvl` | smallint |  | Sipariş aralığı |
+| `OrdrMulti` | numeric | 19,6 | Sipariş katı |
+| `StokRvlAct` | nvarchar | 15 | Stok enflasyon düzeltme hesabı |
+| `StkOffsAct` | nvarchar | 15 | Stok enflasyon karşı hesabı |
+| `WipAcct` | nvarchar | 15 | Yarı mamul (üretim) hesabı |
+| `WipVarAcct` | nvarchar | 15 | Üretim fark hesabı |
+| `CostRvlAct` | nvarchar | 15 | Maliyet enflasyon düzeltme hesabı |
+| `CstOffsAct` | nvarchar | 15 | Maliyet enflasyon karşı hesabı |
+| `ExpClrAct` | nvarchar | 15 | Gider ara hesabı |
+| `ExpOfstAct` | nvarchar | 15 | Gider karşı hesabı |
+| `Object` | nvarchar | 20 | Nesne türü kodu |
+| `logInstanc` | int |  | Geçmiş kaydı numarası |
+| `createDate` | datetime |  | Oluşturulma tarihi |
+| `userSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `updateDate` | datetime |  | Son değişiklik tarihi |
+| `ARCMAct` | nvarchar | 15 | Satış alacak dekontu hesabı |
+| `ARCMFrnAct` | nvarchar | 15 | Satış alacak dekontu hesabı (yurt dışı) |
+| `ARCMEUAct` | nvarchar | 15 | Satış alacak dekontu hesabı (AB) |
+| `ARCMExpAct` | nvarchar | 15 | Vergiden muaf alacak dekontu hesabı |
+| `APCMAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı |
+| `APCMFrnAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı (yurt dışı) |
+| `APCMEUAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı (AB) |
+| `RevRetAct` | nvarchar | 15 | Satış iade gelir hesabı |
+| `ItemClass` | char | 1 | Hizmet mi, malzeme mi |
+| `OSvcCode` | int |  | Verilen hizmet kodu (Brezilya) |
+| `ISvcCode` | int |  | Alınan hizmet kodu (Brezilya) |
+| `ServiceGrp` | int |  | Hizmet grubu (Brezilya) |
+| `NCMCode` | int |  | Mal sınıfı kodu (Brezilya, NCM) |
+| `MatType` | nvarchar | 3 | Malzeme türü (Brezilya) |
+| `MatGrp` | int |  | Malzeme grubu (Brezilya) |
+| `ProductSrc` | nvarchar | 2 | Ürünün kaynağı (Brezilya) |
+| `NegStckAct` | nvarchar | 15 | Eksi stok düzeltme hesabı |
+| `StkInTnAct` | nvarchar | 15 | Yoldaki mal hesabı |
+| `PurBalAct` | nvarchar | 15 | Satın alma bakiye hesabı |
+| `WhICenAct` | nvarchar | 15 | Giriş CENVAT hesabı (Hindistan) |
+| `WhOCenAct` | nvarchar | 15 | Çıkış CENVAT hesabı (Hindistan) |
+| `WipOffset` | nvarchar | 15 | Üretim karşı kâr/zarar hesabı |
+| `StockOffst` | nvarchar | 15 | Stok karşı kâr/zarar hesabı |
+| `UgpEntry` | int |  | Ölçü birimi grubunun iç numarası |
+| `IUoMEntry` | int |  | Varsayılan stok ölçü biriminin iç numarası |
+| `ToleranDay` | int |  | Tolerans günü |
+| `RuleCode` | nvarchar | 2 | Kontrol kuralı kodu |
+| `CompoWH` | char | 1 | Üretim bileşenlerinin alınacağı depo |
+| `FreeChrgSA` | nvarchar | 15 | Bedelsiz satış hesabı |
+| `FreeChrgPU` | nvarchar | 15 | Bedelsiz satın alma hesabı |
+| `RawMtrl` | char | 1 | Hammadde grubu mu |
 
 **İlişkiler**
 
@@ -295,6 +679,8 @@ Kalem grupları
 |---|---|---|
 | `BalInvntAc` | [`OACT`](01-finans.md#oact) | `BalInvntAc` = `AcctCode` |
 | `CycleCode` | [`OCYC`](#ocyc) | `CycleCode` = `Code` |
+| `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
+| `UgpEntry` | [`OUGP`](#ougp) | `UgpEntry` = `UgpEntry` |
 
 ## OITG
 
@@ -357,6 +743,86 @@ Depolar
 | `RevenuesAc` | nvarchar | 15 | Gelir hesabı |
 | `ExpensesAc` | nvarchar | 15 | Gider hesabı |
 | `VatGroup` | nvarchar | 8 | KDV grubu |
+| `IntrnalKey` | int |  | Kaydın iç numarası |
+| `Grp_Code` | nvarchar | 4 | Grup kodu |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `VarianceAc` | nvarchar | 15 | Sapma hesabı |
+| `DecreasAc` | nvarchar | 15 | Stok azalış karşı hesabı |
+| `IncreasAc` | nvarchar | 15 | Stok artış karşı hesabı |
+| `ReturnAc` | nvarchar | 15 | Satış iade hesabı |
+| `EURevenuAc` | nvarchar | 15 | AB gelir hesabı |
+| `EUExpensAc` | nvarchar | 15 | AB gider hesabı |
+| `FrRevenuAc` | nvarchar | 15 | Yurt dışı gelir hesabı |
+| `FrExpensAc` | nvarchar | 15 | Yurt dışı gider hesabı |
+| `ExmptIncom` | nvarchar | 15 | Vergiden muaf gelir hesabı |
+| `UseTax` | char | 1 | Kullanım vergisine izin var mı (ABD) |
+| `PriceDifAc` | nvarchar | 15 | Fiyat farkı hesabı |
+| `ExchangeAc` | nvarchar | 15 | Kur farkı hesabı |
+| `BalanceAcc` | nvarchar | 15 | Mal ara (takas) hesabı |
+| `PurchaseAc` | nvarchar | 15 | Satın alma hesabı |
+| `PAReturnAc` | nvarchar | 15 | Satın alma iade hesabı |
+| `PurchOfsAc` | nvarchar | 15 | Satın alma karşı hesabı |
+| `FedTaxID` | nvarchar | 32 | Vergi numarası |
+| `Building` | ntext |  | Bina bilgisi |
+| `ShpdGdsAct` | nvarchar | 15 | Sevk edilen mallar hesabı |
+| `VatRevAct` | nvarchar | 15 | Gelirdeki KDV hesabı |
+| `DecresGlAc` | nvarchar | 15 | Stok azalış ana hesabı |
+| `IncresGlAc` | nvarchar | 15 | Stok artış ana hesabı |
+| `StokRvlAct` | nvarchar | 15 | Stok enflasyon düzeltme hesabı |
+| `StkOffsAct` | nvarchar | 15 | Stok enflasyon karşı hesabı |
+| `WipAcct` | nvarchar | 15 | Yarı mamul (üretim) hesabı |
+| `WipVarAcct` | nvarchar | 15 | Üretim fark hesabı |
+| `CostRvlAct` | nvarchar | 15 | Maliyet enflasyon düzeltme hesabı |
+| `CstOffsAct` | nvarchar | 15 | Maliyet enflasyon karşı hesabı |
+| `ExpClrAct` | nvarchar | 15 | Gider ara hesabı |
+| `ExpOfstAct` | nvarchar | 15 | Gider karşı hesabı |
+| `objType` | nvarchar | 20 | Nesne türü kodu |
+| `logInstanc` | int |  | Geçmiş kaydı numarası |
+| `createDate` | datetime |  | Oluşturulma tarihi |
+| `userSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `updateDate` | datetime |  | Son değişiklik tarihi |
+| `ARCMAct` | nvarchar | 15 | Satış alacak dekontu hesabı |
+| `ARCMFrnAct` | nvarchar | 15 | Satış alacak dekontu hesabı (yurt dışı) |
+| `ARCMEUAct` | nvarchar | 15 | Satış alacak dekontu hesabı (AB) |
+| `ARCMExpAct` | nvarchar | 15 | Vergiden muaf alacak dekontu hesabı |
+| `APCMAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı |
+| `APCMFrnAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı (yurt dışı) |
+| `APCMEUAct` | nvarchar | 15 | Satın alma alacak dekontu hesabı (AB) |
+| `RevRetAct` | nvarchar | 15 | Satış iade gelir hesabı |
+| `OwnerCode` | char | 1 | Belge sahibi çalışanın numarası |
+| `NegStckAct` | nvarchar | 15 | Eksi stok düzeltme hesabı |
+| `StkInTnAct` | nvarchar | 15 | Yoldaki mal hesabı |
+| `AddrType` | nvarchar | 100 | Adres türü (cadde, bulvar gibi) |
+| `StreetNo` | nvarchar | 100 | Kapı numarası |
+| `PurBalAct` | nvarchar | 15 | Satın alma bakiye hesabı |
+| `Excisable` | char | 1 | Özel tüketim vergisine tabi mi (Hindistan) |
+| `WhICenAct` | nvarchar | 15 | Giriş CENVAT hesabı (Hindistan) |
+| `WhOCenAct` | nvarchar | 15 | Çıkış CENVAT hesabı (Hindistan) |
+| `WhShipTo` | nvarchar | 100 | Teslimat adı |
+| `WipOffset` | nvarchar | 15 | Üretim karşı kâr/zarar hesabı |
+| `StockOffst` | nvarchar | 15 | Stok karşı kâr/zarar hesabı |
+| `StorKeeper` | int |  | Depo sorumlusu |
+| `Shipper` | nvarchar | 15 | Sevk eden |
+| `BinSeptor` | nvarchar | 5 | Raf kodu ayırıcısı |
+| `DftBinEnfd` | char | 1 | Varsayılan raf zorunlu mu |
+| `AutoIssMtd` | smallint |  | Otomatik çıkış yöntemi |
+| `ManageSnB` | char | 1 | Doğrudan teslimatta seri/parti izlensin mi |
+| `RecItemsBy` | smallint |  | Giriş rafı seçme yöntemi |
+| `RecBinEnab` | char | 1 | Giriş rafı kullanılıyor mu |
+| `GlblLocNum` | nvarchar | 50 | Küresel yer numarası (GLN) |
+| `RecvEmpBin` | char | 1 | Giriş yalnızca boş rafa mı yapılsın |
+| `RecvMaxQty` | char | 1 | Raf en yüksek miktarına kadar mı kabul edilsin |
+| `AutoRecvMd` | smallint |  | Otomatik giriş yöntemi |
+| `RecvMaxWT` | char | 1 | Raf en yüksek ağırlığına kadar mı kabul edilsin |
+| `RecvUpTo` | nvarchar | 6 | Kabul sınırı |
+| `FreeChrgSA` | nvarchar | 15 | Bedelsiz satış hesabı |
+| `FreeChrgPU` | nvarchar | 15 | Bedelsiz satın alma hesabı |
+| `TaxOffice` | nvarchar | 50 | Vergi dairesi |
+| `Address2` | nvarchar | 50 | Adres adı 2 |
+| `Address3` | nvarchar | 50 | Adres adı 3 |
+| `External` | char | 1 | Dış depo mu |
+| `LegalText` | nvarchar |  | Yasal metin |
 
 **İlişkiler**
 
@@ -368,6 +834,8 @@ Depolar
 | `BPLid` | [`OBPL`](17-yonetim.md#obpl) | `BPLid` = `BPLId` |
 | `BalInvntAc` | [`OACT`](01-finans.md#oact) | `BalInvntAc` = `AcctCode` |
 | `VatGroup` | [`OVTG`](11-vergi.md#ovtg) | `VatGroup` = `Code` |
+| `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
+| `OwnerCode` | [`OHEM`](15-insan-kaynaklari.md#ohem) | `OwnerCode` = `empID` |
 
 ## OLCT
 
@@ -705,7 +1173,7 @@ Parti (lot) kartları
 | `InDate` | datetime |  | Giriş tarihi |
 | `GrntStart` | datetime |  | Garanti başlangıcı |
 | `GrntExp` | datetime |  | Garanti bitişi |
-| `Status` | char | 1 | Durum (0: Serbest, 1: Erişim yok, 2: Kilitli) * |
+| `Status` | char | 1 | Durum (0: Serbest, 1: Erişim yok, 2: Kilitli) |
 | `Location` | nvarchar | 100 | Yer bilgisi |
 | `CostTotal` | numeric | 19,6 | Toplam maliyet |
 | `Quantity` | numeric | 19,6 | Toplam giriş miktarı |
@@ -1371,7 +1839,7 @@ Stok yeniden değerleme başlığı
 | `Series` | int |  | Numara serisi |
 | `DocDate` | datetime |  | Kayıt tarihi (muhasebe tarihi) |
 | `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
-| `RevalType` | char | 1 | Değerleme türü (P: Fiyat değişikliği, M: Borç/alacak) * |
+| `RevalType` | char | 1 | Değerleme türü (P: Fiyat değişikliği, M: Borç/alacak) |
 | `RIncmAcct` | nvarchar | 15 | Değer artışı hesabı |
 | `RExpnAcct` | nvarchar | 15 | Değer azalışı hesabı |
 | `Ref1` | nvarchar | 11 | Referans 1 |
@@ -1839,3 +2307,831 @@ Depo sayım döngüsü ayarı
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+
+## INC4
+
+Stok sayımında ekip hâlinde sayanlar
+
+**Birincil anahtar:** `DocEntry`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `CounterNum` | int |  | Sayanın sırası |
+| `CounteType` | int |  | Sayanın türü (12: Kullanıcı, 171: Çalışan) |
+| `CounterId` | int |  | Sayanın numarası |
+| `CounteName` | nvarchar | 155 | Sayanın adı |
+| `VisOrder` | int |  | Satırın ekrandaki sırası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## INC8
+
+Stok sayımında bireysel sayanlar
+
+**Birincil anahtar:** `DocEntry`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `CounterNum` | int |  | Sayanın sırası |
+| `CounteType` | int |  | Sayanın türü (12: Kullanıcı, 171: Çalışan) |
+| `CounterId` | int |  | Sayanın numarası |
+| `CounteName` | nvarchar | 155 | Sayanın adı |
+| `VisOrder` | int |  | Satırın ekrandaki sırası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## INC5
+
+Stok sayımında ekip hâlinde sayılan miktarlar
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `CounterNum` | int |  | Sayanın sırası |
+| `TotalQty` | numeric | 19,6 | Saydığı miktar (stok birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## INC9
+
+Stok sayımında bireysel sayılan miktarlar
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `CounterNum` | int |  | Sayanın sırası |
+| `TotalQty` | numeric | 19,6 | Saydığı miktar (stok birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## INC6
+
+Stok sayımında ekip hâlinde sayılan miktarların ölçü birimi ayrıntısı
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `ChildNum`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `ChildNum` | int |  | Alt satır numarası |
+| `CounterNum` | int |  | Sayanın sırası |
+| `UomQty` | numeric | 19,6 | Ölçü birimiyle sayılan miktar |
+| `InvtQty` | numeric | 19,6 | Stok birimiyle sayılan miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## INC10
+
+Stok sayımında bireysel sayılan miktarların ölçü birimi ayrıntısı
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `ChildNum`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `ChildNum` | int |  | Alt satır numarası |
+| `CounterNum` | int |  | Sayanın sırası |
+| `UomQty` | numeric | 19,6 | Ölçü birimiyle sayılan miktar |
+| `InvtQty` | numeric | 19,6 | Stok birimiyle sayılan miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## INC7
+
+Stok sayımında ekip hâlinde sayılan seri ve partiler
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `SnbIndex`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `SnbIndex` | int |  | Seri/parti satırının sırası |
+| `ObjId` | int |  | İzleme türü (10000044: Parti, 10000045: Seri) |
+| `ObjAbs` | int |  | Seri veya parti kartının iç numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `CounterNum` | int |  | Sayanın sırası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+
+## INC11
+
+Stok sayımında bireysel sayılan seri ve partiler
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `SnbIndex`, `CounterNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `SnbIndex` | int |  | Seri/parti satırının sırası |
+| `ObjId` | int |  | İzleme türü (10000044: Parti, 10000045: Seri) |
+| `ObjAbs` | int |  | Seri veya parti kartının iç numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `CounterNum` | int |  | Sayanın sırası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+
+## INC12
+
+Stok sayımında ilişkili belge referansları
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `RefDocEntr` | int |  | Referans belgenin iç numarası |
+| `RefDocNum` | int |  | Referans belgenin numarası |
+| `RefObjType` | nvarchar |  | Referans belgenin nesne türü |
+| `ExtDocNum` | nvarchar |  | Dış belge numarası |
+| `IssueDate` | datetime |  | Referans belgenin tarihi |
+| `Remark` | nvarchar |  | Açıklama |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OINC`](#oinc) | `DocEntry` = `DocEntry` |
+
+## OICD
+
+Stok sayım taslakları
+
+> Onaya giren veya henüz kaydedilmemiş sayımlardır. Yapısı `OINC` ile aynıdır.
+
+**Birincil anahtar:** `DocEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `DocNum` | int |  | Belge numarası (ekranda görünen) |
+| `Series` | int |  | Numara serisi |
+| `CountDate` | datetime |  | Sayım tarihi |
+| `Time` | int |  | Sayım saati |
+| `CountType` | char | 1 | Sayım türü (tek sayan veya birden çok sayan) |
+| `Taker1Type` | int |  | Sayanın türü (12: Kullanıcı, 171: Çalışan) |
+| `Taker1Id` | int |  | Sayanın numarası |
+| `Status` | char | 1 | Durum (O: Açık, C: Kapalı) |
+| `WddStatus` | char | 1 | Onay durumu |
+| `DiffQty` | numeric | 19,6 | Toplam fark miktarı |
+| `DiffPercen` | numeric | 19,6 | Toplam fark (%) |
+| `Ref2` | nvarchar | 11 | Referans 2 |
+| `Remarks` | ntext |  | Açıklama |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Series` | [`NNM1`](17-yonetim.md#nnm1) | `Series` = `Series` |
+| `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
+
+## ICD1
+
+Stok sayım taslağı satırları
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `ItemDesc` | nvarchar | 100 | Kalem adı |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `BinEntry` | int |  | Raf yerinin iç numarası |
+| `Freeze` | char | 1 | Kalem donduruldu mu |
+| `InWhsQty` | numeric | 19,6 | Sayım tarihindeki depo miktarı |
+| `Counted` | char | 1 | Sayıldı mı |
+| `CountQty` | numeric | 19,6 | Sayılan miktar |
+| `Difference` | numeric | 19,6 | Fark |
+| `DiffPercen` | numeric | 19,6 | Fark (%) |
+| `InvUoM` | char | 1 | Stok ölçü birimi |
+| `BarCode` | nvarchar | 254 | Barkod |
+| `LineStatus` | char | 1 | Satır durumu (O: Açık, C: Kapalı) |
+| `Remark` | nvarchar | 254 | Açıklama |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OICD`](#oicd) | `DocEntry` = `DocEntry` |
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+| `BinEntry` | [`OBIN`](#obin) | `BinEntry` = `AbsEntry` |
+
+## OIPD
+
+Stok sayım farkı taslakları
+
+> Onaya giren veya kaydedilmemiş sayım farklarıdır. Yapısı `OIQR` ile aynıdır.
+
+**Birincil anahtar:** `DocEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `DocNum` | int |  | Belge numarası (ekranda görünen) |
+| `Series` | int |  | Numara serisi |
+| `DocDate` | datetime |  | Kayıt tarihi (muhasebe tarihi) |
+| `Status` | char | 1 | Durum |
+| `WddStatus` | char | 1 | Onay durumu |
+| `IOffIncAcc` | nvarchar | 15 | Artış karşı hesabı |
+| `DOffDecAcc` | nvarchar | 15 | Azalış karşı hesabı |
+| `PriceSrc` | int |  | Fiyat kaynağı |
+| `PriceList` | int |  | Fiyat listesi numarası |
+| `DocTotal` | numeric | 19,6 | Belge toplamı, vergi dahil (yerel para birimi) |
+| `Reference` | nvarchar | 11 | Referans |
+| `Comments` | nvarchar | 254 | Açıklama |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `JdtNum` | int |  | Muhasebe fişinin iç numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Series` | [`NNM1`](17-yonetim.md#nnm1) | `Series` = `Series` |
+| `IOffIncAcc` | [`OACT`](01-finans.md#oact) | `IOffIncAcc` = `AcctCode` |
+| `DOffDecAcc` | [`OACT`](01-finans.md#oact) | `DOffDecAcc` = `AcctCode` |
+| `PriceList` | [`OPLN`](07-fiyat.md#opln) | `PriceList` = `ListNum` |
+| `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
+
+## IPD1
+
+Stok sayım farkı taslakları: satırlar
+
+**Birincil anahtar:** `DocEntry`, `DocLineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `DocLineNum` | int |  | Satır numarası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `ItemName` | nvarchar | 100 | Kalem adı |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `BinEntry` | int |  | Raf yerinin iç numarası |
+| `OnHandBef` | numeric | 19,6 | Kayıttan önceki miktar |
+| `Quantity` | numeric | 19,6 | Miktar farkı |
+| `Price` | numeric | 19,6 | Birim fiyat |
+| `Currency` | nvarchar | 3 | Para birimi |
+| `DocTotal` | numeric | 19,6 | Satır tutarı |
+| `IOffIncAcc` | nvarchar | 15 | Artış karşı hesabı |
+| `DOffDecAcc` | nvarchar | 15 | Azalış karşı hesabı |
+| `BarCode` | nvarchar | 254 | Barkod |
+| `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
+| `Project` | nvarchar | 20 | Proje kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OIPD`](#oipd) | `DocEntry` = `DocEntry` |
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+| `OcrCode` | [`OOCR`](01-finans.md#oocr) | `OcrCode` = `OcrCode` |
+| `Project` | [`OPRJ`](01-finans.md#oprj) | `Project` = `PrjCode` |
+
+## OIOD
+
+Açılış stoku taslakları
+
+> Onaya giren veya kaydedilmemiş açılış stoku belgeleridir. Yapısı `OIQI` ile aynıdır.
+
+**Birincil anahtar:** `DocEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `DocNum` | int |  | Belge numarası (ekranda görünen) |
+| `Series` | int |  | Numara serisi |
+| `DocDate` | datetime |  | Kayıt tarihi (muhasebe tarihi) |
+| `Status` | char | 1 | Durum |
+| `WddStatus` | char | 1 | Onay durumu |
+| `IOffIncAcc` | nvarchar | 15 | Artış karşı hesabı |
+| `DOffDecAcc` | nvarchar | 15 | Azalış karşı hesabı |
+| `PriceSrc` | char | 1 | Fiyat kaynağı |
+| `PriceList` | int |  | Fiyat listesi numarası |
+| `DocTotal` | numeric | 19,6 | Belge toplamı, vergi dahil (yerel para birimi) |
+| `Reference` | nvarchar | 11 | Referans |
+| `Comments` | nvarchar | 254 | Açıklama |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `JdtNum` | int |  | Muhasebe fişinin iç numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Series` | [`NNM1`](17-yonetim.md#nnm1) | `Series` = `Series` |
+| `IOffIncAcc` | [`OACT`](01-finans.md#oact) | `IOffIncAcc` = `AcctCode` |
+| `DOffDecAcc` | [`OACT`](01-finans.md#oact) | `DOffDecAcc` = `AcctCode` |
+| `PriceList` | [`OPLN`](07-fiyat.md#opln) | `PriceList` = `ListNum` |
+| `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
+
+## IOD1
+
+Açılış stoku taslakları: satırlar
+
+**Birincil anahtar:** `DocEntry`, `DocLineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `DocLineNum` | int |  | Satır numarası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `ItemName` | nvarchar | 100 | Kalem adı |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `BinEntry` | int |  | Raf yerinin iç numarası |
+| `OnHandBef` | numeric | 19,6 | Kayıttan önceki miktar |
+| `Quantity` | numeric | 19,6 | Miktar farkı |
+| `Price` | numeric | 19,6 | Birim fiyat |
+| `Currency` | nvarchar | 3 | Para birimi |
+| `DocTotal` | numeric | 19,6 | Satır tutarı |
+| `IOffIncAcc` | nvarchar | 15 | Artış karşı hesabı |
+| `DOffDecAcc` | nvarchar | 15 | Azalış karşı hesabı |
+| `BarCode` | nvarchar | 254 | Barkod |
+| `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
+| `Project` | nvarchar | 20 | Proje kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OIOD`](#oiod) | `DocEntry` = `DocEntry` |
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+| `OcrCode` | [`OOCR`](01-finans.md#oocr) | `OcrCode` = `OcrCode` |
+| `Project` | [`OPRJ`](01-finans.md#oprj) | `Project` = `PrjCode` |
+
+## IQR2
+
+Sayım farkı kaydının ölçü birimi ayrıntısı
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `ChildNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `ChildNum` | int |  | Alt satır numarası |
+| `BarCode` | nvarchar | 254 | Barkod |
+| `UomCode` | nvarchar | 20 | Ölçü birimi kodu |
+| `UomQty` | numeric | 19,6 | Ölçü birimiyle sayılan miktar |
+| `ItmsPerUnt` | numeric | 19,6 | Birimdeki stok birimi sayısı |
+| `CountQty` | numeric | 19,6 | Stok birimiyle sayılan miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OIQR`](#oiqr) | `DocEntry` = `DocEntry` |
+
+## IQR3
+
+Sayım farkı kaydının seri ve parti ayrıntısı
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `SnbIndex` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `SnbIndex` | int |  | Seri/parti satırının sırası |
+| `ObjId` | int |  | İzleme türü (10000044: Parti, 10000045: Seri) |
+| `ObjAbs` | int |  | Seri veya parti kartının iç numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `Quantity` | numeric | 19,6 | Miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OIQR`](#oiqr) | `DocEntry` = `DocEntry` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+
+## IQI2
+
+Açılış stokunun seri ve parti ayrıntısı
+
+**Birincil anahtar:** `DocEntry`, `LineNum`, `SnbIndex` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `SnbIndex` | int |  | Seri/parti satırının sırası |
+| `ObjId` | int |  | İzleme türü (10000044: Parti, 10000045: Seri) |
+| `ObjAbs` | int |  | Seri veya parti kartının iç numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `Quantity` | numeric | 19,6 | Miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OIQI`](#oiqi) | `DocEntry` = `DocEntry` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+
+## CCS1
+
+Dönemsel sayım planının depo bazındaki ayarları ve sıradaki sayım tarihi
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Entry` | int |  | Sayım planının iç numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `CycleCode` | smallint |  | Sayım döngüsü kodu |
+| `NextDate` | datetime |  | Sıradaki sayım tarihi |
+| `Time` | smallint |  | Uyarı saati |
+| `Alert` | char | 1 | Uyarı verilsin mi |
+| `DestUser` | smallint |  | Uyarılacak kullanıcı |
+| `ExcldZrQty` | char | 1 | Stoku sıfır olanlar atlansın mı |
+| `Alerted` | char | 1 | Uyarı gönderildi mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+| `CycleCode` | [`OCYC`](#ocyc) | `CycleCode` = `Code` |
+| `DestUser` | [`OUSR`](17-yonetim.md#ousr) | `DestUser` = `USERID` |
+
+## OIGW
+
+Kalem grubunun depodaki varsayılan rafı
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ItmsGrpCod` | smallint |  | Kalem grubu numarası |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `DftBinAbs` | int |  | Varsayılan raf yerinin iç numarası |
+| `DftBinEnfd` | char | 1 | Varsayılan raf zorunlu mu |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItmsGrpCod` | [`OITB`](#oitb) | `ItmsGrpCod` = `ItmsGrpCod` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+| `DftBinAbs` | [`OBIN`](#obin) | `DftBinAbs` = `AbsEntry` |
+
+## IVL2
+
+Üretimde kullanılan bileşenlerin stok değerleme ayrıntısı
+
+**Birincil anahtar:** `Transseq`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Transseq` | int |  | Stok değerleme hareketinin numarası |
+| `LineID` | int |  | Satır numarası |
+| `MessageID` | int |  | Stok kaydının mesaj numarası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `ItemType` | int |  | Bileşen türü (4: Kalem, 290: Kaynak) * |
+| `POLine` | int |  | Üretim emrinin satır numarası |
+| `LocCode` | nvarchar | 8 | Yer (depo) kodu |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `TotalLC` | numeric | 19,6 | Tutar (yerel para birimi) |
+| `LayerId` | int |  | FIFO katman numarası |
+| `BaseType` | int |  | Kaynak hareketin nesne türü |
+| `BaseAbsEnt` | int |  | Kaynak belgenin iç numarası |
+| `BaseLine` | int |  | Kaynak belgenin satır numarası |
+| `StgSeqNum` | int |  | Üretim aşamasının sırası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Transseq` | [`OIVL`](#oivl) | `Transseq` = `TransSeq` |
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+
+## OSRW
+
+Seri numarasının depodaki ek özellikleri
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `MdAbsEntry` | int |  | Seri numarası kartının iç numarası |
+| `SysNumber` | int |  | Seri numarasının sistem numarası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `Location` | nvarchar | 100 | Depodaki yer |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `MdAbsEntry` | [`OSRN`](#osrn) | `MdAbsEntry` = `AbsEntry` |
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+| `WhsCode` | [`OWHS`](#owhs) | `WhsCode` = `WhsCode` |
+
+## OBTL
+
+Raf hareketleri: stok hareketinin raf bazında ayrıntısı
+
+> Raf stokunun nasıl oluştuğunu gösterir. Güncel raf miktarı `OIBQ` tablosundadır.
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `MessageID` | int |  | Stok kaydının mesaj numarası |
+| `BinAbs` | int |  | Raf yerinin iç numarası |
+| `SnBMDAbs` | int |  | Seri veya parti kartının iç numarası |
+| `Quantity` | numeric | 19,6 | Miktar (giriş artı, çıkış eksi) |
+| `ITLEntry` | int |  | Seri/parti hareketinin numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `MessageID` | [`OILM`](#oilm) | `MessageID` = `MessageID` |
+| `BinAbs` | [`OBIN`](#obin) | `BinAbs` = `AbsEntry` |
+| `ITLEntry` | [`OITL`](#oitl) | `ITLEntry` = `LogEntry` |
+
+## MRV3
+
+Stok yeniden değerlemenin seri ve parti ayrıntısı
+
+**Birincil anahtar:** `DocEntry`, `BaseLine`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `BaseLine` | int |  | Değerleme belgesinin satır numarası |
+| `LineNum` | int |  | Satır numarası |
+| `SNBNum` | nvarchar | 36 | Seri veya parti numarası |
+| `SnbSysNum` | int |  | Seri veya partinin sistem numarası |
+| `SnbAbsEnt` | int |  | Seri veya parti kartının iç numarası |
+| `SnbQty` | numeric | 19,6 | Miktar |
+| `CurrCost` | numeric | 19,6 | Eski maliyet |
+| `NewCost` | numeric | 19,6 | Yeni maliyet |
+| `DebCred` | numeric | 19,6 | Borç veya alacak tutarı |
+| `RToStock` | numeric | 19,6 | Stoka yazılan değerleme tutarı |
+| `ExpiryDate` | datetime |  | Son kullanma tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OMRV`](#omrv) | `DocEntry` = `DocEntry` |
+
+## OBVL
+
+Seri ve parti değerleme kayıtları (seri/parti maliyet yöntemi)
+
+> Yalnızca maliyet yöntemi seri/parti olan kalemlerde dolar (`OITM.EvalSystem = 'B'`).
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `SysNumber` | int |  | Seri veya partinin sistem numarası |
+| `DistNumber` | nvarchar | 36 | Seri veya parti numarası |
+| `MdAbsEntry` | int |  | Seri veya parti kartının iç numarası |
+| `ManagedBy` | int |  | İzleme türü (10000044: Parti, 10000045: Seri) |
+| `DocType` | int |  | Hareketin nesne türü |
+| `DocEntry` | int |  | Belgenin iç numarası |
+| `DocLineNum` | int |  | Belgenin satır numarası |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `CalcPrice` | numeric | 19,6 | Hesaplanan birim maliyet |
+| `TransValue` | numeric | 19,6 | Hareketin değeri |
+| `InvValue` | numeric | 19,6 | Stok değeri |
+| `CogsValue` | numeric | 19,6 | Satılan malın maliyeti |
+| `PriceDiff` | numeric | 19,6 | Fiyat farkı |
+| `Balance` | numeric | 19,6 | Partinin değer bakiyesi |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+
+## ODBN
+
+Taslak belgelerdeki parti kartları
+
+> Belge kaydedilince kart `OBTN` tablosuna yazılır.
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `itemName` | nvarchar | 100 | Kalem adı |
+| `SysNumber` | int |  | Sistem numarası |
+| `DistNumber` | nvarchar | 36 | Seri veya parti numarası |
+| `MnfSerial` | nvarchar | 36 | Üretici seri numarası veya parti özniteliği 1 |
+| `LotNumber` | nvarchar | 36 | Lot numarası veya parti özniteliği 2 |
+| `ExpDate` | datetime |  | Son kullanma tarihi |
+| `MnfDate` | datetime |  | Üretim tarihi |
+| `InDate` | datetime |  | Giriş tarihi |
+| `Status` | char | 1 | Durum (0: Serbest, 1: Erişim yok, 2: Kilitli) |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+
+## ODSN
+
+Taslak belgelerdeki seri numarası kartları
+
+> Belge kaydedilince kart `OSRN` tablosuna yazılır.
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `itemName` | nvarchar | 100 | Kalem adı |
+| `SysNumber` | int |  | Sistem numarası |
+| `DistNumber` | nvarchar | 36 | Seri veya parti numarası |
+| `MnfSerial` | nvarchar | 36 | Üretici seri numarası veya parti özniteliği 1 |
+| `LotNumber` | nvarchar | 36 | Lot numarası veya parti özniteliği 2 |
+| `ExpDate` | datetime |  | Son kullanma tarihi |
+| `MnfDate` | datetime |  | Üretim tarihi |
+| `InDate` | datetime |  | Giriş tarihi |
+| `Status` | char | 1 | Durum (0: Serbest, 1: Erişim yok, 2: Kilitli) |
+| `Quantity` | numeric | 19,6 | Miktar |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+
+## ITM10
+
+Kalemin Intrastat bilgileri (AB ticaret bildirimi)
+
+> Yalnızca AB yerelleştirmelerinde kullanılır.
+
+**Birincil anahtar:** `ItemCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `ISCommCode` | int |  | Mal kodu |
+| `ISOriCntry` | nvarchar | 3 | Menşe ülke |
+| `ISFactor` | numeric | 19,6 | Ek ölçü birimi çarpanı |
+| `ISNaTraImp` | int |  | İthalatta işlem türü |
+| `ISNaTraExp` | int |  | İhracatta işlem türü |
+| `ISStProImp` | int |  | İthalat istatistik işlem kodu |
+| `ISStProExp` | int |  | İhracat istatistik işlem kodu |
+| `ISSerCode` | int |  | Hizmet kodu |
+| `ISItemType` | char | 1 | Kalem türü |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`OITM`](#oitm) | `ItemCode` = `ItemCode` |
+
+## ODMC
+
+Gelişmiş hesap belirlemede kullanılan ölçütler (stok)
+
+> Muhasebe hesabını kalem, depo, muhatap grubu gibi ölçütlere göre seçen kurallar `OGAR` tablosundadır.
+
+**Birincil anahtar:** `DmcId`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DmcId` | smallint |  | Ölçüt numarası |
+| `DmcAlias` | nvarchar | 100 | Ölçüt alanı |
+| `Active` | char | 1 | Etkin mi (Y: Evet, N: Hayır) |
+| `Priority` | smallint |  | Öncelik sırası |
+| `AdvRulCol` | smallint |  | Kural tablosundaki karşılık alanı |
+| `IsUDF` | char | 1 | Kullanıcı tanımlı alan mı |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |

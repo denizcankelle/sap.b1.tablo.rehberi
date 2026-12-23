@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPC25 tablosu: Satıcı alacak dekontu: KDV grubu bazında matrah ve vergi toplamı | SAP Business One</title>
+<meta name="description" content="SAP Business One RPC25 tablosu: Satıcı alacak dekontu: KDV grubu bazında matrah ve vergi toplamı. 12 alanın Türkçe açıklaması ve tipi: DocEntry, VatGroup, VatPrcnt, Currency, Rate, BaseAmnt.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RPC25.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "RPC25", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RPC25.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m3">Satın Alma</a></nav>
+<h1><code>RPC25</code> tablosu</h1>
+<p>Satıcı alacak dekontu: KDV grubu bazında matrah ve vergi toplamı. SAP Business One veritabanında, Satın Alma modülünde yer alır.</p>
+<p class="not">Belgenin KDV dökümü için satırları toplamadan kullanılabilir. Eski sürümlerde boş olabilir.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Rate</code></td><td>Kur</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmnt</code></td><td>Matrah (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntFC</code></td><td>Matrah (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumSy</code></td><td>KDV tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Type</code></td><td>Satır türü</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="ORPC.html"><code>ORPC</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/04-satin-alma.md#rpc25">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIT1 tablosu: ITM1 geçmişi: kalemin fiyat listelerindeki fiyatları | SAP Business One</title>
+<meta name="description" content="SAP Business One AIT1 tablosu: ITM1 geçmişi: kalemin fiyat listelerindeki fiyatları. 11 alanın Türkçe açıklaması ve tipi: ItemCode, PriceList, LogInstanc, Price, Currency, AddPrice1.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/AIT1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "AIT1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/AIT1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m19">Geçmiş (Değişiklik Kayıtları)</a></nav>
+<h1><code>AIT1</code> tablosu</h1>
+<p>ITM1 geçmişi: kalemin fiyat listelerindeki fiyatları. SAP Business One veritabanında, Geçmiş (Değişiklik Kayıtları) modülünde yer alır.</p>
+<p class="not">Kayıt değişince eski hâli buraya yazılır. Alanları <code>ITM1</code> ile aynıdır, burada başlıcaları yazıldı.</p>
+<p>Birincil anahtar: <code>ItemCode, PriceList, LogInstanc *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PriceList</code></td><td>Fiyat listesi numarası</td><td>smallint</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Değişiklik sırası; her kayıt değişikliğinde artar</td><td>int</td></tr>
+<tr><td><code>Price</code></td><td>Birim fiyat</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>AddPrice1</code></td><td>Ek para birimi 1 ile fiyat</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency1</code></td><td>Ek para birimi 1</td><td>nvarchar (3)</td></tr>
+<tr><td><code>AddPrice2</code></td><td>Ek para birimi 2 ile fiyat</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency2</code></td><td>Ek para birimi 2</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Factor</code></td><td>Çarpan</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BasePLNum</code></td><td>Temel fiyat listesi</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="ITM1.html"><code>ITM1</code></a></td><td>ItemCode = ItemCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/20-gecmis.md#ait1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

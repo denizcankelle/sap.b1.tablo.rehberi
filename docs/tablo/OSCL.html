@@ -25,7 +25,7 @@
 <tr><td><code>subject</code></td><td>Konu</td><td>nvarchar (254)</td></tr>
 <tr><td><code>descrption</code></td><td>Açıklama</td><td>ntext</td></tr>
 <tr><td><code>customer</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
-<tr><td><code>custmrName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>custmrName</code></td><td>Muhatap adı</td><td>nvarchar (200)</td></tr>
 <tr><td><code>contctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
 <tr><td><code>status</code></td><td>Çağrı durumu (-3: Açık, -2: Beklemede, -1: Kapalı; kendi durumlarınız artı numara alır)</td><td>smallint</td></tr>
 <tr><td><code>priority</code></td><td>Öncelik (L: Düşük, M: Orta, H: Yüksek)</td><td>char (1)</td></tr>
@@ -33,7 +33,7 @@
 <tr><td><code>problemTyp</code></td><td>Sorun türü</td><td>smallint</td></tr>
 <tr><td><code>origin</code></td><td>Çağrının geldiği kanal</td><td>smallint</td></tr>
 <tr><td><code>itemCode</code></td><td>Kalem kodu</td><td>nvarchar (50)</td></tr>
-<tr><td><code>itemName</code></td><td>Kalem adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>itemName</code></td><td>Kalem adı</td><td>nvarchar (200)</td></tr>
 <tr><td><code>itemGroup</code></td><td>Kalem grubu</td><td>smallint</td></tr>
 <tr><td><code>manufSN</code></td><td>Üreticinin seri numarası</td><td>nvarchar (36)</td></tr>
 <tr><td><code>internalSN</code></td><td>Seri numarası</td><td>nvarchar (36)</td></tr>
@@ -75,7 +75,7 @@
 <tr><td><code>Queue</code></td><td><a href="OQUE.html"><code>OQUE</code></a></td><td>Queue = queueID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="SCL1.html"><code>SCL1</code></a>, <a href="SCL2.html"><code>SCL2</code></a>, <a href="SCL3.html"><code>SCL3</code></a>, <a href="SCL4.html"><code>SCL4</code></a>, <a href="SCL5.html"><code>SCL5</code></a>, <a href="SCL6.html"><code>SCL6</code></a>, <a href="TSH1.html"><code>TSH1</code></a></p>
+<p><a href="SCL1.html"><code>SCL1</code></a>, <a href="SCL2.html"><code>SCL2</code></a>, <a href="SCL3.html"><code>SCL3</code></a>, <a href="SCL4.html"><code>SCL4</code></a>, <a href="SCL5.html"><code>SCL5</code></a>, <a href="SCL6.html"><code>SCL6</code></a>, <a href="SCL7.html"><code>SCL7</code></a>, <a href="TSH1.html"><code>TSH1</code></a>, <a href="ASCL.html"><code>ASCL</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/13-servis.md#oscl">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

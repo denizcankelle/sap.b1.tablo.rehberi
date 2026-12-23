@@ -1,11 +1,11 @@
 # İş Ortakları Modülü
 
-[← Ana sayfa](../README.md) · 33 tablo
+[← Ana sayfa](../README.md) · 40 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`OCRD`](#ocrd) | Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları | 79 |
-| [`CRD1`](#crd1) | Muhatabın fatura ve teslimat adresleri | 20 |
+| [`OCRD`](#ocrd) | Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları | 382 |
+| [`CRD1`](#crd1) | Muhatabın fatura ve teslimat adresleri | 36 |
 | [`CRD2`](#crd2) | Muhatabın kullanabildiği ödeme yöntemleri | 3 |
 | [`CRD3`](#crd3) | Muhatabın kontrol hesapları | 3 |
 | [`CRD4`](#crd4) | Muhatap için izin verilen stopaj kodları | 2 |
@@ -13,7 +13,7 @@
 | [`CRD7`](#crd7) | Muhatap adreslerinin ülkeye özel vergi kimlikleri | 8 |
 | [`CRD8`](#crd8) | Muhatabın şubelere atanması | 3 |
 | [`OCRB`](#ocrb) | Muhatabın banka hesapları | 14 |
-| [`OCPR`](#ocpr) | İlgili kişiler | 22 |
+| [`OCPR`](#ocpr) | İlgili kişiler | 44 |
 | [`OEGP`](#oegp) | E-posta grupları | 2 |
 | [`OCRG`](#ocrg) | Müşteri ve satıcı grupları | 7 |
 | [`OCQG`](#ocqg) | Muhatap özelliklerinin adları | 2 |
@@ -37,6 +37,13 @@
 | [`OCRY`](#ocry) | Ülkeler | 10 |
 | [`OADF`](#oadf) | Adres biçimleri | 3 |
 | [`OCST`](#ocst) | İller veya eyaletler | 3 |
+| [`OTBP`](#otbp) | Kampanya hedef grubundaki muhataplar | 12 |
+| [`OVTP`](#ovtp) | Satıcı türleri | 4 |
+| [`OCNT`](#ocnt) | İlçe tanımları | 6 |
+| [`OTOF`](#otof) | Vergi daireleri | 2 |
+| [`OCMM`](#ocmm) | İletişim araçları (e-posta, telefon gibi) | 3 |
+| [`CRDC`](#crdc) | Muhataba hangi araçlarla ulaşılabileceği | 3 |
+| [`CPRC`](#cprc) | İlgili kişiye hangi araçlarla ulaşılabileceği | 3 |
 
 ## OCRD
 
@@ -131,6 +138,309 @@ Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları
 | `CreateDate` | datetime |  | Oluşturulma tarihi |
 | `UpdateDate` | datetime |  | Son değişiklik tarihi |
 | `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `Notes` | nvarchar | 100 | Notlar |
+| `DdctStatus` | char | 1 | Kaynakta kesintiye tabi mi |
+| `DdctPrcnt` | numeric | 19,6 | Stopaj kesintisi oranı (%) |
+| `ValidUntil` | datetime |  | Kesinti oranının son geçerlilik tarihi |
+| `Chrctrstcs` | int |  | Özelliklerin birleşik değeri |
+| `ExMatchNum` | int |  | Son dış mutabakat numarası |
+| `InMatchNum` | int |  | Son iç mutabakat numarası |
+| `DNoteBalFC` | numeric | 19,6 | Faturalanmamış irsaliye toplamı (döviz) |
+| `OrderBalFC` | numeric | 19,6 | Açık sipariş toplamı (döviz) |
+| `DNoteBalSy` | numeric | 19,6 | Faturalanmamış irsaliye toplamı (sistem para birimi) |
+| `OrderBalSy` | numeric | 19,6 | Açık sipariş toplamı (sistem para birimi) |
+| `Transfered` | char | 1 | Sonraki yıla aktarıldı mı (Y: Evet, N: Hayır) |
+| `BalTrnsfrd` | char | 1 | Bakiye sonraki yıla aktarıldı mı |
+| `IntrstRate` | numeric | 19,6 | Borçlara uygulanan faiz oranı (%) |
+| `PrevYearAc` | char | 1 | Önceki yıl kapanış hesabı |
+| `RateDifAct` | nvarchar | 15 | Kur farkı hesabı |
+| `Protected` | char | 1 | Gizli kart mı |
+| `AvrageLate` | smallint |  | Ortalama ödeme gecikmesi (gün) |
+| `Picture` | nvarchar | 200 | Resim dosyası |
+| `DflBranch` | nvarchar | 50 | Varsayılan banka şubesi |
+| `Pager` | nvarchar | 30 | Çağrı cihazı |
+| `QryGroup2` | char | 1 | 2 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup3` | char | 1 | 3 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup4` | char | 1 | 4 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup5` | char | 1 | 5 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup6` | char | 1 | 6 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup7` | char | 1 | 7 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup8` | char | 1 | 8 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup9` | char | 1 | 9 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup10` | char | 1 | 10 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup11` | char | 1 | 11 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup12` | char | 1 | 12 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup13` | char | 1 | 13 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup14` | char | 1 | 14 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup15` | char | 1 | 15 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup16` | char | 1 | 16 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup17` | char | 1 | 17 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup18` | char | 1 | 18 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup19` | char | 1 | 19 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup20` | char | 1 | 20 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup21` | char | 1 | 21 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup22` | char | 1 | 22 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup23` | char | 1 | 23 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup24` | char | 1 | 24 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup25` | char | 1 | 25 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup26` | char | 1 | 26 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup27` | char | 1 | 27 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup28` | char | 1 | 28 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup29` | char | 1 | 29 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup30` | char | 1 | 30 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup31` | char | 1 | 31 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup32` | char | 1 | 32 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup33` | char | 1 | 33 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup34` | char | 1 | 34 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup35` | char | 1 | 35 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup36` | char | 1 | 36 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup37` | char | 1 | 37 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup38` | char | 1 | 38 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup39` | char | 1 | 39 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup40` | char | 1 | 40 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup41` | char | 1 | 41 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup42` | char | 1 | 42 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup43` | char | 1 | 43 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup44` | char | 1 | 44 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup45` | char | 1 | 45 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup46` | char | 1 | 46 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup47` | char | 1 | 47 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup48` | char | 1 | 48 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup49` | char | 1 | 49 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup50` | char | 1 | 50 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup51` | char | 1 | 51 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup52` | char | 1 | 52 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup53` | char | 1 | 53 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup54` | char | 1 | 54 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup55` | char | 1 | 55 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup56` | char | 1 | 56 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup57` | char | 1 | 57 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup58` | char | 1 | 58 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup59` | char | 1 | 59 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup60` | char | 1 | 60 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup61` | char | 1 | 61 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup62` | char | 1 | 62 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup63` | char | 1 | 63 numaralı özellik işaretli mi (Y/N) |
+| `QryGroup64` | char | 1 | 64 numaralı özellik işaretli mi (Y/N) |
+| `DdctOffice` | nvarchar | 10 | Kesintiyi onaylayan daire |
+| `ExportCode` | nvarchar | 8 | Dışa aktarma kodu |
+| `DscntObjct` | smallint |  | İndirim gruplarının dayandığı nesne |
+| `DscntRel` | char | 1 | İndirimlerin birlikte uygulanma yöntemi |
+| `SPGCounter` | smallint |  | İndirim grubu sayacı (teknik) |
+| `SPPCounter` | int |  | Özel fiyat sayacı (teknik) |
+| `DdctFileNo` | nvarchar | 9 | Kesinti dosya numarası |
+| `SCNCounter` | smallint |  | Katalog numarası sayacı (teknik) |
+| `MinIntrst` | numeric | 19,6 | Faiz mektubu için en düşük tutar |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `OprCount` | int |  | Açık fırsat sayısı |
+| `ExemptNo` | nvarchar | 50 | Muafiyet numarası |
+| `Priority` | int |  | Muhatap önceliği |
+| `CreditCard` | smallint |  | Varsayılan kredi kartı türü |
+| `CrCardNum` | nvarchar | 64 | Kredi kartı numarası |
+| `CardValid` | datetime |  | Kredi kartının son kullanma tarihi |
+| `LocMth` | char | 1 | Mutabakat yerel para biriminde mi yapılsın |
+| `validTo` | datetime |  | Etkin dönemin sonu |
+| `frozenTo` | datetime |  | Pasif dönemin sonu |
+| `sEmployed` | char | 1 | Serbest meslek sahibi mi |
+| `MTHCounter` | int |  | Mutabakat sayacı (teknik) |
+| `BNKCounter` | int |  | Banka ekstresi sayacı (teknik) |
+| `DdgKey` | int |  | Stopaj kesinti grubu |
+| `DdtKey` | int |  | Geçerli kesinti hiyerarşisi |
+| `ValidComm` | nvarchar | 30 | Etkin olma açıklaması |
+| `FrozenComm` | nvarchar | 30 | Pasif olma açıklaması |
+| `chainStore` | char | 1 | Zincir mağazaya bağlı mı |
+| `DiscInRet` | char | 1 | İadede belge indirimine izin var mı |
+| `State2` | nvarchar | 3 | Teslimat adresi: il veya eyalet |
+| `VatGroup` | nvarchar | 8 | KDV grubu |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `Indicator` | nvarchar | 2 | Gösterge |
+| `Block` | nvarchar | 100 | Mahalle |
+| `MailBlock` | nvarchar | 100 | Teslimat adresi: mahalle |
+| `Password` | nvarchar | 32 | Muhatap şifresi (eski web modülü) |
+| `Deleted` | char | 1 | Silinme işareti |
+| `IBAN` | nvarchar | 50 | Varsayılan IBAN |
+| `FormCode` | int |  | 1099 form kodu (ABD) |
+| `Box1099` | nvarchar | 20 | 1099 kutu numarası (ABD) |
+| `BackOrder` | char | 1 | Bekleyen siparişe izin var mı (Y: Evet, N: Hayır) |
+| `PartDelivr` | char | 1 | Kısmi teslimata izin var mı (Y: Evet, N: Hayır) |
+| `DunnLevel` | int |  | İhtar seviyesi |
+| `DunnDate` | datetime |  | Son ihtar tarihi |
+| `BlockDunn` | char | 1 | İhtar gönderilmesin mi (Y: Evet, N: Hayır) |
+| `CollecAuth` | char | 1 | Otomatik tahsil yetkisi var mı |
+| `DME` | nvarchar | 5 | Banka veri değişimi kimliği |
+| `InstrucKey` | nvarchar | 30 | Banka talimat anahtarı |
+| `SinglePaym` | char | 1 | Her belge ayrı mı ödensin |
+| `ISRBillId` | nvarchar | 9 | Ödeme fişi kesen numarası (İsviçre) |
+| `PaymBlock` | char | 1 | Ödeme blokajı var mı (Y: Evet, N: Hayır) |
+| `RefDetails` | nvarchar | 20 | Banka referans ayrıntısı |
+| `OwnerIdNum` | nvarchar | 15 | Hesap sahibinin kimlik numarası |
+| `PyBlckDesc` | int |  | Ödeme blokajı nedeni |
+| `HousBnkCry` | nvarchar | 3 | Şirket bankasının ülkesi |
+| `HousBnkBrn` | nvarchar | 50 | Şirket bankasının şubesi |
+| `SysMatchNo` | int |  | Son sistem mutabakatı numarası |
+| `VatIdUnCmp` | nvarchar | 32 | Birleşik vergi numarası |
+| `TolrncDays` | smallint |  | Tolerans günü |
+| `SelfInvoic` | char | 1 | Faturayı alıcı mı keser |
+| `DeferrTax` | char | 1 | Ertelenmiş vergi mi |
+| `LetterNum` | nvarchar | 20 | Vergi muafiyet yazısının numarası |
+| `MaxAmount` | numeric | 19,6 | En yüksek muafiyet tutarı |
+| `FromDate` | datetime |  | Başlangıç tarihi |
+| `ToDate` | datetime |  | Bitiş tarihi |
+| `CrtfcateNO` | nvarchar | 20 | Sertifika numarası |
+| `ExpireDate` | datetime |  | Sertifikanın son geçerlilik tarihi |
+| `NINum` | nvarchar | 20 | Ulusal kayıt numarası |
+| `AccCritria` | char | 1 | Tahakkuk esası mı |
+| `WTCode` | nvarchar | 4 | Stopaj kodu |
+| `Equ` | char | 1 | Eşitleme vergisine tabi mi (İspanya) |
+| `HldCode` | nvarchar | 20 | Tatil takvimi |
+| `MltMthNum` | int |  | Son çoklu mutabakat numarası |
+| `TypWTReprt` | char | 1 | Stopaj raporundaki muhatap türü |
+| `VATRegNum` | nvarchar | 32 | Şubenin vergi numarası |
+| `RepName` | nvarchar | 15 | Temsilci adı |
+| `Industry` | ntext |  | Faaliyet alanı (metin) |
+| `Business` | ntext |  | İş kolu (metin) |
+| `WTTaxCat` | ntext |  | Stopaj kategorisi |
+| `IsDomestic` | char | 1 | Yurt içi muhatap mı |
+| `IsResident` | char | 1 | Mukim mi |
+| `AutoCalBCG` | char | 1 | Banka masrafı kendiliğinden hesaplansın mı |
+| `OtrCtlAcct` | nvarchar | 15 | Diğer alacak veya borç hesabı |
+| `AliasName` | ntext |  | Takma ad |
+| `Building` | ntext |  | Bina bilgisi |
+| `MailBuildi` | ntext |  | Teslimat adresi: bina |
+| `BoEPrsnt` | nvarchar | 15 | Sunulan müşteri senetleri hesabı |
+| `BoEDiscnt` | nvarchar | 15 | İskonto edilen müşteri senetleri hesabı |
+| `BoEOnClct` | nvarchar | 15 | Tahsildeki senetler hesabı |
+| `UnpaidBoE` | nvarchar | 15 | Ödenmemiş senetler hesabı |
+| `ITWTCode` | nvarchar | 4 | Gelir vergisi stopaj kodu |
+| `ChannlBP` | nvarchar | 15 | Aracı muhatap |
+| `DfTcnician` | int |  | Varsayılan teknisyen |
+| `HousActKey` | int |  | Şirket banka hesabının iç numarası |
+| `Profession` | nvarchar | 50 | Meslek |
+| `CDPNum` | smallint |  | Kapanış tarihi yönteminin numarası |
+| `DflBankKey` | int |  | Varsayılan banka anahtarı |
+| `BCACode` | nvarchar | 3 | Banka masrafı paylaşım kodu |
+| `UseShpdGd` | char | 1 | Sevk edilen mallar hesabı kullanılsın mı |
+| `RegNum` | nvarchar | 32 | Şirket sicil numarası |
+| `VerifNum` | nvarchar | 32 | Stopaj doğrulama numarası |
+| `BankCtlKey` | nvarchar | 2 | Varsayılan banka kontrol anahtarı |
+| `HousCtlKey` | nvarchar | 2 | Şirket bankası kontrol anahtarı |
+| `AddrType` | nvarchar | 100 | Adres türü (cadde, bulvar gibi) |
+| `InsurOp347` | char | 1 | 347 beyanı sigorta işlemi (İspanya) |
+| `MailAddrTy` | nvarchar | 100 | Teslimat adresi: adres türü |
+| `StreetNo` | nvarchar | 100 | Kapı numarası |
+| `MailStrNo` | nvarchar | 100 | Teslimat adresi: kapı numarası |
+| `TaxRndRule` | char | 1 | Vergi yuvarlama kuralı |
+| `VendTID` | int |  | Satıcı türü numarası |
+| `ThreshOver` | char | 1 | Stopaj eşiği dikkate alınmasın mı (Hindistan) |
+| `SurOver` | char | 1 | Ek vergi dikkate alınmasın mı (Hindistan) |
+| `VendorOcup` | nvarchar | 15 | Satıcının mesleği |
+| `OpCode347` | char | 1 | 347 beyanı işlem kodu (İspanya) |
+| `DpmIntAct` | nvarchar | 15 | Avans ara hesabı |
+| `ResidenNum` | char | 1 | Mukim numarası |
+| `UserSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `PlngGroup` | nvarchar | 10 | Planlama grubu |
+| `VatIDNum` | nvarchar | 32 | KDV kimlik numarası |
+| `Affiliate` | char | 1 | Bağlı şirket mi |
+| `MivzExpSts` | char | 1 | Mivzak aktarım durumu (İsrail) |
+| `HierchDdct` | char | 1 | Hiyerarşik kesinti mi |
+| `CertWHT` | char | 1 | Stopaj belgesi var mı |
+| `CertBKeep` | char | 1 | Defter tutma belgesi var mı |
+| `WHShaamGrp` | char | 1 | Stopaj Shaam grubu (İsrail) |
+| `DatevAcct` | nvarchar | 9 | DATEV hesabı (Almanya) |
+| `DatevFirst` | char | 1 | DATEV ilk veri girişi (Almanya) |
+| `GTSRegNum` | nvarchar | 20 | Altın vergi sistemi kayıt numarası (Çin) |
+| `GTSBankAct` | nvarchar | 80 | Altın vergi sistemi banka hesabı (Çin) |
+| `GTSBilAddr` | nvarchar | 80 | Altın vergi sistemi fatura adresi (Çin) |
+| `HsBnkSwift` | nvarchar | 50 | Şirket bankasının SWIFT kodu |
+| `HsBnkIBAN` | nvarchar | 50 | Şirket bankasının IBAN'ı |
+| `AutoPost` | char | 1 | Otomatik kayıt türü (faiz ve ücret) |
+| `IntrAcc` | nvarchar | 15 | Faiz hesabı |
+| `FeeAcc` | nvarchar | 15 | Ücret hesabı |
+| `CpnNo` | int |  | Kampanya numarası |
+| `NTSWebSite` | smallint |  | E-vergi sitesi (Güney Kore) |
+| `Number` | int |  | Numara |
+| `EDocExpFrm` | int |  | Elektronik belge dosya biçimi |
+| `TaxIdIdent` | char | 1 | Vergi numarası türü |
+| `Attachment` | ntext |  | Ek dosya yolu |
+| `DiscRel` | char | 1 | İndirim gruplarının ilişkisi (en düşük, en yüksek, ortalama, toplam gibi) |
+| `NoDiscount` | char | 1 | İndirim uygulanmasın mı (Y: Evet, N: Hayır) |
+| `SCAdjust` | char | 1 | Sistem para birimi düzeltmesi yapılsın mı |
+| `DflAgrmnt` | int |  | Varsayılan çerçeve anlaşma |
+| `GlblLocNum` | nvarchar | 50 | Küresel yer numarası (GLN) |
+| `SenderID` | nvarchar | 50 | EDI gönderen kimliği |
+| `RcpntID` | nvarchar | 50 | EDI alıcı kimliği |
+| `MainUsage` | int |  | Ana kullanım kodu (Brezilya) |
+| `SefazCheck` | char | 1 | Vergi dairesi durumu denetlensin mi (Brezilya) |
+| `ChecksBalL` | numeric |  | Tahsil edilmemiş çekler (yerel para birimi) |
+| `ChecksBalS` | numeric |  | Tahsil edilmemiş çekler (sistem para birimi) |
+| `DateFrom` | datetime |  | İlişki başlangıç tarihi |
+| `DateTill` | datetime |  | İlişki bitiş tarihi |
+| `RelCode` | nvarchar | 2 | İlişki kodu |
+| `OKATO` | nvarchar | 11 | Bölge kodu OKATO (Rusya) |
+| `OKTMO` | nvarchar | 12 | Bölge kodu OKTMO (Rusya) |
+| `KBKCode` | nvarchar | 20 | Bütçe sınıflandırma kodu (Rusya) |
+| `TypeOfOp` | char | 1 | İşlem türü |
+| `MandateID` | nvarchar | 35 | SEPA ödeme yetkisi numarası |
+| `SignDate` | datetime |  | SEPA yetkisinin imza tarihi |
+| `Remark1` | int |  | Açıklama 1 kodu |
+| `ConCerti` | nvarchar | 20 | İndirimli vergi belgesi (Hindistan) |
+| `TpCusPres` | int |  | Son kullanıcının satışta bulunma şekli (Brezilya) |
+| `RoleTypCod` | nvarchar | 2 | Rol türü kodu |
+| `BlockComm` | char | 1 | Pazarlama iletisi gönderilmesin mi |
+| `EmplymntCt` | nvarchar | 2 | İstihdam kategorisi (İtalya) |
+| `ExcptnlEvt` | nvarchar | 1 | Olağandışı olay kodu (İtalya) |
+| `ExpnPrfFnd` | numeric | 19,6 | Meslek fonu giderleri (İtalya) |
+| `EdrsFromBP` | char | 1 | Bu muhataptan ciro edilebilir çek alınır mı |
+| `EdrsToBP` | char | 1 | Bu muhatap cirolu çek kabul eder mi |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `UpdateTS` | int |  | Son değişiklik saati (SSDDSN biçiminde sayı) |
+| `EDocGenTyp` | char | 1 | Elektronik belge üretme türü |
+| `eStreet` | nvarchar | 38 | Elektronik belge adresi: sokak |
+| `eStreetNum` | nvarchar | 4 | Elektronik belge adresi: kapı numarası |
+| `eBuildnNum` | int |  | Elektronik belge adresi: bina numarası |
+| `eZipCode` | nvarchar | 10 | Elektronik belge adresi: posta kodu |
+| `eCityTown` | nvarchar | 48 | Elektronik belge adresi: şehir |
+| `eCountry` | nvarchar | 3 | Elektronik belge adresi: ülke |
+| `eDistrict` | nvarchar | 3 | Elektronik belge adresi: ilçe |
+| `RepFName` | nvarchar | 20 | Temsilcinin adı |
+| `RepSName` | nvarchar | 36 | Temsilcinin soyadı |
+| `RepCmpName` | nvarchar | 36 | Temsilci şirketin adı |
+| `RepFisCode` | nvarchar | 16 | Temsilcinin vergi kodu |
+| `RepAddID` | nvarchar | 28 | Temsilcinin ek kimlik numarası |
+| `PECAddr` | nvarchar | 254 | Kayıtlı e-posta adresi (İtalya) |
+| `IPACodePA` | nvarchar | 32 | Kamu kurumu alıcı kodu (İtalya) |
+| `PriceMode` | char | 1 | Fiyat türü (net veya brüt) |
+| `EffecPrice` | char | 1 | Geçerli fiyatın nasıl bulunacağı |
+| `TxExMxVdTp` | char | 1 | Muafiyet üst sınırının denetim türü |
+| `MerchantID` | nvarchar | 15 | Üye işyeri numarası |
+| `UseBilAddr` | char | 1 | Vergi fatura adresine göre mi belirlensin (Hindistan) |
+| `NaturalPer` | char | 1 | Gerçek kişi mi |
+| `DPPStatus` | char | 1 | Kişisel veri koruma durumu (N: Yok, D: Silindi) |
+| `EnAddID` | ntext |  | Kimlik numarası 2'nin şifreli hâli |
+| `EncryptIV` | nvarchar | 100 | Şifreleme başlangıç değeri (teknik) |
+| `EnDflAccnt` | ntext |  | Varsayılan hesabın şifreli hâli |
+| `EnDflIBAN` | ntext |  | Varsayılan IBAN'ın şifreli hâli |
+| `EnERD4In` | char | 1 | Tahsilatta kur farkı hesaplansın mı |
+| `EnERD4Out` | char | 1 | Ödemede kur farkı hesaplansın mı |
+| `DflCustomr` | char | 1 | Varsayılan müşteri |
+| `TspEntry` | int |  | Varsayılan taşıyıcı |
+| `TspLine` | int |  | Varsayılan taşıma satırı |
+| `AggregDoc` | char |  | Toplu belge mi |
+| `EBVatExCau` | int |  | KDV muafiyet nedeni (elektronik defter) |
+| `DataVers` | int |  | Veri sürümü (teknik) |
+| `LegalText` | nvarchar |  | Yasal metin |
+| `VatResDate` | datetime |  | KDV muafiyet kararının tarihi |
+| `VatResCode` | int |  | KDV muafiyet nedeni kodu |
+| `EnIBAN` | ntext |  | IBAN'ın şifreli hâli |
+| `DefaultCur` | nvarchar |  | Varsayılan para birimi |
+| `VatResName` | nvarchar |  | KDV muafiyetini veren kurum |
+| `VatResAddr` | nvarchar |  | KDV muafiyetini veren kurumun adresi |
+| `CertDetail` | nvarchar |  | Sertifika ayrıntısı |
+| `EORINumber` | nvarchar |  | AB gümrük kayıt numarası (EORI) |
+| `FCEPmnMean` | char |  | Elektronik kredi faturasının ödeme şekli (Arjantin) |
+| `ExLettDate` | datetime |  | Muafiyet yazısının tarihi |
+| `NotRel4MI` | char |  | Aylık faturaya girmesin mi |
 
 **İlişkiler**
 
@@ -154,6 +464,8 @@ Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları
 | `OwnerCode` | [`OHEM`](15-insan-kaynaklari.md#ohem) | `OwnerCode` = `empID` |
 | `AtcEntry` | [`OATC`](17-yonetim.md#oatc) | `AtcEntry` = `AbsEntry` |
 | `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
+| `VatGroup` | [`OVTG`](11-vergi.md#ovtg) | `VatGroup` = `Code` |
+| `WTCode` | [`OWHT`](11-vergi.md#owht) | `WTCode` = `WTCode` |
 
 ## CRD1
 
@@ -187,6 +499,22 @@ Muhatabın fatura ve teslimat adresleri
 | `TaxCode` | nvarchar | 8 | Vergi kodu (vergi kodlu yerelleştirmelerde) |
 | `AltCrdName` | nvarchar | 100 | Adresteki farklı unvan |
 | `GlblLocNum` | nvarchar | 50 | Küresel yer numarası (GLN) |
+| `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `AddrType` | nvarchar | 100 | Adres türü (cadde, bulvar gibi) |
+| `AltTaxId` | nvarchar | 32 | Diğer vergi numarası |
+| `Ntnlty` | nvarchar | 100 | Uyruk |
+| `DIOTNat` | nvarchar | 3 | DIOT uyruğu (Meksika) |
+| `GSTRegnNo` | nvarchar | 15 | Mal ve hizmet vergisi numarası (Hindistan) |
+| `GSTType` | int |  | Mal ve hizmet vergisi kayıt türü (Hindistan) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `EncryptIV` | nvarchar |  | Şifreleme başlangıç değeri (teknik) |
+| `VatResDate` | datetime |  | KDV muafiyet kararının tarihi |
+| `VatResCode` | int |  | KDV muafiyet nedeni kodu |
+| `VatResName` | nvarchar |  | KDV muafiyetini veren kurum |
+| `VatResAddr` | nvarchar |  | KDV muafiyetini veren kurumun adresi |
 
 **İlişkiler**
 
@@ -194,6 +522,7 @@ Muhatabın fatura ve teslimat adresleri
 |---|---|---|
 | `CardCode` | [`OCRD`](#ocrd) | `CardCode` = `CardCode` |
 | `Country` | [`OCRY`](#ocry) | `Country` = `Code` |
+| `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
 
 ## CRD2
 
@@ -384,6 +713,28 @@ Muhatabın banka hesapları
 | `Active` | char | 1 | Etkin mi (Y: Evet, N: Hayır) |
 | `Notes1` | nvarchar | 100 | Not 1 |
 | `Notes2` | nvarchar | 100 | Not 2 |
+| `Pager` | nvarchar | 30 | Çağrı cihazı |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `Password` | nvarchar | 8 | Muhatap şifresi (eski web modülü) |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `BirthPlace` | nvarchar | 100 | Doğum yeri |
+| `updateDate` | datetime |  | Son değişiklik tarihi |
+| `updateTime` | int |  | Son değişiklik saati |
+| `BirthCity` | nvarchar | 100 | Doğduğu şehir |
+| `BirthState` | nvarchar | 3 | Doğduğu il veya eyalet |
+| `ResidCity` | nvarchar | 100 | Oturduğu şehir |
+| `ResidCntry` | nvarchar | 100 | Oturduğu ülke |
+| `ResidState` | nvarchar | 3 | Oturduğu il veya eyalet |
+| `NFeRcpn` | char | 1 | Elektronik fatura alıcısı mı (Brezilya) |
+| `FiscalCode` | nvarchar | 16 | Kişisel vergi kodu |
+| `NaturalPer` | char | 1 | Gerçek kişi mi |
+| `DPPStatus` | char | 1 | Kişisel veri koruma durumu (N: Yok, D: Silindi) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `EncryptIV` | nvarchar |  | Şifreleme başlangıç değeri (teknik) |
+| `Frgncntry` | nvarchar |  | Yabancı ülke |
 
 **İlişkiler**
 
@@ -391,6 +742,7 @@ Muhatabın banka hesapları
 |---|---|---|
 | `CardCode` | [`OCRD`](#ocrd) | `CardCode` = `CardCode` |
 | `EmlGrpCode` | [`OEGP`](#oegp) | `EmlGrpCode` = `EmlGrpCode` |
+| `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
 
 ## OEGP
 
@@ -838,3 +1190,139 @@ Adres biçimleri
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `Country` | [`OCRY`](#ocry) | `Country` = `Code` |
+
+## OTBP
+
+Kampanya hedef grubundaki muhataplar
+
+> Hedef grup başlığı `OTGG` tablosundadır.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `CardCode` | nvarchar | 15 | Muhatap kodu |
+| `CardName` | nvarchar | 100 | Muhatap adı |
+| `CntctPrsn` | nvarchar | 90 | İlgili kişi |
+| `Title` | nvarchar | 10 | Unvan |
+| `Position` | nvarchar | 90 | Görev |
+| `E_Mail` | nvarchar | 100 | E-posta |
+| `Address` | nvarchar | 100 | Adres |
+| `Street` | nvarchar | 100 | Sokak, cadde |
+| `City` | nvarchar | 100 | Şehir |
+| `County` | nvarchar | 100 | İlçe |
+| `Telephone` | nvarchar | 20 | Telefon |
+| `Cellolar` | nvarchar | 50 | Cep telefonu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `CardCode` | [`OCRD`](#ocrd) | `CardCode` = `CardCode` |
+
+## OVTP
+
+Satıcı türleri
+
+**Birincil anahtar:** `ABSEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ABSEntry` | int |  | Tür numarası |
+| `VendorType` | nvarchar | 32 | Satıcı türü |
+| `Descript` | nvarchar | 120 | Açıklama |
+| `Locked` | char | 1 | Kilitli mi (Y: Evet, N: Hayır) |
+
+## OCNT
+
+İlçe tanımları
+
+**Birincil anahtar:** `AbsId`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsId` | int |  | İlçenin iç numarası |
+| `Code` | nvarchar | 7 | İlçe kodu |
+| `Name` | nvarchar | 100 | İlçe adı |
+| `State` | nvarchar | 3 | İl veya eyalet kodu |
+| `Country` | nvarchar | 3 | Ülke kodu |
+| `TaxZone` | char | 1 | Vergisiz bölge mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Country` | [`OCRY`](#ocry) | `Country` = `Code` |
+
+## OTOF
+
+Vergi daireleri
+
+**Birincil anahtar:** `TOFCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `TOFCode` | int |  | Vergi dairesi kodu |
+| `TOFName` | nvarchar | 100 | Vergi dairesi adı |
+
+## OCMM
+
+İletişim araçları (e-posta, telefon gibi)
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `CommCode` | nvarchar | 50 | İletişim aracı kodu |
+| `CommDesc` | nvarchar | 100 | Açıklama |
+
+## CRDC
+
+Muhataba hangi araçlarla ulaşılabileceği
+
+**Birincil anahtar:** `CardCode`, `CommMeanId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `CardCode` | nvarchar | 15 | Muhatap kodu |
+| `CommMeanId` | int |  | İletişim aracının iç numarası |
+| `Select` | char | 1 | Seçili mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `CardCode` | [`OCRD`](#ocrd) | `CardCode` = `CardCode` |
+| `CommMeanId` | [`OCMM`](#ocmm) | `CommMeanId` = `AbsEntry` |
+
+## CPRC
+
+İlgili kişiye hangi araçlarla ulaşılabileceği
+
+**Birincil anahtar:** `CntctCode`, `CommMeanID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `CntctCode` | int |  | İlgili kişinin iç numarası |
+| `CommMeanID` | int |  | İletişim aracının iç numarası |
+| `Select` | char | 1 | Seçili mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `CntctCode` | [`OCPR`](#ocpr) | `CntctCode` = `CntctCode` |
+| `CommMeanID` | [`OCMM`](#ocmm) | `CommMeanID` = `AbsEntry` |

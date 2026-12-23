@@ -8,7 +8,7 @@
 
 - `O` ile başlayanlar ana tablodur: `OINV` fatura başlığı, `OCRD` muhatap kartı.
 - Aynı kısaltmanın sonuna rakam gelenler alt tablodur: `INV1` fatura satırı, `CRD1` muhatap adresi.
-- `A` ile başlayan dört harfliler çoğunlukla geçmiş (log) tablosudur: `ACRD`, `OCRD` kayıtlarının eski hâllerini tutar. Bu rehbere alınmadılar.
+- `A` ile başlayanlar çoğunlukla geçmiş (değişiklik) tablosudur: `ACRD`, `OCRD` kayıtlarının eski hâllerini tutar. Hepsi [ayrı bir modüldedir](../moduller/20-gecmis.md).
 - `@` ile başlayanlar kullanıcı tablosu, `U_` ile başlayanlar kullanıcı alanıdır.
 
 ## Nereden başlamalı?
@@ -55,6 +55,12 @@
 | Kullanıcı alanları | [`CUFD`](../moduller/17-yonetim.md#cufd), [`OUTB`](../moduller/17-yonetim.md#outb) |
 | Numara serileri | [`NNM1`](../moduller/17-yonetim.md#nnm1) |
 | İthalat masrafı | [`OIPF`](../moduller/12-ithalat.md#oipf), [`IPF1`](../moduller/12-ithalat.md#ipf1) |
+| Kart ve belge değişiklik geçmişi | [`ACRD`](../moduller/20-gecmis.md#acrd), [`AITM`](../moduller/20-gecmis.md#aitm), [`ADOC`](../moduller/20-gecmis.md#adoc) |
+| Raf hareketleri | [`OBTL`](../moduller/05-stok.md#obtl) |
+| Kur farkı değerlemesi | [`ORTM`](../moduller/01-finans.md#ortm), [`RTM1`](../moduller/01-finans.md#rtm1) |
+| Onay vekilleri | [`OAAR`](../moduller/17-yonetim.md#oaar) |
+| Zamanlanmış raporlar | [`OSRA`](../moduller/19-rapor-entegrasyon.md#osra) |
+| Elektronik belge gönderimleri | [`ECM2`](../moduller/17-yonetim.md#ecm2), [`ECM3`](../moduller/19-rapor-entegrasyon.md#ecm3) |
 
 ## Belgeler nasıl bağlanır?
 
@@ -66,7 +72,7 @@
 
 ## Belge alt tabloları
 
-Bütün pazarlama belgelerinde numaralar aynı anlama gelir. `INV` yerine belgenin kısaltmasını yazın.
+Bütün pazarlama belgelerinde numaralar aynı anlama gelir. 13 ve üstündekilerin bir bölümü yalnızca kullanıldıkları belgeler için yazıldı. `INV` yerine belgenin kısaltmasını yazın.
 
 | Numara | İçerik | Örnek |
 |---|---|---|
@@ -84,6 +90,11 @@ Bütün pazarlama belgelerinde numaralar aynı anlama gelir. `INV` yerine belgen
 | 12 | vergi eki ve parçalı adres bilgileri | [`INV12`](../moduller/03-satis.md#inv12) |
 | 19 | satırların raf yeri dağılımı | [`INV19`](../moduller/03-satis.md#inv19) |
 | 21 | ilişkili belge referansları | [`INV21`](../moduller/03-satis.md#inv21) |
+| 13 | ek masrafların satırlara dağılmış hâli (vergi ve ödeme bilgisiyle) | [`INV13`](../moduller/03-satis.md#inv13) |
+| 14 | montaj reçetesi bileşenleri | [`INV14`](../moduller/03-satis.md#inv14) |
+| 15 | düşülen avansın vergi ayrıntısı | [`INV15`](../moduller/03-satis.md#inv15) |
+| 16 | taslakta seçilen seri ve parti numaraları | [`DRF16`](../moduller/18-taslak.md#drf16) |
+| 25 | KDV grubu bazında matrah ve vergi toplamı | [`INV25`](../moduller/03-satis.md#inv25) |
 
 ## Kod listeleri
 
@@ -101,6 +112,8 @@ Belge ve hareketler:
 | 203 | Müşteri avans faturası | [`ODPI`](../moduller/03-satis.md#odpi) | [`DPI1`](../moduller/03-satis.md#dpi1) |
 | 13 | Müşteri faturası | [`OINV`](../moduller/03-satis.md#oinv) | [`INV1`](../moduller/03-satis.md#inv1) |
 | 14 | Müşteri alacak dekontu (iade faturası) | [`ORIN`](../moduller/03-satis.md#orin) | [`RIN1`](../moduller/03-satis.md#rin1) |
+| 165 | Müşteri düzeltme faturası | [`OCSI`](../moduller/03-satis.md#ocsi) | [`CSI1`](../moduller/03-satis.md#csi1) |
+| 166 | Müşteri düzeltme faturasının iptali | [`OCSV`](../moduller/03-satis.md#ocsv) | [`CSV1`](../moduller/03-satis.md#csv1) |
 | 1470000113 | Satın alma talebi | [`OPRQ`](../moduller/04-satin-alma.md#oprq) | [`PRQ1`](../moduller/04-satin-alma.md#prq1) |
 | 540000006 | Satın alma teklifi | [`OPQT`](../moduller/04-satin-alma.md#opqt) | [`PQT1`](../moduller/04-satin-alma.md#pqt1) |
 | 22 | Satın alma siparişi | [`OPOR`](../moduller/04-satin-alma.md#opor) | [`POR1`](../moduller/04-satin-alma.md#por1) |
@@ -110,6 +123,8 @@ Belge ve hareketler:
 | 204 | Satıcı avans faturası | [`ODPO`](../moduller/04-satin-alma.md#odpo) | [`DPO1`](../moduller/04-satin-alma.md#dpo1) |
 | 18 | Satıcı faturası | [`OPCH`](../moduller/04-satin-alma.md#opch) | [`PCH1`](../moduller/04-satin-alma.md#pch1) |
 | 19 | Satıcı alacak dekontu | [`ORPC`](../moduller/04-satin-alma.md#orpc) | [`RPC1`](../moduller/04-satin-alma.md#rpc1) |
+| 163 | Satıcı düzeltme faturası | [`OCPI`](../moduller/04-satin-alma.md#ocpi) | [`CPI1`](../moduller/04-satin-alma.md#cpi1) |
+| 164 | Satıcı düzeltme faturasının iptali | [`OCPV`](../moduller/04-satin-alma.md#ocpv) | [`CPV1`](../moduller/04-satin-alma.md#cpv1) |
 | 59 | Stok girişi | [`OIGN`](../moduller/06-stok-belgeleri.md#oign) | [`IGN1`](../moduller/06-stok-belgeleri.md#ign1) |
 | 60 | Stok çıkışı | [`OIGE`](../moduller/06-stok-belgeleri.md#oige) | [`IGE1`](../moduller/06-stok-belgeleri.md#ige1) |
 | 1250000001 | Depo transfer talebi | [`OWTQ`](../moduller/06-stok-belgeleri.md#owtq) | [`WTQ1`](../moduller/06-stok-belgeleri.md#wtq1) |
@@ -147,6 +162,7 @@ Kartlar ve tanımlar:
 | 6 | [`OPLN`](../moduller/07-fiyat.md#opln) | Fiyat listeleri |
 | 7 | [`OSPP`](../moduller/07-fiyat.md#ospp) | Muhataba özel fiyatlar |
 | 8 | [`OITG`](../moduller/05-stok.md#oitg) | Kalem özelliklerinin adları |
+| 9 | [`ORTM`](../moduller/01-finans.md#ortm) | Kur farkı değerlemesi |
 | 10 | [`OCRG`](../moduller/02-is-ortaklari.md#ocrg) | Müşteri ve satıcı grupları |
 | 11 | [`OCPR`](../moduller/02-is-ortaklari.md#ocpr) | İlgili kişiler |
 | 12 | [`OUSR`](../moduller/17-yonetim.md#ousr) | Program kullanıcıları |
@@ -154,6 +170,7 @@ Kartlar ve tanımlar:
 | 27 | [`OCHH`](../moduller/08-banka.md#ochh) | Alınan çeklerin kartı (çek portföyü) |
 | 29 | [`OBTD`](../moduller/01-finans.md#obtd) | Fiş yığınları listesi |
 | 31 | [`OITW`](../moduller/05-stok.md#oitw) | Kalemin depo bazında miktarları ve hesapları (depo bakiyesi) |
+| 32 | [`OADP`](../moduller/17-yonetim.md#oadp) | Yazdırma ayarları |
 | 33 | [`OCLG`](../moduller/14-crm.md#oclg) | Aktiviteler |
 | 34 | [`ORCR`](../moduller/01-finans.md#orcr) | Tekrarlayan muhasebe kayıtları |
 | 35 | [`ONNM`](../moduller/17-yonetim.md#onnm) | Belge numaralama başlığı |
@@ -172,6 +189,7 @@ Kartlar ve tanımlar:
 | 51 | [`OWGT`](../moduller/05-stok.md#owgt) | Ağırlık birimleri |
 | 52 | [`OITB`](../moduller/05-stok.md#oitb) | Kalem grupları |
 | 53 | [`OSLP`](../moduller/02-is-ortaklari.md#oslp) | Satış elemanları ve satın almacılar |
+| 54 | [`OFLT`](../moduller/19-rapor-entegrasyon.md#oflt) | Kullanıcıların rapor seçim ölçütleri |
 | 55 | [`OTRT`](../moduller/01-finans.md#otrt) | Kayıt şablonları |
 | 56 | [`OARG`](../moduller/12-ithalat.md#oarg) | Gümrük grupları |
 | 58 | [`OINM`](../moduller/05-stok.md#oinm) | Stok hareketleri görünümü (stok defteri) |
@@ -197,6 +215,7 @@ Kartlar ve tanımlar:
 | 83 | [`OAOB`](../moduller/17-yonetim.md#oaob) | Kullanıcıların giden kutusu |
 | 84 | [`OCLS`](../moduller/14-crm.md#ocls) | Aktivite konuları |
 | 85 | [`OSPG`](../moduller/07-fiyat.md#ospg) | Muhataba özel grup indirimleri (eski yapı) |
+| 87 | [`OMLS`](../moduller/17-yonetim.md#omls) | Dağıtım listeleri |
 | 91 | [`OBGS`](../moduller/01-finans.md#obgs) | Bütçe senaryoları |
 | 93 | [`OUDG`](../moduller/17-yonetim.md#oudg) | Kullanıcı varsayılan değer grupları |
 | 94 | [`OSRI`](../moduller/05-stok.md#osri) | Seri numaraları (eski yapı) |
@@ -220,6 +239,7 @@ Kartlar ve tanımlar:
 | 120 | [`OWST`](../moduller/17-yonetim.md#owst) | Onay aşamaları |
 | 121 | [`OWTM`](../moduller/17-yonetim.md#owtm) | Onay şablonları |
 | 122 | [`OWDD`](../moduller/17-yonetim.md#owdd) | Onay bekleyen ve onaylanan belgeler |
+| 123 | [`OCHD`](../moduller/08-banka.md#ochd) | Ödeme çeki taslakları |
 | 124 | [`CINF`](../moduller/17-yonetim.md#cinf) | Şirket veritabanının sürümü ve yerelleştirmesi |
 | 125 | [`OEXD`](../moduller/12-ithalat.md#oexd) | Belgedeki ek masraf türleri (nakliye, ambalaj gibi) |
 | 126 | [`OSTA`](../moduller/11-vergi.md#osta) | Vergi bileşenleri (vergi daireleri) |
@@ -230,7 +250,9 @@ Kartlar ve tanımlar:
 | 131 | [`OADF`](../moduller/02-is-ortaklari.md#oadf) | Adres biçimleri |
 | 133 | [`OCDC`](../moduller/02-is-ortaklari.md#ocdc) | Vade (erken ödeme) indirimi tanımları |
 | 134 | [`OQCN`](../moduller/17-yonetim.md#oqcn) | Sorgu kategorileri |
+| 136 | [`ODMW`](../moduller/19-rapor-entegrasyon.md#odmw) | Veri aktarma (dışa verme) paketleri |
 | 138 | [`OIDC`](../moduller/02-is-ortaklari.md#oidc) | Belge göstergeleri |
+| 141 | [`OQWZ`](../moduller/19-rapor-entegrasyon.md#oqwz) | Sorgu sihirbazıyla hazırlanan sorgular |
 | 142 | [`OASG`](../moduller/01-finans.md#oasg) | Hesap bölümü tanımları (bölümlü hesap planı) |
 | 143 | [`OASC`](../moduller/01-finans.md#oasc) | Hesap bölümlerinin değerleri |
 | 144 | [`OLCT`](../moduller/05-stok.md#olct) | Yerler (lokasyonlar) |
@@ -259,6 +281,8 @@ Kartlar ve tanımlar:
 | 176 | [`OINS`](../moduller/13-servis.md#oins) | Müşteri ekipman kartları (satılan seri numaralı ürünler) |
 | 177 | [`OAGP`](../moduller/02-is-ortaklari.md#oagp) | Aracılar |
 | 178 | [`OWHT`](../moduller/11-vergi.md#owht) | Stopaj kodları |
+| 180 | [`OVTR`](../moduller/11-vergi.md#ovtr) | Kaydedilmiş vergi raporları |
+| 183 | [`OFRM`](../moduller/19-rapor-entegrasyon.md#ofrm) | Elektronik dosya biçimleri (banka ve e-belge dosyaları) |
 | 184 | [`OPID`](../moduller/01-finans.md#opid) | Dönem göstergeleri |
 | 186 | [`OHLD`](../moduller/02-is-ortaklari.md#ohld) | Tatil takvimleri |
 | 187 | [`OCRB`](../moduller/02-is-ortaklari.md#ocrb) | Muhatabın banka hesapları |
@@ -267,6 +291,7 @@ Kartlar ve tanımlar:
 | 190 | [`OCTR`](../moduller/13-servis.md#octr) | Servis sözleşmeleri |
 | 191 | [`OSCL`](../moduller/13-servis.md#oscl) | Servis çağrıları |
 | 192 | [`OSCO`](../moduller/13-servis.md#osco) | Servis çağrısı kanalları (telefon, e-posta gibi) |
+| 193 | [`OUKD`](../moduller/17-yonetim.md#oukd) | Kullanıcı tablolarına eklenen indeksler |
 | 194 | [`OQUE`](../moduller/13-servis.md#oque) | Servis kuyrukları |
 | 196 | [`ODUT`](../moduller/02-is-ortaklari.md#odut) | İhtar koşulları |
 | 197 | [`ODWZ`](../moduller/11-vergi.md#odwz) | İhtar sihirbazı çalıştırmaları |
@@ -276,22 +301,35 @@ Kartlar ve tanımlar:
 | 201 | [`OOND`](../moduller/02-is-ortaklari.md#oond) | Sektörler |
 | 205 | [`OPKG`](../moduller/05-stok.md#opkg) | Paket türleri |
 | 206 | [`OUDO`](../moduller/17-yonetim.md#oudo) | Kullanıcı tanımlı nesneler (UDO) |
+| 207 | [`ODOW`](../moduller/17-yonetim.md#odow) | Veri sahipliği |
+| 208 | [`ODOX`](../moduller/17-yonetim.md#odox) | Veri sahipliği istisnaları |
 | 210 | [`OHPS`](../moduller/15-insan-kaynaklari.md#ohps) | Pozisyonlar |
 | 211 | [`OHTM`](../moduller/15-insan-kaynaklari.md#ohtm) | Ekipler |
 | 212 | [`OORL`](../moduller/14-crm.md#oorl) | İş ortağı ilişki türleri |
 | 213 | [`ORCM`](../moduller/09-uretim.md#orcm) | MRP sipariş önerileri |
 | 214 | [`OUPT`](../moduller/17-yonetim.md#oupt) | Yetki ağacı |
+| 215 | [`OPDT`](../moduller/17-yonetim.md#opdt) | Belgelere eklenen hazır metinler |
+| 216 | [`OBOX`](../moduller/11-vergi.md#obox) | Beyanname kutusu tanımları |
 | 217 | [`OCLA`](../moduller/14-crm.md#ocla) | Görev durumları |
 | 220 | [`OACP`](../moduller/01-finans.md#oacp) | Dönem kategorileri |
 | 221 | [`OATC`](../moduller/17-yonetim.md#oatc) | Ek dosya kaydı başlığı |
+| 222 | [`OGFL`](../moduller/19-rapor-entegrasyon.md#ogfl) | Kullanıcıların ekran tablosu süzgeçleri |
 | 223 | [`OLNG`](../moduller/17-yonetim.md#olng) | Diller |
 | 224 | [`OMLT`](../moduller/17-yonetim.md#omlt) | Çok dilli alan çevirileri başlığı |
+| 230 | [`OSVR`](../moduller/08-banka.md#osvr) | Kaydedilmiş elle banka mutabakatları |
 | 231 | [`DSC1`](../moduller/08-banka.md#dsc1) | Şirketin banka hesapları |
 | 232 | [`RDOC`](../moduller/17-yonetim.md#rdoc) | Yazdırma tasarımları (PLD ve Crystal Reports) |
+| 233 | [`ODGP`](../moduller/17-yonetim.md#odgp) | Belge üretme sihirbazı parametre setleri |
+| 238 | [`OACG`](../moduller/01-finans.md#oacg) | Ana hesap kategorileri (rapor sınıfları) |
+| 239 | [`OBCA`](../moduller/08-banka.md#obca) | Banka masrafının kime ait olduğunu gösteren kodlar |
 | 241 | [`OCFT`](../moduller/01-finans.md#ocft) | Nakit akışı hareketleri |
 | 242 | [`OCFW`](../moduller/01-finans.md#ocfw) | Nakit akışı kalemleri |
 | 247 | [`OBPL`](../moduller/17-yonetim.md#obpl) | Şubeler (iş yerleri) |
 | 251 | [`ODIM`](../moduller/01-finans.md#odim) | Maliyet muhasebesi boyutları |
+| 265 | [`OCNT`](../moduller/02-is-ortaklari.md#ocnt) | İlçe tanımları |
+| 267 | [`ODTY`](../moduller/08-banka.md#odty) | Senet belge türleri |
+| 268 | [`OPTF`](../moduller/08-banka.md#optf) | Senet portföyleri |
+| 269 | [`OIST`](../moduller/08-banka.md#oist) | Senet talimatları |
 | 290 | [`ORSC`](../moduller/09-uretim.md#orsc) | Kaynaklar |
 | 291 | [`ORSG`](../moduller/09-uretim.md#orsg) | Kaynak özelliklerinin adları |
 | 292 | [`ORSB`](../moduller/09-uretim.md#orsb) | Kaynak grupları |
@@ -314,8 +352,10 @@ Kartlar ve tanımlar:
 | 310000008 | [`OBTW`](../moduller/05-stok.md#obtw) | Partinin depodaki ek özellikleri |
 | 540000040 | [`ORCP`](../moduller/17-yonetim.md#orcp) | Yinelenen işlem şablonları (abonelik faturası gibi) |
 | 540000042 | [`OCCT`](../moduller/01-finans.md#occt) | Masraf merkezi türleri |
+| 540000048 | [`OACR`](../moduller/01-finans.md#oacr) | Tahakkuk türleri |
 | 1210000000 | [`OCPT`](../moduller/07-fiyat.md#ocpt) | Kampanya türleri |
 | 1250000025 | [`OOAT`](../moduller/07-fiyat.md#ooat) | Çerçeve (blanket) anlaşmalar |
+| 1320000000 | [`OKPI`](../moduller/19-rapor-entegrasyon.md#okpi) | Performans göstergeleri (KPI) |
 | 1320000002 | [`OTGG`](../moduller/07-fiyat.md#otgg) | Hedef gruplar |
 | 1320000012 | [`OCPN`](../moduller/07-fiyat.md#ocpn) | Pazarlama kampanyaları |
 | 1470000000 | [`ODTP`](../moduller/10-duran-varlik.md#odtp) | Amortisman türleri |
@@ -324,6 +364,7 @@ Kartlar ve tanımlar:
 | 1470000004 | [`ODPP`](../moduller/10-duran-varlik.md#odpp) | Amortisman türü havuzları |
 | 1470000032 | [`OACS`](../moduller/10-duran-varlik.md#oacs) | Duran varlık sınıfları |
 | 1470000046 | [`OAGS`](../moduller/10-duran-varlik.md#oags) | Duran varlık grupları |
+| 1470000048 | [`ODMC`](../moduller/05-stok.md#odmc) | Gelişmiş hesap belirlemede kullanılan ölçütler (stok) |
 | 1470000057 | [`OGAR`](../moduller/01-finans.md#ogar) | Gelişmiş hesap belirleme kuralları |
 | 1470000060 | [`OACD`](../moduller/10-duran-varlik.md#oacd) | Aktifleştirme alacak dekontu |
 | 1470000062 | [`OBCD`](../moduller/05-stok.md#obcd) | Barkodlar |
@@ -478,6 +519,13 @@ Kendi tanımladığınız durumlar artı numara alır; tamamı [`OSCS`](../modul
 | `O` | Açık |
 | `W` | Kazanıldı |
 | `L` | Kaybedildi |
+
+## Değişiklik geçmişi nasıl okunur?
+
+- Kart ve belgelerin eski hâlleri `A` ile başlayan tablolarda durur: `ACRD` (muhatap), `AITM` (kalem), `ADOC` ve `ADO1` (bütün belgeler).
+- Aynı kaydın hâlleri `LogInstanc` ile sıralanır. Kim ve ne zaman sorusunun cevabı `UserSign2` ve `UpdateDate` alanlarındadır.
+- Güncel hâl ana tablodadır. Karşılaştırma için [muhatap kartı değişiklikleri](raporlar/15-muhatap-kart-degisiklikleri.sql) raporunu örnek alın.
+- Geçmiş kayıtları temizlenmiş olabilir; temizlikler [`OCLC`](../moduller/17-yonetim.md#oclc) tablosunda görülür.
 
 ## Tutar, para birimi ve saat alanları
 

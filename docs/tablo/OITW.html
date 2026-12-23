@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OITW tablosu: Kalemin depo bazında miktarları ve hesapları (depo bakiyesi) | SAP Business One</title>
-<meta name="description" content="SAP Business One OITW tablosu: Kalemin depo bazında miktarları ve hesapları (depo bakiyesi). 23 alanın Türkçe açıklaması ve tipi: ItemCode, WhsCode, OnHand, IsCommited, OnOrder, AvgPrice.">
+<meta name="description" content="SAP Business One OITW tablosu: Kalemin depo bazında miktarları ve hesapları (depo bakiyesi). 75 alanın Türkçe açıklaması ve tipi: ItemCode, WhsCode, OnHand, IsCommited, OnOrder, AvgPrice.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITW.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -42,6 +42,58 @@
 <tr><td><code>ReturnAc</code></td><td>Satış iade hesabı</td><td>nvarchar (15)</td></tr>
 <tr><td><code>ExpensesAc</code></td><td>Gider hesabı</td><td>nvarchar (15)</td></tr>
 <tr><td><code>DftBinAbs</code></td><td>Varsayılan raf yerinin iç numarası</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>DecreasAc</code></td><td>Stok azalış karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IncreasAc</code></td><td>Stok artış karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EURevenuAc</code></td><td>AB gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EUExpensAc</code></td><td>AB gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrRevenuAc</code></td><td>Yurt dışı gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrExpensAc</code></td><td>Yurt dışı gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExmptIncom</code></td><td>Vergiden muaf gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExchangeAc</code></td><td>Kur farkı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BalanceAcc</code></td><td>Mal ara (takas) hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchaseAc</code></td><td>Satın alma hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PAReturnAc</code></td><td>Satın alma iade hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchOfsAc</code></td><td>Satın alma karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ShpdGdsAct</code></td><td>Sevk edilen mallar hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VatRevAct</code></td><td>Gelirdeki KDV hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DecresGlAc</code></td><td>Stok azalış ana hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IncresGlAc</code></td><td>Stok artış ana hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StokRvlAct</code></td><td>Stok enflasyon düzeltme hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StkOffsAct</code></td><td>Stok enflasyon karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipAcct</code></td><td>Yarı mamul (üretim) hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipVarAcct</code></td><td>Üretim fark hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CostRvlAct</code></td><td>Maliyet enflasyon düzeltme hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CstOffsAct</code></td><td>Maliyet enflasyon karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpClrAct</code></td><td>Gider ara hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpOfstAct</code></td><td>Gider karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Object</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>logInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>createDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>userSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>updateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>ARCMAct</code></td><td>Satış alacak dekontu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMFrnAct</code></td><td>Satış alacak dekontu hesabı (yurt dışı)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMEUAct</code></td><td>Satış alacak dekontu hesabı (AB)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMExpAct</code></td><td>Vergiden muaf alacak dekontu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMAct</code></td><td>Satın alma alacak dekontu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMFrnAct</code></td><td>Satın alma alacak dekontu hesabı (yurt dışı)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMEUAct</code></td><td>Satın alma alacak dekontu hesabı (AB)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevRetAct</code></td><td>Satış iade gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>NegStckAct</code></td><td>Eksi stok düzeltme hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StkInTnAct</code></td><td>Yoldaki mal hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurBalAct</code></td><td>Satın alma bakiye hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WhICenAct</code></td><td>Giriş CENVAT hesabı (Hindistan)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WhOCenAct</code></td><td>Çıkış CENVAT hesabı (Hindistan)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipOffset</code></td><td>Üretim karşı kâr/zarar hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StockOffst</code></td><td>Stok karşı kâr/zarar hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DftBinEnfd</code></td><td>Varsayılan raf zorunlu mu</td><td>char (1)</td></tr>
+<tr><td><code>Freezed</code></td><td>Sayım için donduruldu mu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>FreezeDoc</code></td><td>Donduran sayım belgesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>FreeChrgSA</code></td><td>Bedelsiz satış hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FreeChrgPU</code></td><td>Bedelsiz satın alma hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IndEscala</code></td><td>Üretim ölçeği göstergesi (Brezilya)</td><td>char</td></tr>
+<tr><td><code>CNJPMan</code></td><td>Üreticinin vergi numarası (Brezilya)</td><td>nvarchar</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -49,7 +101,10 @@
 <tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
 <tr><td><code>BalInvntAc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalInvntAc = AcctCode</td></tr>
 <tr><td><code>DftBinAbs</code></td><td><a href="OBIN.html"><code>OBIN</code></a></td><td>DftBinAbs = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="AITW.html"><code>AITW</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oitw">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

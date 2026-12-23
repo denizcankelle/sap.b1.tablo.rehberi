@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BNK2 tablosu: Ekstre satırı için önerilen eşleşmeler | SAP Business One</title>
+<meta name="description" content="SAP Business One BNK2 tablosu: Ekstre satırı için önerilen eşleşmeler. 15 alanın Türkçe açıklaması ve tipi: IdNumber, BSLine, ListLineID, DocType, DocID, DocNum.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/BNK2.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "BNK2", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/BNK2.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>BNK2</code> tablosu</h1>
+<p>Ekstre satırı için önerilen eşleşmeler. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p>Birincil anahtar: <code>IdNumber, BSLine, ListLineID *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>IdNumber</code></td><td>Ekstrenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BSLine</code></td><td>Ekstre satırı</td><td>int</td></tr>
+<tr><td><code>ListLineID</code></td><td>Öneri satırı</td><td>smallint</td></tr>
+<tr><td><code>DocType</code></td><td>Belgenin nesne türü</td><td>smallint</td></tr>
+<tr><td><code>DocID</code></td><td>Belgenin kimliği</td><td>nvarchar (27)</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası</td><td>int</td></tr>
+<tr><td><code>JdtLine</code></td><td>Muhasebe fişi satırı</td><td>int</td></tr>
+<tr><td><code>Installmnt</code></td><td>Taksit numarası</td><td>int</td></tr>
+<tr><td><code>GLAct</code></td><td>Ana hesap veya muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AmntLC</code></td><td>Uygulanan tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AmntFC</code></td><td>Uygulanan tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DueBal</code></td><td>Kalan borç</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsDebit</code></td><td>Borç mu</td><td>char (1)</td></tr>
+<tr><td><code>Selected</code></td><td>Öneri seçildi mi</td><td>char (1)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>IdNumber</code></td><td><a href="OBNH.html"><code>OBNH</code></a></td><td>IdNumber = IdNumber</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#bnk2">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

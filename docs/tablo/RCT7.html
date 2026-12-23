@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCT7 tablosu: Tahsilatın kapattığı belgelerdeki vergi payı | SAP Business One</title>
+<meta name="description" content="SAP Business One RCT7 tablosu: Tahsilatın kapattığı belgelerdeki vergi payı. 8 alanın Türkçe açıklaması ve tipi: DocNum, LineSeq, InvoiceSeq, ValueDate, BaseSum, BaseSumFrg.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RCT7.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "RCT7", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RCT7.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>RCT7</code> tablosu</h1>
+<p>Tahsilatın kapattığı belgelerdeki vergi payı. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DocNum, LineSeq *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td>Tahsilatın iç numarası</td><td>int</td></tr>
+<tr><td><code>LineSeq</code></td><td>Satır sırası</td><td>int</td></tr>
+<tr><td><code>InvoiceSeq</code></td><td>Kapatılan belge satırının sırası</td><td>int</td></tr>
+<tr><td><code>ValueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
+<tr><td><code>BaseSum</code></td><td>Matrah (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseSumFrg</code></td><td>Matrah (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxSum</code></td><td>Vergi tutarı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxSumFrgn</code></td><td>Vergi tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td><a href="ORCT.html"><code>ORCT</code></a></td><td>DocNum = DocEntry</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ARC7.html"><code>ARC7</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#rct7">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

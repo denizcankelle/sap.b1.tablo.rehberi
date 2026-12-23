@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OWOR tablosu: Üretim emri başlığı | SAP Business One</title>
-<meta name="description" content="SAP Business One OWOR tablosu: Üretim emri başlığı. 31 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, ItemCode, ProdName, Type.">
+<meta name="description" content="SAP Business One OWOR tablosu: Üretim emri başlığı. 60 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, ItemCode, ProdName, Type.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWOR.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -50,6 +50,35 @@
 <tr><td><code>PickRmrk</code></td><td>Ayırma açıklaması</td><td>nvarchar (254)</td></tr>
 <tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
 <tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>LineDirty</code></td><td>Satırlar değiştirildi mi</td><td>int</td></tr>
+<tr><td><code>Printed</code></td><td>Yazdırıldı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>PIndicator</code></td><td>Dönem göstergesi</td><td>nvarchar (10)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>2. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>3. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>4. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>5. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SeqCode</code></td><td>Mali sıra kodu (Brezilya)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Mali seri numarası (Brezilya)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Mali seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Mali alt seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>UserSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>SupplCode</code></td><td>Ek kod</td><td>nvarchar (254)</td></tr>
+<tr><td><code>SysCloseDt</code></td><td>Sistemin kapattığı tarih</td><td>datetime</td></tr>
+<tr><td><code>SysCloseTm</code></td><td>Sistemin kapattığı saat</td><td>smallint</td></tr>
+<tr><td><code>CloseVerNm</code></td><td>Kapatan program sürümü</td><td>nvarchar (11)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>RouDatCalc</code></td><td>Rota tarihlerinin hesaplanma yöntemi</td><td>char (1)</td></tr>
+<tr><td><code>UpdAlloc</code></td><td>Kaynak ayırma güncellensin mi</td><td>char (1)</td></tr>
+<tr><td><code>CreateTS</code></td><td>Oluşturulma saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Son değişiklik saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>VersionNum</code></td><td>Kaydı oluşturan program sürümü</td><td>nvarchar (11)</td></tr>
+<tr><td><code>DataSource</code></td><td>Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi)</td><td>char (1)</td></tr>
+<tr><td><code>SAPPassprt</code></td><td>Teknik izleme bilgisi (SAP Passport)</td><td>ntext</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Ek dosyaların kayıt numarası</td><td>int</td></tr>
+<tr><td><code>Attachment</code></td><td>Ek dosya yolu</td><td>ntext</td></tr>
+<tr><td><code>ReopOriDoc</code></td><td>İade kaynak siparişi yeniden açsın mı</td><td>char</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -63,9 +92,14 @@
 <tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
 <tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="WOR1.html"><code>WOR1</code></a>, <a href="WOR2.html"><code>WOR2</code></a>, <a href="WOR4.html"><code>WOR4</code></a>, <a href="WOR5.html"><code>WOR5</code></a></p>
+<p><a href="WOR1.html"><code>WOR1</code></a>, <a href="WOR2.html"><code>WOR2</code></a>, <a href="WOR4.html"><code>WOR4</code></a>, <a href="WOR5.html"><code>WOR5</code></a>, <a href="WOR3.html"><code>WOR3</code></a>, <a href="PMG7.html"><code>PMG7</code></a>, <a href="PHA7.html"><code>PHA7</code></a>, <a href="AWOR.html"><code>AWOR</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/09-uretim.md#owor">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

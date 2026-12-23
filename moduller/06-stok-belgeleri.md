@@ -71,6 +71,8 @@ Stok girişi başlıkları
 
 > Üretimden giriş de buraya yazılır; satırda `BaseType = 202` olur.
 
+> Bütün alanların listesi `OINV` tablosundadır; belge başlıklarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`
 
 **Alanlar**
@@ -92,9 +94,9 @@ Stok girişi başlıkları
 | `DocDueDate` | datetime |  | Vade tarihi |
 | `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
 | `CardCode` | nvarchar | 15 | Muhatap kodu |
-| `CardName` | nvarchar | 100 | Muhatap adı (belge anındaki) |
+| `CardName` | nvarchar | 200 | Muhatap adı (belge anındaki) |
 | `LicTradNum` | nvarchar | 32 | Vergi numarası |
-| `NumAtCard` | nvarchar | 100 | Muhatap referans numarası |
+| `NumAtCard` | nvarchar | 200 | Muhatap referans numarası |
 | `CntctCode` | int |  | İlgili kişinin iç numarası |
 | `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
 | `SlpCode` | int |  | Satış elemanı kodu |
@@ -134,7 +136,7 @@ Stok girişi başlıkları
 | `DpmPrcnt` | numeric | 19,6 | Avans oranı (%) |
 | `DpmAppl` | numeric | 19,6 | Belgeye uygulanan avans tutarı |
 | `Comments` | nvarchar | 254 | Açıklama |
-| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `JrnlMemo` | nvarchar | 254 | Muhasebe fişi açıklaması |
 | `Ref1` | nvarchar | 11 | Referans 1 |
 | `Ref2` | nvarchar | 11 | Referans 2 |
 | `TransId` | int |  | Muhasebe fişinin iç numarası |
@@ -203,6 +205,8 @@ Stok girişi: kalem ve hizmet satırları
 
 > `LineTotal` satır indiriminden sonraki, belge indiriminden önceki KDV hariç tutardır.
 
+> Bütün alanların listesi `INV1` tablosundadır; belge satırlarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
@@ -214,7 +218,7 @@ Stok girişi: kalem ve hizmet satırları
 | `VisOrder` | int |  | Satırın ekrandaki sırası |
 | `LineStatus` | char | 1 | Satır durumu (O: Açık, C: Kapalı) |
 | `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
-| `Dscription` | nvarchar | 100 | Kalem veya hizmet açıklaması |
+| `Dscription` | nvarchar | 200 | Kalem veya hizmet açıklaması |
 | `SubCatNum` | nvarchar | 50 | Muhatabın katalog numarası |
 | `CodeBars` | nvarchar | 254 | Barkod |
 | `Quantity` | numeric | 19,6 | Miktar |
@@ -339,7 +343,7 @@ Stok girişi: ek masrafın satırlara dağılımı
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `Stock` | char | 1 | Stok maliyetine eklensin mi (Y: Evet, N: Hayır) |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -356,7 +360,7 @@ Stok girişi: ek masrafın satırlara dağılımı
 
 Stok girişi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 
-**Birincil anahtar:** `DocEntry`, `LineNum` *
+**Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
 
@@ -384,7 +388,7 @@ Stok girişi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 | `PaidToDate` | numeric | 19,6 | Kapatılan masraf tutarı |
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -451,12 +455,12 @@ Stok girişi: stopaj satırları
 | `WTAmntFC` | numeric | 19,6 | Stopaj tutarı (döviz) |
 | `WTAmntSC` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
 | `ApplAmnt` | numeric | 19,6 | Uygulanan stopaj tutarı |
-| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) * |
+| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) |
 | `Account` | nvarchar | 15 | Stopaj hesabı |
 | `BaseType` | char | 1 | Kaynak belgenin nesne türü; kaynak yoksa -1 |
 | `BaseAbsEnt` | int |  | Kaynak belgenin iç numarası |
 | `BaseLine` | int |  | Kaynak belgenin satır numarası |
-| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
 **İlişkiler**
@@ -508,7 +512,7 @@ Stok girişi: taksitler
 
 Stok girişi: sevkiyat paketleri
 
-**Birincil anahtar:** `DocEntry`, `PackageNum` *
+**Birincil anahtar:** `DocEntry`, `PackageNum`
 
 **Alanlar**
 
@@ -604,7 +608,7 @@ Stok girişi: metin ve ara toplam satırları
 | `LineSeq` | int |  | Özel satırın sırası |
 | `AftLineNum` | int |  | Hangi kalem satırından sonra geldiği |
 | `OrderNum` | int |  | Aynı yerdeki özel satırların sırası |
-| `LineType` | char | 1 | Satır türü (T: Metin, S: Ara toplam) * |
+| `LineType` | char | 1 | Satır türü (metin veya ara toplam) |
 | `LineText` | ntext |  | Satır metni |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
@@ -701,6 +705,8 @@ Stok girişi: satırların raf yeri dağılımı
 
 > Yalnızca raf yönetimi açık depolarda dolar.
 
+**Birincil anahtar:** `DocEntry`, `BinAllocSe`
+
 **Alanlar**
 
 | Alan | Tip | Uzunluk | Açıklama |
@@ -760,6 +766,8 @@ Stok çıkışı başlıkları
 
 > Üretime çıkış da buraya yazılır; satırda `BaseType = 202` olur.
 
+> Bütün alanların listesi `OINV` tablosundadır; belge başlıklarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`
 
 **Alanlar**
@@ -781,9 +789,9 @@ Stok çıkışı başlıkları
 | `DocDueDate` | datetime |  | Vade tarihi |
 | `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
 | `CardCode` | nvarchar | 15 | Muhatap kodu |
-| `CardName` | nvarchar | 100 | Muhatap adı (belge anındaki) |
+| `CardName` | nvarchar | 200 | Muhatap adı (belge anındaki) |
 | `LicTradNum` | nvarchar | 32 | Vergi numarası |
-| `NumAtCard` | nvarchar | 100 | Muhatap referans numarası |
+| `NumAtCard` | nvarchar | 200 | Muhatap referans numarası |
 | `CntctCode` | int |  | İlgili kişinin iç numarası |
 | `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
 | `SlpCode` | int |  | Satış elemanı kodu |
@@ -823,7 +831,7 @@ Stok çıkışı başlıkları
 | `DpmPrcnt` | numeric | 19,6 | Avans oranı (%) |
 | `DpmAppl` | numeric | 19,6 | Belgeye uygulanan avans tutarı |
 | `Comments` | nvarchar | 254 | Açıklama |
-| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `JrnlMemo` | nvarchar | 254 | Muhasebe fişi açıklaması |
 | `Ref1` | nvarchar | 11 | Referans 1 |
 | `Ref2` | nvarchar | 11 | Referans 2 |
 | `TransId` | int |  | Muhasebe fişinin iç numarası |
@@ -892,6 +900,8 @@ Stok çıkışı: kalem ve hizmet satırları
 
 > `LineTotal` satır indiriminden sonraki, belge indiriminden önceki KDV hariç tutardır.
 
+> Bütün alanların listesi `INV1` tablosundadır; belge satırlarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
@@ -903,7 +913,7 @@ Stok çıkışı: kalem ve hizmet satırları
 | `VisOrder` | int |  | Satırın ekrandaki sırası |
 | `LineStatus` | char | 1 | Satır durumu (O: Açık, C: Kapalı) |
 | `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
-| `Dscription` | nvarchar | 100 | Kalem veya hizmet açıklaması |
+| `Dscription` | nvarchar | 200 | Kalem veya hizmet açıklaması |
 | `SubCatNum` | nvarchar | 50 | Muhatabın katalog numarası |
 | `CodeBars` | nvarchar | 254 | Barkod |
 | `Quantity` | numeric | 19,6 | Miktar |
@@ -1028,7 +1038,7 @@ Stok çıkışı: ek masrafın satırlara dağılımı
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `Stock` | char | 1 | Stok maliyetine eklensin mi (Y: Evet, N: Hayır) |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -1045,7 +1055,7 @@ Stok çıkışı: ek masrafın satırlara dağılımı
 
 Stok çıkışı: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 
-**Birincil anahtar:** `DocEntry`, `LineNum` *
+**Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
 
@@ -1073,7 +1083,7 @@ Stok çıkışı: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 | `PaidToDate` | numeric | 19,6 | Kapatılan masraf tutarı |
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -1140,12 +1150,12 @@ Stok çıkışı: stopaj satırları
 | `WTAmntFC` | numeric | 19,6 | Stopaj tutarı (döviz) |
 | `WTAmntSC` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
 | `ApplAmnt` | numeric | 19,6 | Uygulanan stopaj tutarı |
-| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) * |
+| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) |
 | `Account` | nvarchar | 15 | Stopaj hesabı |
 | `BaseType` | char | 1 | Kaynak belgenin nesne türü; kaynak yoksa -1 |
 | `BaseAbsEnt` | int |  | Kaynak belgenin iç numarası |
 | `BaseLine` | int |  | Kaynak belgenin satır numarası |
-| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
 **İlişkiler**
@@ -1197,7 +1207,7 @@ Stok çıkışı: taksitler
 
 Stok çıkışı: sevkiyat paketleri
 
-**Birincil anahtar:** `DocEntry`, `PackageNum` *
+**Birincil anahtar:** `DocEntry`, `PackageNum`
 
 **Alanlar**
 
@@ -1293,7 +1303,7 @@ Stok çıkışı: metin ve ara toplam satırları
 | `LineSeq` | int |  | Özel satırın sırası |
 | `AftLineNum` | int |  | Hangi kalem satırından sonra geldiği |
 | `OrderNum` | int |  | Aynı yerdeki özel satırların sırası |
-| `LineType` | char | 1 | Satır türü (T: Metin, S: Ara toplam) * |
+| `LineType` | char | 1 | Satır türü (metin veya ara toplam) |
 | `LineText` | ntext |  | Satır metni |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
@@ -1390,6 +1400,8 @@ Stok çıkışı: satırların raf yeri dağılımı
 
 > Yalnızca raf yönetimi açık depolarda dolar.
 
+**Birincil anahtar:** `DocEntry`, `BinAllocSe`
+
 **Alanlar**
 
 | Alan | Tip | Uzunluk | Açıklama |
@@ -1449,6 +1461,8 @@ Depo transferi başlıkları
 
 > Kaynak depo satırdaki `FromWhsCod`, hedef depo `WhsCode` alanındadır.
 
+> Bütün alanların listesi `OINV` tablosundadır; belge başlıklarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`
 
 **Alanlar**
@@ -1470,9 +1484,9 @@ Depo transferi başlıkları
 | `DocDueDate` | datetime |  | Vade tarihi |
 | `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
 | `CardCode` | nvarchar | 15 | Muhatap kodu |
-| `CardName` | nvarchar | 100 | Muhatap adı (belge anındaki) |
+| `CardName` | nvarchar | 200 | Muhatap adı (belge anındaki) |
 | `LicTradNum` | nvarchar | 32 | Vergi numarası |
-| `NumAtCard` | nvarchar | 100 | Muhatap referans numarası |
+| `NumAtCard` | nvarchar | 200 | Muhatap referans numarası |
 | `CntctCode` | int |  | İlgili kişinin iç numarası |
 | `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
 | `SlpCode` | int |  | Satış elemanı kodu |
@@ -1512,7 +1526,7 @@ Depo transferi başlıkları
 | `DpmPrcnt` | numeric | 19,6 | Avans oranı (%) |
 | `DpmAppl` | numeric | 19,6 | Belgeye uygulanan avans tutarı |
 | `Comments` | nvarchar | 254 | Açıklama |
-| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `JrnlMemo` | nvarchar | 254 | Muhasebe fişi açıklaması |
 | `Ref1` | nvarchar | 11 | Referans 1 |
 | `Ref2` | nvarchar | 11 | Referans 2 |
 | `TransId` | int |  | Muhasebe fişinin iç numarası |
@@ -1581,6 +1595,8 @@ Depo transferi: kalem ve hizmet satırları
 
 > `LineTotal` satır indiriminden sonraki, belge indiriminden önceki KDV hariç tutardır.
 
+> Bütün alanların listesi `INV1` tablosundadır; belge satırlarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
@@ -1592,7 +1608,7 @@ Depo transferi: kalem ve hizmet satırları
 | `VisOrder` | int |  | Satırın ekrandaki sırası |
 | `LineStatus` | char | 1 | Satır durumu (O: Açık, C: Kapalı) |
 | `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
-| `Dscription` | nvarchar | 100 | Kalem veya hizmet açıklaması |
+| `Dscription` | nvarchar | 200 | Kalem veya hizmet açıklaması |
 | `SubCatNum` | nvarchar | 50 | Muhatabın katalog numarası |
 | `CodeBars` | nvarchar | 254 | Barkod |
 | `Quantity` | numeric | 19,6 | Miktar |
@@ -1717,7 +1733,7 @@ Depo transferi: ek masrafın satırlara dağılımı
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `Stock` | char | 1 | Stok maliyetine eklensin mi (Y: Evet, N: Hayır) |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -1734,7 +1750,7 @@ Depo transferi: ek masrafın satırlara dağılımı
 
 Depo transferi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 
-**Birincil anahtar:** `DocEntry`, `LineNum` *
+**Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
 
@@ -1762,7 +1778,7 @@ Depo transferi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 | `PaidToDate` | numeric | 19,6 | Kapatılan masraf tutarı |
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -1829,12 +1845,12 @@ Depo transferi: stopaj satırları
 | `WTAmntFC` | numeric | 19,6 | Stopaj tutarı (döviz) |
 | `WTAmntSC` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
 | `ApplAmnt` | numeric | 19,6 | Uygulanan stopaj tutarı |
-| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) * |
+| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) |
 | `Account` | nvarchar | 15 | Stopaj hesabı |
 | `BaseType` | char | 1 | Kaynak belgenin nesne türü; kaynak yoksa -1 |
 | `BaseAbsEnt` | int |  | Kaynak belgenin iç numarası |
 | `BaseLine` | int |  | Kaynak belgenin satır numarası |
-| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
 **İlişkiler**
@@ -1886,7 +1902,7 @@ Depo transferi: taksitler
 
 Depo transferi: sevkiyat paketleri
 
-**Birincil anahtar:** `DocEntry`, `PackageNum` *
+**Birincil anahtar:** `DocEntry`, `PackageNum`
 
 **Alanlar**
 
@@ -1982,7 +1998,7 @@ Depo transferi: metin ve ara toplam satırları
 | `LineSeq` | int |  | Özel satırın sırası |
 | `AftLineNum` | int |  | Hangi kalem satırından sonra geldiği |
 | `OrderNum` | int |  | Aynı yerdeki özel satırların sırası |
-| `LineType` | char | 1 | Satır türü (T: Metin, S: Ara toplam) * |
+| `LineType` | char | 1 | Satır türü (metin veya ara toplam) |
 | `LineText` | ntext |  | Satır metni |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
@@ -2079,6 +2095,8 @@ Depo transferi: satırların raf yeri dağılımı
 
 > Yalnızca raf yönetimi açık depolarda dolar.
 
+**Birincil anahtar:** `DocEntry`, `BinAllocSe`
+
 **Alanlar**
 
 | Alan | Tip | Uzunluk | Açıklama |
@@ -2138,6 +2156,8 @@ Depo transfer talebi başlıkları
 
 > Talep stok hareketi yazmaz; hareket transfer (`OWTR`) ile oluşur.
 
+> Bütün alanların listesi `OINV` tablosundadır; belge başlıklarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`
 
 **Alanlar**
@@ -2159,9 +2179,9 @@ Depo transfer talebi başlıkları
 | `DocDueDate` | datetime |  | Vade tarihi |
 | `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
 | `CardCode` | nvarchar | 15 | Muhatap kodu |
-| `CardName` | nvarchar | 100 | Muhatap adı (belge anındaki) |
+| `CardName` | nvarchar | 200 | Muhatap adı (belge anındaki) |
 | `LicTradNum` | nvarchar | 32 | Vergi numarası |
-| `NumAtCard` | nvarchar | 100 | Muhatap referans numarası |
+| `NumAtCard` | nvarchar | 200 | Muhatap referans numarası |
 | `CntctCode` | int |  | İlgili kişinin iç numarası |
 | `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
 | `SlpCode` | int |  | Satış elemanı kodu |
@@ -2201,7 +2221,7 @@ Depo transfer talebi başlıkları
 | `DpmPrcnt` | numeric | 19,6 | Avans oranı (%) |
 | `DpmAppl` | numeric | 19,6 | Belgeye uygulanan avans tutarı |
 | `Comments` | nvarchar | 254 | Açıklama |
-| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `JrnlMemo` | nvarchar | 254 | Muhasebe fişi açıklaması |
 | `Ref1` | nvarchar | 11 | Referans 1 |
 | `Ref2` | nvarchar | 11 | Referans 2 |
 | `TransId` | int |  | Muhasebe fişinin iç numarası |
@@ -2270,6 +2290,8 @@ Depo transfer talebi: kalem ve hizmet satırları
 
 > `LineTotal` satır indiriminden sonraki, belge indiriminden önceki KDV hariç tutardır.
 
+> Bütün alanların listesi `INV1` tablosundadır; belge satırlarının yapısı aynıdır.
+
 **Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
@@ -2281,7 +2303,7 @@ Depo transfer talebi: kalem ve hizmet satırları
 | `VisOrder` | int |  | Satırın ekrandaki sırası |
 | `LineStatus` | char | 1 | Satır durumu (O: Açık, C: Kapalı) |
 | `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
-| `Dscription` | nvarchar | 100 | Kalem veya hizmet açıklaması |
+| `Dscription` | nvarchar | 200 | Kalem veya hizmet açıklaması |
 | `SubCatNum` | nvarchar | 50 | Muhatabın katalog numarası |
 | `CodeBars` | nvarchar | 254 | Barkod |
 | `Quantity` | numeric | 19,6 | Miktar |
@@ -2406,7 +2428,7 @@ Depo transfer talebi: ek masrafın satırlara dağılımı
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `Stock` | char | 1 | Stok maliyetine eklensin mi (Y: Evet, N: Hayır) |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -2423,7 +2445,7 @@ Depo transfer talebi: ek masrafın satırlara dağılımı
 
 Depo transfer talebi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 
-**Birincil anahtar:** `DocEntry`, `LineNum` *
+**Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
 
@@ -2451,7 +2473,7 @@ Depo transfer talebi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 | `PaidToDate` | numeric | 19,6 | Kapatılan masraf tutarı |
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -2518,12 +2540,12 @@ Depo transfer talebi: stopaj satırları
 | `WTAmntFC` | numeric | 19,6 | Stopaj tutarı (döviz) |
 | `WTAmntSC` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
 | `ApplAmnt` | numeric | 19,6 | Uygulanan stopaj tutarı |
-| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) * |
+| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) |
 | `Account` | nvarchar | 15 | Stopaj hesabı |
 | `BaseType` | char | 1 | Kaynak belgenin nesne türü; kaynak yoksa -1 |
 | `BaseAbsEnt` | int |  | Kaynak belgenin iç numarası |
 | `BaseLine` | int |  | Kaynak belgenin satır numarası |
-| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
 **İlişkiler**
@@ -2575,7 +2597,7 @@ Depo transfer talebi: taksitler
 
 Depo transfer talebi: sevkiyat paketleri
 
-**Birincil anahtar:** `DocEntry`, `PackageNum` *
+**Birincil anahtar:** `DocEntry`, `PackageNum`
 
 **Alanlar**
 
@@ -2671,7 +2693,7 @@ Depo transfer talebi: metin ve ara toplam satırları
 | `LineSeq` | int |  | Özel satırın sırası |
 | `AftLineNum` | int |  | Hangi kalem satırından sonra geldiği |
 | `OrderNum` | int |  | Aynı yerdeki özel satırların sırası |
-| `LineType` | char | 1 | Satır türü (T: Metin, S: Ara toplam) * |
+| `LineType` | char | 1 | Satır türü (metin veya ara toplam) |
 | `LineText` | ntext |  | Satır metni |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
@@ -2767,6 +2789,8 @@ Depo transfer talebi: vergi eki ve parçalı adres bilgileri
 Depo transfer talebi: satırların raf yeri dağılımı
 
 > Yalnızca raf yönetimi açık depolarda dolar.
+
+**Birincil anahtar:** `DocEntry`, `BinAllocSe`
 
 **Alanlar**
 

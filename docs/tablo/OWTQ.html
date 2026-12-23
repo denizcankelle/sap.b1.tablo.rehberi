@@ -16,6 +16,7 @@
 <h1><code>OWTQ</code> tablosu</h1>
 <p>Depo transfer talebi başlıkları. SAP Business One veritabanında, Stok Belgeleri modülünde yer alır.</p>
 <p class="not">Talep stok hareketi yazmaz; hareket transfer (<code>OWTR</code>) ile oluşur.</p>
+<p class="not">Bütün alanların listesi <code>OINV</code> tablosundadır; belge başlıklarının yapısı aynıdır.</p>
 <p>Birincil anahtar: <code>DocEntry</code></p>
 <h2>Alanlar</h2>
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
@@ -34,9 +35,9 @@
 <tr><td><code>DocDueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
 <tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
 <tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
-<tr><td><code>CardName</code></td><td>Muhatap adı (belge anındaki)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı (belge anındaki)</td><td>nvarchar (200)</td></tr>
 <tr><td><code>LicTradNum</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
-<tr><td><code>NumAtCard</code></td><td>Muhatap referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Muhatap referans numarası</td><td>nvarchar (200)</td></tr>
 <tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
 <tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>int</td></tr>
 <tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
@@ -76,7 +77,7 @@
 <tr><td><code>DpmPrcnt</code></td><td>Avans oranı (%)</td><td>numeric (19,6)</td></tr>
 <tr><td><code>DpmAppl</code></td><td>Belgeye uygulanan avans tutarı</td><td>numeric (19,6)</td></tr>
 <tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
-<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (254)</td></tr>
 <tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
 <tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
 <tr><td><code>TransId</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>

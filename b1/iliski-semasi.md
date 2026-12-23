@@ -112,6 +112,39 @@ erDiagram
     OOPR ||--o{ OCLG : "OprId"
 ```
 
+## Seri/parti seçimi ve raf hareketi
+
+```mermaid
+erDiagram
+    OILM ||--o{ OBTL : "MessageID"
+    OBIN ||--o{ OBTL : "BinAbs"
+    OITL ||--o{ OBTL : "ITLEntry"
+    OINV ||--o{ INV19 : "DocEntry"
+    OBIN ||--o{ INV19 : "BinAbs"
+```
+
+## Stok sayımı
+
+```mermaid
+erDiagram
+    OINC ||--o{ INC1 : "DocEntry"
+    OINC ||--o{ INC8 : "DocEntry"
+    INC1 ||--o{ INC9 : "DocEntry, LineNum"
+    INC8 ||--o{ INC9 : "DocEntry, CounterNum"
+    OIQR ||--o{ IQR1 : "DocEntry"
+    OIQR ||--o{ IQR3 : "DocEntry"
+```
+
+## Değişiklik geçmişi
+
+```mermaid
+erDiagram
+    OCRD ||--o{ ACRD : "CardCode"
+    OITM ||--o{ AITM : "ItemCode"
+    OINV ||--o{ ADOC : "ObjType, DocEntry"
+    ADOC ||--o{ ADO1 : "ObjType, DocEntry, LogInstanc"
+```
+
 ## Onay süreci
 
 ```mermaid

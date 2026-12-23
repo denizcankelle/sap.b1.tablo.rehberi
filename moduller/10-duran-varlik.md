@@ -1,6 +1,6 @@
 # Duran Varlıklar Modülü
 
-[← Ana sayfa](../README.md) · 31 tablo
+[← Ana sayfa](../README.md) · 47 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -35,6 +35,22 @@
 | [`FAR1`](#far1) | Yeniden değerleme satırları | 7 |
 | [`OFIX`](#ofix) | Duran varlık hareketi başlığı: hangi belgeden geldiği | 5 |
 | [`FIX1`](#fix1) | Duran varlık hareketleri: maliyet ve amortisman değişimleri | 26 |
+| [`ACS1`](#acs1) | Duran varlık sınıfının amortisman alanlarına göre ayarları | 7 |
+| [`ITM11`](#itm11) | Duran varlığın alt dönem çarpanları ve kullanım miktarı | 7 |
+| [`OFAA`](#ofaa) | Duran varlık öznitelik grupları | 5 |
+| [`FAA1`](#faa1) | Öznitelik grubunun alanları | 6 |
+| [`OFAC`](#ofac) | Duran varlık parametre değişikliği başlığı | 4 |
+| [`FAC1`](#fac1) | Duran varlık parametre değişikliği: ömür, tür ve başlangıç tarihi | 12 |
+| [`ACQ2`](#acq2) | Aktifleştirme: amortisman alanı bazında oluşan fişler | 7 |
+| [`ACQ3`](#acq3) | Aktifleştirme: satır tutarlarının amortisman alanlarına göre dağılımı | 6 |
+| [`ACD2`](#acd2) | Aktifleştirme alacak dekontu: amortisman alanı bazında oluşan fişler | 7 |
+| [`ACD3`](#acd3) | Aktifleştirme alacak dekontu: satır tutarlarının amortisman alanlarına göre dağılımı | 6 |
+| [`FTR2`](#ftr2) | Duran varlık transferi: amortisman alanı bazında oluşan fişler | 7 |
+| [`FTR3`](#ftr3) | Duran varlık transferi: satır tutarlarının amortisman alanlarına göre dağılımı | 6 |
+| [`RTI2`](#rti2) | Elden çıkarma: amortisman alanı bazında oluşan fişler | 7 |
+| [`RTI3`](#rti3) | Elden çıkarma: satır tutarlarının amortisman alanlarına göre dağılımı | 6 |
+| [`MDP2`](#mdp2) | Elle amortisman: amortisman alanı bazında oluşan fişler | 7 |
+| [`MDP3`](#mdp3) | Elle amortisman: satır tutarlarının amortisman alanlarına göre dağılımı | 6 |
 
 ## OACS
 
@@ -1099,3 +1115,404 @@ Duran varlık hareketleri: maliyet ve amortisman değişimleri
 | `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
 | `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
 | `RecvAsst` | [`OITM`](05-stok.md#oitm) | `RecvAsst` = `ItemCode` |
+
+## ACS1
+
+Duran varlık sınıfının amortisman alanlarına göre ayarları
+
+> Yeni varlık açılırken faydalı ömür ve amortisman türü buradan gelir.
+
+**Birincil anahtar:** `Code`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | nvarchar | 20 | Sınıf kodu |
+| `LineNum` | int |  | Satır numarası |
+| `DprAreaID` | nvarchar | 15 | Amortisman alanı |
+| `AcctDtn` | nvarchar | 15 | Hesap belirleme kodu |
+| `DprTypID` | nvarchar | 15 | Amortisman türü |
+| `UseLife` | int |  | Faydalı ömür (ay) |
+| `Active` | char | 1 | Etkin mi (Y: Evet, N: Hayır) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OACS`](#oacs) | `Code` = `Code` |
+| `DprAreaID` | [`ODPA`](#odpa) | `DprAreaID` = `Code` |
+| `AcctDtn` | [`OADT`](#oadt) | `AcctDtn` = `Code` |
+| `DprTypID` | [`ODTP`](#odtp) | `DprTypID` = `Code` |
+
+## ITM11
+
+Duran varlığın alt dönem çarpanları ve kullanım miktarı
+
+**Birincil anahtar:** `ItemCode`, `PeriodCat`, `DprArea` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemCode` | nvarchar | 50 | Duran varlık kodu |
+| `PeriodCat` | nvarchar | 10 | Mali yıl (dönem kategorisi) |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `VisOrder` | int |  | Satırın ekrandaki sırası |
+| `DprSt` | char | 1 | Amortisman durumu |
+| `factor` | numeric | 19,6 | Dönem çarpanı |
+| `ActualUnit` | int |  | Gerçekleşen üretim birimi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+
+## OFAA
+
+Duran varlık öznitelik grupları
+
+**Birincil anahtar:** `Code` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Grup kodu |
+| `Name` | nvarchar | 100 | Grup adı |
+| `Locked` | char | 1 | Kilitli mi (Y: Evet, N: Hayır) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+## FAA1
+
+Öznitelik grubunun alanları
+
+**Birincil anahtar:** `Code`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Grup kodu |
+| `LineNum` | int |  | Satır numarası |
+| `AttrID` | int |  | Öznitelik numarası (`ITM13` tablosundaki alanın sırası) |
+| `AttrName` | nvarchar | 100 | Öznitelik adı |
+| `FieldType` | char | 1 | Alan türü |
+| `DefaultVal` | nvarchar | 100 | Varsayılan değer |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OFAA`](#ofaa) | `Code` = `Code` |
+
+## OFAC
+
+Duran varlık parametre değişikliği başlığı
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ItemCode` | nvarchar | 50 | Duran varlık kodu |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
+
+## FAC1
+
+Duran varlık parametre değişikliği: ömür, tür ve başlangıç tarihi
+
+**Birincil anahtar:** `AbsEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `TransType` | nvarchar | 4 | İşlem türü |
+| `OldDprType` | nvarchar | 15 | Eski amortisman türü |
+| `NewDprType` | nvarchar | 15 | Yeni amortisman türü |
+| `OldUsfLife` | int |  | Eski faydalı ömür |
+| `NewUsfLife` | int |  | Yeni faydalı ömür |
+| `OldDprDate` | datetime |  | Eski amortisman başlangıcı |
+| `NewDprDate` | datetime |  | Yeni amortisman başlangıcı |
+| `OldSalVal` | numeric | 19,6 | Eski hurda değer |
+| `NewSalVal` | numeric | 19,6 | Yeni hurda değer |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OFAC`](#ofac) | `AbsEntry` = `AbsEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+| `OldDprType` | [`ODTP`](#odtp) | `OldDprType` = `Code` |
+| `NewDprType` | [`ODTP`](#odtp) | `NewDprType` = `Code` |
+
+## ACQ2
+
+Aktifleştirme: amortisman alanı bazında oluşan fişler
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `TransNum` | int |  | Oluşan fişin iç numarası |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `TransNum1` | int |  | İptal fişinin iç numarası |
+| `JrnlMemo1` | nvarchar | 50 | İptal fişi açıklaması |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OACQ`](#oacq) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+| `TransNum` | [`OJDT`](01-finans.md#ojdt) | `TransNum` = `TransId` |
+| `TransNum1` | [`OJDT`](01-finans.md#ojdt) | `TransNum1` = `TransId` |
+
+## ACQ3
+
+Aktifleştirme: satır tutarlarının amortisman alanlarına göre dağılımı
+
+**Birincil anahtar:** `DocEntry`, `ItemLine`, `DprArea` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `ItemLine` | int |  | Belge satırının numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `Total` | numeric | 19,6 | Tutar (yerel para birimi) |
+| `TotalFrgn` | numeric | 19,6 | Tutar (döviz) |
+| `TotalSys` | numeric | 19,6 | Tutar (sistem para birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OACQ`](#oacq) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+
+## ACD2
+
+Aktifleştirme alacak dekontu: amortisman alanı bazında oluşan fişler
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `TransNum` | int |  | Oluşan fişin iç numarası |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `TransNum1` | int |  | İptal fişinin iç numarası |
+| `JrnlMemo1` | nvarchar | 50 | İptal fişi açıklaması |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OACD`](#oacd) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+| `TransNum` | [`OJDT`](01-finans.md#ojdt) | `TransNum` = `TransId` |
+| `TransNum1` | [`OJDT`](01-finans.md#ojdt) | `TransNum1` = `TransId` |
+
+## ACD3
+
+Aktifleştirme alacak dekontu: satır tutarlarının amortisman alanlarına göre dağılımı
+
+**Birincil anahtar:** `DocEntry`, `ItemLine`, `DprArea` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `ItemLine` | int |  | Belge satırının numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `Total` | numeric | 19,6 | Tutar (yerel para birimi) |
+| `TotalFrgn` | numeric | 19,6 | Tutar (döviz) |
+| `TotalSys` | numeric | 19,6 | Tutar (sistem para birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OACD`](#oacd) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+
+## FTR2
+
+Duran varlık transferi: amortisman alanı bazında oluşan fişler
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `TransNum` | int |  | Oluşan fişin iç numarası |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `TransNum1` | int |  | İptal fişinin iç numarası |
+| `JrnlMemo1` | nvarchar | 50 | İptal fişi açıklaması |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OFTR`](#oftr) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+| `TransNum` | [`OJDT`](01-finans.md#ojdt) | `TransNum` = `TransId` |
+| `TransNum1` | [`OJDT`](01-finans.md#ojdt) | `TransNum1` = `TransId` |
+
+## FTR3
+
+Duran varlık transferi: satır tutarlarının amortisman alanlarına göre dağılımı
+
+**Birincil anahtar:** `DocEntry`, `ItemLine`, `DprArea` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `ItemLine` | int |  | Belge satırının numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `Total` | numeric | 19,6 | Tutar (yerel para birimi) |
+| `TotalFrgn` | numeric | 19,6 | Tutar (döviz) |
+| `TotalSys` | numeric | 19,6 | Tutar (sistem para birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OFTR`](#oftr) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+
+## RTI2
+
+Elden çıkarma: amortisman alanı bazında oluşan fişler
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `TransNum` | int |  | Oluşan fişin iç numarası |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `TransNum1` | int |  | İptal fişinin iç numarası |
+| `JrnlMemo1` | nvarchar | 50 | İptal fişi açıklaması |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`ORTI`](#orti) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+| `TransNum` | [`OJDT`](01-finans.md#ojdt) | `TransNum` = `TransId` |
+| `TransNum1` | [`OJDT`](01-finans.md#ojdt) | `TransNum1` = `TransId` |
+
+## RTI3
+
+Elden çıkarma: satır tutarlarının amortisman alanlarına göre dağılımı
+
+**Birincil anahtar:** `DocEntry`, `ItemLine`, `DprArea` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `ItemLine` | int |  | Belge satırının numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `Total` | numeric | 19,6 | Tutar (yerel para birimi) |
+| `TotalFrgn` | numeric | 19,6 | Tutar (döviz) |
+| `TotalSys` | numeric | 19,6 | Tutar (sistem para birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`ORTI`](#orti) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+
+## MDP2
+
+Elle amortisman: amortisman alanı bazında oluşan fişler
+
+**Birincil anahtar:** `DocEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `TransNum` | int |  | Oluşan fişin iç numarası |
+| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `TransNum1` | int |  | İptal fişinin iç numarası |
+| `JrnlMemo1` | nvarchar | 50 | İptal fişi açıklaması |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OMDP`](#omdp) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |
+| `TransNum` | [`OJDT`](01-finans.md#ojdt) | `TransNum` = `TransId` |
+| `TransNum1` | [`OJDT`](01-finans.md#ojdt) | `TransNum1` = `TransId` |
+
+## MDP3
+
+Elle amortisman: satır tutarlarının amortisman alanlarına göre dağılımı
+
+**Birincil anahtar:** `DocEntry`, `ItemLine`, `DprArea` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Belgenin iç numarası (kayıt anahtarı) |
+| `ItemLine` | int |  | Belge satırının numarası |
+| `DprArea` | nvarchar | 15 | Amortisman alanı |
+| `Total` | numeric | 19,6 | Tutar (yerel para birimi) |
+| `TotalFrgn` | numeric | 19,6 | Tutar (döviz) |
+| `TotalSys` | numeric | 19,6 | Tutar (sistem para birimi) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OMDP`](#omdp) | `DocEntry` = `DocEntry` |
+| `DprArea` | [`ODPA`](#odpa) | `DprArea` = `Code` |

@@ -15,7 +15,7 @@
 <nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m2">Satış</a></nav>
 <h1><code>RDR3</code> tablosu</h1>
 <p>Satış siparişi: belge düzeyindeki ek masraflar (nakliye, sigorta gibi). SAP Business One veritabanında, Satış modülünde yer alır.</p>
-<p>Birincil anahtar: <code>DocEntry, LineNum *</code></p>
+<p>Birincil anahtar: <code>DocEntry, LineNum</code></p>
 <h2>Alanlar</h2>
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
 <tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
@@ -40,7 +40,7 @@
 <tr><td><code>PaidToDate</code></td><td>Kapatılan masraf tutarı</td><td>numeric (19,6)</td></tr>
 <tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
 <tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
-<tr><td><code>Status</code></td><td>Masraf satırının durumu (O: Açık, C: Kapalı) *</td><td>char (1)</td></tr>
+<tr><td><code>Status</code></td><td>Masraf satırının durumu</td><td>char (1)</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>

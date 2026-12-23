@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OWHS tablosu: Depolar | SAP Business One</title>
-<meta name="description" content="SAP Business One OWHS tablosu: Depolar. 23 alanın Türkçe açıklaması ve tipi: WhsCode, WhsName, Location, Inactive, DropShip, Nettable.">
+<meta name="description" content="SAP Business One OWHS tablosu: Depolar. 103 alanın Türkçe açıklaması ve tipi: WhsCode, WhsName, Location, Inactive, DropShip, Nettable.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWHS.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -41,6 +41,86 @@
 <tr><td><code>RevenuesAc</code></td><td>Gelir hesabı</td><td>nvarchar (15)</td></tr>
 <tr><td><code>ExpensesAc</code></td><td>Gider hesabı</td><td>nvarchar (15)</td></tr>
 <tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>IntrnalKey</code></td><td>Kaydın iç numarası</td><td>int</td></tr>
+<tr><td><code>Grp_Code</code></td><td>Grup kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>DataSource</code></td><td>Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi)</td><td>char (1)</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>VarianceAc</code></td><td>Sapma hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DecreasAc</code></td><td>Stok azalış karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IncreasAc</code></td><td>Stok artış karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReturnAc</code></td><td>Satış iade hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EURevenuAc</code></td><td>AB gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EUExpensAc</code></td><td>AB gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrRevenuAc</code></td><td>Yurt dışı gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrExpensAc</code></td><td>Yurt dışı gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExmptIncom</code></td><td>Vergiden muaf gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UseTax</code></td><td>Kullanım vergisine izin var mı (ABD)</td><td>char (1)</td></tr>
+<tr><td><code>PriceDifAc</code></td><td>Fiyat farkı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExchangeAc</code></td><td>Kur farkı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BalanceAcc</code></td><td>Mal ara (takas) hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchaseAc</code></td><td>Satın alma hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PAReturnAc</code></td><td>Satın alma iade hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchOfsAc</code></td><td>Satın alma karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FedTaxID</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Building</code></td><td>Bina bilgisi</td><td>ntext</td></tr>
+<tr><td><code>ShpdGdsAct</code></td><td>Sevk edilen mallar hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VatRevAct</code></td><td>Gelirdeki KDV hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DecresGlAc</code></td><td>Stok azalış ana hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IncresGlAc</code></td><td>Stok artış ana hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StokRvlAct</code></td><td>Stok enflasyon düzeltme hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StkOffsAct</code></td><td>Stok enflasyon karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipAcct</code></td><td>Yarı mamul (üretim) hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipVarAcct</code></td><td>Üretim fark hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CostRvlAct</code></td><td>Maliyet enflasyon düzeltme hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CstOffsAct</code></td><td>Maliyet enflasyon karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpClrAct</code></td><td>Gider ara hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpOfstAct</code></td><td>Gider karşı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>objType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>logInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>createDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>userSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>updateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>ARCMAct</code></td><td>Satış alacak dekontu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMFrnAct</code></td><td>Satış alacak dekontu hesabı (yurt dışı)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMEUAct</code></td><td>Satış alacak dekontu hesabı (AB)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMExpAct</code></td><td>Vergiden muaf alacak dekontu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMAct</code></td><td>Satın alma alacak dekontu hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMFrnAct</code></td><td>Satın alma alacak dekontu hesabı (yurt dışı)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMEUAct</code></td><td>Satın alma alacak dekontu hesabı (AB)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevRetAct</code></td><td>Satış iade gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>char (1)</td></tr>
+<tr><td><code>NegStckAct</code></td><td>Eksi stok düzeltme hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StkInTnAct</code></td><td>Yoldaki mal hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AddrType</code></td><td>Adres türü (cadde, bulvar gibi)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StreetNo</code></td><td>Kapı numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>PurBalAct</code></td><td>Satın alma bakiye hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Excisable</code></td><td>Özel tüketim vergisine tabi mi (Hindistan)</td><td>char (1)</td></tr>
+<tr><td><code>WhICenAct</code></td><td>Giriş CENVAT hesabı (Hindistan)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WhOCenAct</code></td><td>Çıkış CENVAT hesabı (Hindistan)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WhShipTo</code></td><td>Teslimat adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>WipOffset</code></td><td>Üretim karşı kâr/zarar hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StockOffst</code></td><td>Stok karşı kâr/zarar hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StorKeeper</code></td><td>Depo sorumlusu</td><td>int</td></tr>
+<tr><td><code>Shipper</code></td><td>Sevk eden</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BinSeptor</code></td><td>Raf kodu ayırıcısı</td><td>nvarchar (5)</td></tr>
+<tr><td><code>DftBinEnfd</code></td><td>Varsayılan raf zorunlu mu</td><td>char (1)</td></tr>
+<tr><td><code>AutoIssMtd</code></td><td>Otomatik çıkış yöntemi</td><td>smallint</td></tr>
+<tr><td><code>ManageSnB</code></td><td>Doğrudan teslimatta seri/parti izlensin mi</td><td>char (1)</td></tr>
+<tr><td><code>RecItemsBy</code></td><td>Giriş rafı seçme yöntemi</td><td>smallint</td></tr>
+<tr><td><code>RecBinEnab</code></td><td>Giriş rafı kullanılıyor mu</td><td>char (1)</td></tr>
+<tr><td><code>GlblLocNum</code></td><td>Küresel yer numarası (GLN)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>RecvEmpBin</code></td><td>Giriş yalnızca boş rafa mı yapılsın</td><td>char (1)</td></tr>
+<tr><td><code>RecvMaxQty</code></td><td>Raf en yüksek miktarına kadar mı kabul edilsin</td><td>char (1)</td></tr>
+<tr><td><code>AutoRecvMd</code></td><td>Otomatik giriş yöntemi</td><td>smallint</td></tr>
+<tr><td><code>RecvMaxWT</code></td><td>Raf en yüksek ağırlığına kadar mı kabul edilsin</td><td>char (1)</td></tr>
+<tr><td><code>RecvUpTo</code></td><td>Kabul sınırı</td><td>nvarchar (6)</td></tr>
+<tr><td><code>FreeChrgSA</code></td><td>Bedelsiz satış hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FreeChrgPU</code></td><td>Bedelsiz satın alma hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TaxOffice</code></td><td>Vergi dairesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Address2</code></td><td>Adres adı 2</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Address3</code></td><td>Adres adı 3</td><td>nvarchar (50)</td></tr>
+<tr><td><code>External</code></td><td>Dış depo mu</td><td>char (1)</td></tr>
+<tr><td><code>LegalText</code></td><td>Yasal metin</td><td>nvarchar</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -50,9 +130,11 @@
 <tr><td><code>BPLid</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLid = BPLId</td></tr>
 <tr><td><code>BalInvntAc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalInvntAc = AcctCode</td></tr>
 <tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="OGAR.html"><code>OGAR</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT19.html"><code>QUT19</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR19.html"><code>RDR19</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN19.html"><code>DLN19</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR19.html"><code>RRR19</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN19.html"><code>RDN19</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI19.html"><code>DPI19</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN19.html"><code>RIN19</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ19.html"><code>PRQ19</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT19.html"><code>PQT19</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN19.html"><code>PDN19</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR19.html"><code>PRR19</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO19.html"><code>DPO19</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="ITW1.html"><code>ITW1</code></a>, <a href="OINM.html"><code>OINM</code></a>, <a href="OIVL.html"><code>OIVL</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="OITL.html"><code>OITL</code></a>, <a href="OBTQ.html"><code>OBTQ</code></a>, <a href="OBTW.html"><code>OBTW</code></a>, <a href="OSRQ.html"><code>OSRQ</code></a>, <a href="OIBT.html"><code>OIBT</code></a>, <a href="OSRI.html"><code>OSRI</code></a>, <a href="OBIN.html"><code>OBIN</code></a>, <a href="OIBQ.html"><code>OIBQ</code></a>, <a href="OBBQ.html"><code>OBBQ</code></a>, <a href="OSBQ.html"><code>OSBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="INC3.html"><code>INC3</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="MRV1.html"><code>MRV1</code></a>, <a href="OCCS.html"><code>OCCS</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN19.html"><code>IGN19</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR19.html"><code>WTR19</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ19.html"><code>WTQ19</code></a>, <a href="OAT2.html"><code>OAT2</code></a>, <a href="OITT.html"><code>OITT</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="WOR1.html"><code>WOR1</code></a>, <a href="ORSC.html"><code>ORSC</code></a>, <a href="RSC1.html"><code>RSC1</code></a>, <a href="ORCJ.html"><code>ORCJ</code></a>, <a href="WKO1.html"><code>WKO1</code></a>, <a href="MSN1.html"><code>MSN1</code></a>, <a href="MSN3.html"><code>MSN3</code></a>, <a href="ORCM.html"><code>ORCM</code></a>, <a href="FCT1.html"><code>FCT1</code></a>, <a href="IPF1.html"><code>IPF1</code></a>, <a href="OADM.html"><code>OADM</code></a>, <a href="OBPL.html"><code>OBPL</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF19.html"><code>DRF19</code></a></p>
+<p><a href="OGAR.html"><code>OGAR</code></a>, <a href="GPA1.html"><code>GPA1</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT19.html"><code>QUT19</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR19.html"><code>RDR19</code></a>, <a href="RDR14.html"><code>RDR14</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN19.html"><code>DLN19</code></a>, <a href="DLN14.html"><code>DLN14</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR19.html"><code>RRR19</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN19.html"><code>RDN19</code></a>, <a href="RDN14.html"><code>RDN14</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI19.html"><code>DPI19</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="INV14.html"><code>INV14</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN19.html"><code>RIN19</code></a>, <a href="RIN14.html"><code>RIN14</code></a>, <a href="CSI1.html"><code>CSI1</code></a>, <a href="CSV1.html"><code>CSV1</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ19.html"><code>PRQ19</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT19.html"><code>PQT19</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN19.html"><code>PDN19</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR19.html"><code>PRR19</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO19.html"><code>DPO19</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="CPI1.html"><code>CPI1</code></a>, <a href="CPV1.html"><code>CPV1</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="ITW1.html"><code>ITW1</code></a>, <a href="OINM.html"><code>OINM</code></a>, <a href="OIVL.html"><code>OIVL</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="OITL.html"><code>OITL</code></a>, <a href="OBTQ.html"><code>OBTQ</code></a>, <a href="OBTW.html"><code>OBTW</code></a>, <a href="OSRQ.html"><code>OSRQ</code></a>, <a href="OIBT.html"><code>OIBT</code></a>, <a href="OSRI.html"><code>OSRI</code></a>, <a href="OBIN.html"><code>OBIN</code></a>, <a href="OIBQ.html"><code>OIBQ</code></a>, <a href="OBBQ.html"><code>OBBQ</code></a>, <a href="OSBQ.html"><code>OSBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="INC3.html"><code>INC3</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="MRV1.html"><code>MRV1</code></a>, <a href="OCCS.html"><code>OCCS</code></a>, <a href="INC7.html"><code>INC7</code></a>, <a href="INC11.html"><code>INC11</code></a>, <a href="ICD1.html"><code>ICD1</code></a>, <a href="IPD1.html"><code>IPD1</code></a>, <a href="IOD1.html"><code>IOD1</code></a>, <a href="IQR3.html"><code>IQR3</code></a>, <a href="IQI2.html"><code>IQI2</code></a>, <a href="CCS1.html"><code>CCS1</code></a>, <a href="OIGW.html"><code>OIGW</code></a>, <a href="OSRW.html"><code>OSRW</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN19.html"><code>IGN19</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR19.html"><code>WTR19</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ19.html"><code>WTQ19</code></a>, <a href="OAT2.html"><code>OAT2</code></a>, <a href="OITT.html"><code>OITT</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="WOR1.html"><code>WOR1</code></a>, <a href="ORSC.html"><code>ORSC</code></a>, <a href="RSC1.html"><code>RSC1</code></a>, <a href="ORCJ.html"><code>ORCJ</code></a>, <a href="WKO1.html"><code>WKO1</code></a>, <a href="MSN1.html"><code>MSN1</code></a>, <a href="MSN3.html"><code>MSN3</code></a>, <a href="ORCM.html"><code>ORCM</code></a>, <a href="FCT1.html"><code>FCT1</code></a>, <a href="WOR3.html"><code>WOR3</code></a>, <a href="ORTL.html"><code>ORTL</code></a>, <a href="OGRS.html"><code>OGRS</code></a>, <a href="IPF1.html"><code>IPF1</code></a>, <a href="OADM.html"><code>OADM</code></a>, <a href="OBPL.html"><code>OBPL</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="PQW1.html"><code>PQW1</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF19.html"><code>DRF19</code></a>, <a href="DRF16.html"><code>DRF16</code></a>, <a href="AWHS.html"><code>AWHS</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#owhs">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

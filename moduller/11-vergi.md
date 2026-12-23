@@ -1,6 +1,6 @@
 # Vergi, Stopaj ve İhtar Modülü
 
-[← Ana sayfa](../README.md) · 16 tablo
+[← Ana sayfa](../README.md) · 30 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -20,6 +20,20 @@
 | [`DWZ1`](#dwz1) | İhtar sihirbazında seçilen muhataplar | 5 |
 | [`DWZ3`](#dwz3) | İhtar sihirbazının önerdiği faiz ve ücretler | 12 |
 | [`ORIT`](#orit) | İhtar faiz oranları | 5 |
+| [`OWTD`](#owtd) | Stopaj tanımları (tarihli oran yapısı) | 12 |
+| [`WTD1`](#wtd1) | Stopaj tanımının tarihe göre oranları | 4 |
+| [`OVTR`](#ovtr) | Kaydedilmiş vergi raporları | 15 |
+| [`VTR1`](#vtr1) | Vergi raporuna giren belgeler | 6 |
+| [`VTR2`](#vtr2) | Vergi raporunun belge türü süzgeci | 5 |
+| [`VTR3`](#vtr3) | Vergi raporunun seri süzgeci | 3 |
+| [`OBOS`](#obos) | Beyanname kutusu setleri | 6 |
+| [`OBOX`](#obox) | Beyanname kutusu tanımları | 11 |
+| [`BOX1`](#box1) | Beyanname kutusuna giren KDV grupları ve kutular | 7 |
+| [`BOX2`](#box2) | Beyanname kutusuna giren ana hesaplar | 5 |
+| [`DUT1`](#dut1) | İhtar koşulunun seviyeleri: gün, ücret ve faiz | 8 |
+| [`DWZ2`](#dwz2) | İhtar sihirbazının seçtiği faturalar ve faiz hesabı | 15 |
+| [`DWZ5`](#dwz5) | İhtar sihirbazında seçilen şubeler | 2 |
+| [`RIT1`](#rit1) | İhtar faizinin gün dilimleri | 6 |
 
 ## OVTG
 
@@ -123,7 +137,7 @@ Stopaj kodları
 
 Stopaj kodlarının tarihe göre oranları
 
-**Birincil anahtar:** `WTCode`, `LineNum` *
+**Birincil anahtar:** `WTCode`, `LineNum`
 
 **Alanlar**
 
@@ -430,3 +444,337 @@ Stopaj hareketi satırları: matrah ve stopaj
 | `IncPartPay` | char | 1 | Kısmen ödenen faturalar dahil mi |
 | `DayInMonth` | int |  | Aydaki gün sayısı |
 | `OrigRate` | char | 1 | Belge kuru mu kullanılsın |
+
+## OWTD
+
+Stopaj tanımları (tarihli oran yapısı)
+
+> Bazı yerelleştirmelerde `OWHT` yerine kullanılır.
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `WTCode` | nvarchar | 4 | Stopaj kodu |
+| `WTName` | nvarchar | 50 | Stopaj adı |
+| `Rate` | numeric | 19,6 | Oran (%) |
+| `EffecDate` | datetime |  | Geçerlilik başlangıcı |
+| `Category` | char | 1 | Uygulanma zamanı (I: Fatura, P: Ödeme) |
+| `BaseType` | char | 1 | Matrah türü (N: Net, V: KDV, G: Brüt) |
+| `BaseMin` | numeric | 19,6 | En düşük matrah |
+| `PrctBsAmnt` | numeric | 19,6 | Matrahın vergiye giren yüzdesi |
+| `OffclCode` | nvarchar | 15 | Resmî kod |
+| `Account` | nvarchar | 15 | Stopaj hesabı |
+| `Inactive` | char | 1 | Pasif mi (Y: Evet, N: Hayır) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `WTCode` | [`OWHT`](#owht) | `WTCode` = `WTCode` |
+| `Account` | [`OACT`](01-finans.md#oact) | `Account` = `AcctCode` |
+
+## WTD1
+
+Stopaj tanımının tarihe göre oranları
+
+**Birincil anahtar:** `AbsEntry`, `LineNum`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `DateFrom` | datetime |  | Geçerlilik başlangıcı |
+| `Rate` | numeric | 19,6 | Oran (%) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OWTD`](#owtd) | `AbsEntry` = `AbsEntry` |
+
+## OVTR
+
+Kaydedilmiş vergi raporları
+
+> Kesinleşen vergi raporuna giren belgeler sonraki rapora yeniden girmez.
+
+**Birincil anahtar:** `AbsEntry`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ReportName` | nvarchar | 50 | Rapor adı |
+| `FromDate` | datetime |  | Başlangıç tarihi |
+| `ToDate` | datetime |  | Bitiş tarihi |
+| `Period` | char | 1 | Dönem türü (ay, çeyrek veya yıl) |
+| `Quarter` | int |  | Çeyrek |
+| `Year` | int |  | Yıl |
+| `Declration` | char | 1 | Beyan türü |
+| `DocType` | char | 1 | Satış mı, satın alma mı |
+| `CustomerIn` | char | 1 | Müşteriler dahil mi |
+| `VendorIn` | char | 1 | Satıcılar dahil mi |
+| `AccountIn` | char | 1 | Ana hesaplar dahil mi |
+| `CreditMemo` | char | 1 | Alacak dekontları dahil mi |
+| `RoundSum` | char | 1 | Tutarlar yuvarlansın mı |
+| `RptLayout` | char | 1 | Rapor tasarımı |
+
+## VTR1
+
+Vergi raporuna giren belgeler
+
+**Birincil anahtar:** `AbsEntry`, `ObjectType`, `ObjectCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Raporun iç numarası |
+| `ObjectType` | char | 1 | Belgenin nesne türü |
+| `ObjectCode` | nvarchar | 30 | Belgenin kodu |
+| `Selected` | char | 1 | Seçili mi |
+| `Amount` | numeric | 19,6 | Tutar |
+| `DispOrder` | int |  | Sıra |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OVTR`](#ovtr) | `AbsEntry` = `AbsEntry` |
+
+## VTR2
+
+Vergi raporunun belge türü süzgeci
+
+**Birincil anahtar:** `AbsEntry`, `ObjectCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Raporun iç numarası |
+| `ObjectCode` | nvarchar | 15 | Belgenin nesne türü |
+| `FromDocNo` | int |  | Belge numarası başlangıcı |
+| `ToDocNo` | int |  | Belge numarası bitişi |
+| `Selected` | char | 1 | Seçili mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OVTR`](#ovtr) | `AbsEntry` = `AbsEntry` |
+
+## VTR3
+
+Vergi raporunun seri süzgeci
+
+**Birincil anahtar:** `AbsEntry`, `ObjectCode`, `SeriesCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Raporun iç numarası |
+| `ObjectCode` | nvarchar | 15 | Belgenin nesne türü |
+| `SeriesCode` | int |  | Numara serisi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OVTR`](#ovtr) | `AbsEntry` = `AbsEntry` |
+| `SeriesCode` | [`NNM1`](17-yonetim.md#nnm1) | `SeriesCode` = `Series` |
+
+## OBOS
+
+Beyanname kutusu setleri
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `EffecDate` | datetime |  | Geçerlilik başlangıcı |
+| `FileFmtCo` | int |  | Dosya biçimi kodu |
+| `ReportType` | char | 1 | Rapor türü |
+| `IsUsed` | char | 1 | Kullanıldı mı |
+| `IsDeleted` | char | 1 | Silindi mi |
+
+## OBOX
+
+Beyanname kutusu tanımları
+
+**Birincil anahtar:** `BoxCode`, `ReportType`, `BosCode`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `BoxCode` | nvarchar | 30 | Kutu kodu |
+| `BoxName` | nvarchar | 250 | Kutu adı |
+| `BoxType` | char | 1 | Kutu türü |
+| `ReportType` | char | 1 | Rapor türü |
+| `BosCode` | int |  | Kutu seti kodu |
+| `SummayFld` | char | 1 | Toplanan alan (matrah veya vergi) |
+| `DbtCrdt` | char | 1 | Borç mu, alacak mı |
+| `Formula` | nvarchar | 250 | Formül |
+| `SortOrder` | int |  | Sıra |
+| `EffecDate` | datetime |  | Geçerlilik başlangıcı |
+| `Inactive` | char | 1 | Pasif mi (Y: Evet, N: Hayır) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `BosCode` | [`OBOS`](#obos) | `BosCode` = `AbsEntry` |
+
+## BOX1
+
+Beyanname kutusuna giren KDV grupları ve kutular
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `BoxCode` | nvarchar | 30 | Kutu kodu |
+| `ReportType` | char | 1 | Rapor türü |
+| `BosCode` | int |  | Kutu seti kodu |
+| `SeqNum` | int |  | Sıra |
+| `VATMember` | nvarchar | 8 | KDV grubu |
+| `BoxMember` | nvarchar | 30 | Formüle giren kutu |
+| `FormulSign` | char | 1 | Formüldeki işaret |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `BosCode` | [`OBOS`](#obos) | `BosCode` = `AbsEntry` |
+| `VATMember` | [`OVTG`](#ovtg) | `VATMember` = `Code` |
+
+## BOX2
+
+Beyanname kutusuna giren ana hesaplar
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `BoxCode` | nvarchar | 30 | Kutu kodu |
+| `ReportType` | char | 1 | Rapor türü |
+| `BosCode` | int |  | Kutu seti kodu |
+| `SeqNum` | int |  | Sıra |
+| `Account` | nvarchar | 15 | Ana hesap kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `BosCode` | [`OBOS`](#obos) | `BosCode` = `AbsEntry` |
+| `Account` | [`OACT`](01-finans.md#oact) | `Account` = `AcctCode` |
+
+## DUT1
+
+İhtar koşulunun seviyeleri: gün, ücret ve faiz
+
+**Birincil anahtar:** `TermCode`, `LevelNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `TermCode` | nvarchar | 25 | İhtar koşulu kodu |
+| `LevelNum` | int |  | Seviye numarası |
+| `EffctAftr` | nvarchar | 3 | Kaç gün sonra geçerli olacağı |
+| `LetterFrmt` | nvarchar | 8 | Mektup biçimi |
+| `LetterFee` | numeric | 19,6 | Mektup ücreti |
+| `FeeCurr` | nvarchar | 3 | Ücretin para birimi |
+| `MinBalance` | numeric | 19,6 | En düşük bakiye |
+| `CalcIntrst` | char | 1 | Faiz hesaplansın mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `TermCode` | [`ODUT`](02-is-ortaklari.md#odut) | `TermCode` = `TermCode` |
+
+## DWZ2
+
+İhtar sihirbazının seçtiği faturalar ve faiz hesabı
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `WizardId` | int |  | Çalıştırma numarası |
+| `LetterNum` | int |  | Mektup numarası |
+| `DocType` | int |  | Belgenin nesne türü |
+| `DocAbs` | int |  | Belgenin iç numarası |
+| `DocNum` | int |  | Belge numarası |
+| `InstlmntID` | smallint |  | Taksit numarası |
+| `DueDate` | datetime |  | Vade tarihi |
+| `OpenSum` | numeric | 19,6 | Açık tutar |
+| `OpenCurr` | nvarchar | 3 | Açık tutarın para birimi |
+| `IntrstDays` | int |  | Faiz günü |
+| `IntrstPC` | numeric | 19,6 | Faiz oranı (%) |
+| `IntrstAmnt` | numeric | 19,6 | Faiz tutarı |
+| `TotalFee` | numeric | 19,6 | Toplam ücret |
+| `LetterLvl` | nvarchar | 3 | Mektubun ihtar seviyesi |
+| `ChckLine` | char | 1 | Satır seçili mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `WizardId` | [`ODWZ`](#odwz) | `WizardId` = `WizardId` |
+
+## DWZ5
+
+İhtar sihirbazında seçilen şubeler
+
+**Birincil anahtar:** `WizardId`, `BPLId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `WizardId` | int |  | Çalıştırma numarası |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `WizardId` | [`ODWZ`](#odwz) | `WizardId` = `WizardId` |
+| `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
+
+## RIT1
+
+İhtar faizinin gün dilimleri
+
+**Birincil anahtar:** `Code`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | nvarchar | 20 | Faiz kodu |
+| `LineNum` | int |  | Satır numarası |
+| `Days` | smallint |  | Tolerans günü |
+| `IntrstPrct` | numeric | 19,6 | Faiz oranı (%) |
+| `FixedSum` | numeric | 19,6 | Sabit faiz tutarı |
+| `FixSumCurr` | nvarchar | 3 | Sabit tutarın para birimi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`ORIT`](#orit) | `Code` = `Code` |

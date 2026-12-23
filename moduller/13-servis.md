@@ -1,6 +1,6 @@
 # Servis Modülü
 
-[← Ana sayfa](../README.md) · 21 tablo
+[← Ana sayfa](../README.md) · 24 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -25,6 +25,9 @@
 | [`OQUE`](#oque) | Servis kuyrukları | 5 |
 | [`QUE1`](#que1) | Kuyruk üyeleri | 2 |
 | [`QUE2`](#que2) | Kuyrukta bekleyen kayıtlar | 6 |
+| [`SCL7`](#scl7) | Servis çağrısının parçalı adres ve sevkiyat bilgileri | 14 |
+| [`CTR2`](#ctr2) | Servis sözleşmesine bağlı yinelenen işlemler | 2 |
+| [`INS1`](#ins1) | Ekipman kartına bağlı diğer muhataplar | 2 |
 
 ## OSCL
 
@@ -44,7 +47,7 @@ Servis çağrıları
 | `subject` | nvarchar | 254 | Konu |
 | `descrption` | ntext |  | Açıklama |
 | `customer` | nvarchar | 15 | Muhatap kodu |
-| `custmrName` | nvarchar | 100 | Muhatap adı |
+| `custmrName` | nvarchar | 200 | Muhatap adı |
 | `contctCode` | int |  | İlgili kişinin iç numarası |
 | `status` | smallint |  | Çağrı durumu (-3: Açık, -2: Beklemede, -1: Kapalı; kendi durumlarınız artı numara alır) |
 | `priority` | char | 1 | Öncelik (L: Düşük, M: Orta, H: Yüksek) |
@@ -52,7 +55,7 @@ Servis çağrıları
 | `problemTyp` | smallint |  | Sorun türü |
 | `origin` | smallint |  | Çağrının geldiği kanal |
 | `itemCode` | nvarchar | 50 | Kalem kodu |
-| `itemName` | nvarchar | 100 | Kalem adı |
+| `itemName` | nvarchar | 200 | Kalem adı |
 | `itemGroup` | smallint |  | Kalem grubu |
 | `manufSN` | nvarchar | 36 | Üreticinin seri numarası |
 | `internalSN` | nvarchar | 36 | Seri numarası |
@@ -602,3 +605,74 @@ Kuyrukta bekleyen kayıtlar
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `queueID` | [`OQUE`](#oque) | `queueID` = `queueID` |
+
+## SCL7
+
+Servis çağrısının parçalı adres ve sevkiyat bilgileri
+
+**Birincil anahtar:** `DocEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocEntry` | int |  | Çağrının iç numarası |
+| `StreetS` | nvarchar | 100 | Teslimat adresi: sokak |
+| `CityS` | nvarchar | 100 | Teslimat adresi: şehir |
+| `CountyS` | nvarchar | 100 | Teslimat adresi: ilçe |
+| `ZipCodeS` | nvarchar | 20 | Teslimat adresi: posta kodu |
+| `StateS` | nvarchar | 3 | Teslimat adresi: il veya eyalet |
+| `CountryS` | nvarchar | 3 | Teslimat adresi: ülke |
+| `StreetB` | nvarchar | 100 | Fatura adresi: sokak |
+| `CityB` | nvarchar | 100 | Fatura adresi: şehir |
+| `CountyB` | nvarchar | 100 | Fatura adresi: ilçe |
+| `CountryB` | nvarchar | 3 | Fatura adresi: ülke |
+| `Carrier` | nvarchar | 15 | Taşıyıcı |
+| `NetWeight` | numeric | 19,6 | Net ağırlık |
+| `GrsWeight` | numeric | 19,6 | Brüt ağırlık |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocEntry` | [`OSCL`](#oscl) | `DocEntry` = `callID` |
+
+## CTR2
+
+Servis sözleşmesine bağlı yinelenen işlemler
+
+**Birincil anahtar:** `ContractID`, `RcpEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ContractID` | int |  | Sözleşme numarası |
+| `RcpEntry` | int |  | Yinelenen işlem şablonunun iç numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ContractID` | [`OCTR`](#octr) | `ContractID` = `ContractID` |
+| `RcpEntry` | [`ORCP`](17-yonetim.md#orcp) | `RcpEntry` = `AbsEntry` |
+
+## INS1
+
+Ekipman kartına bağlı diğer muhataplar
+
+**Birincil anahtar:** `InsID`, `BpCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `InsID` | int |  | Ekipman kartı numarası |
+| `BpCode` | nvarchar |  | Muhatap kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `InsID` | [`OINS`](#oins) | `InsID` = `insID` |
+| `BpCode` | [`OCRD`](02-is-ortaklari.md#ocrd) | `BpCode` = `CardCode` |
