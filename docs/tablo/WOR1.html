@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WOR1 tablosu: Üretim emri bileşenleri ve kaynakları | SAP Business One</title>
-<meta name="description" content="SAP Business One WOR1 tablosu: Üretim emri bileşenleri ve kaynakları. 25 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, VisOrder, ItemType, ItemCode, ItemName.">
+<meta name="description" content="SAP Business One WOR1 tablosu: Üretim emri bileşenleri ve kaynakları. 43 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, VisOrder, ItemType, ItemCode, ItemName.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/WOR1.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -43,6 +43,24 @@
 <tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
 <tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
 <tr><td><code>LineText</code></td><td>Satır metni</td><td>ntext</td></tr>
+<tr><td><code>OcrCode2</code></td><td>2. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>3. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>4. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>5. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>LocCode</code></td><td>Yer kodu</td><td>int</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>UomEntry</code></td><td>Ölçü biriminin iç numarası</td><td>int</td></tr>
+<tr><td><code>PickIdNo</code></td><td>Ayırma listesinin numarası</td><td>int</td></tr>
+<tr><td><code>ResAlloc</code></td><td>Kaynak ayırma yöntemi (S: Başlangıçta, D: Bitişte, F: Başlangıçtan ileri gibi)</td><td>char (1)</td></tr>
+<tr><td><code>BaseQtyNum</code></td><td>Temel miktarın payı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseQtyDen</code></td><td>Temel miktarın paydası</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReqDays</code></td><td>Gereken gün sayısı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RtCalcProp</code></td><td>Rota hesaplama oranı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PoDocType</code></td><td>Bağlı satın alma belgesinin türü</td><td>int</td></tr>
+<tr><td><code>PoDocNum</code></td><td>Bağlı satın alma belgesinin numarası</td><td>int</td></tr>
+<tr><td><code>PoDocEntry</code></td><td>Bağlı satın alma belgesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>PoLineNum</code></td><td>Oluşan satın alma siparişinin satır numarası</td><td>int</td></tr>
+<tr><td><code>PoQuantity</code></td><td>Bağlı satın alma belgesindeki miktar</td><td>numeric</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -51,7 +69,14 @@
 <tr><td><code>wareHouse</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>wareHouse = WhsCode</td></tr>
 <tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
 <tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>UomEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>UomEntry = UomEntry</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="AWO1.html"><code>AWO1</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/09-uretim.md#wor1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

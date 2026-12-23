@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OJDT tablosu: Muhasebe fişi başlığı (yevmiye kaydı) | SAP Business One</title>
-<meta name="description" content="SAP Business One OJDT tablosu: Muhasebe fişi başlığı (yevmiye kaydı). 39 alanın Türkçe açıklaması ve tipi: TransId, Number, Series, TransType, CreatedBy, BaseRef.">
+<meta name="description" content="SAP Business One OJDT tablosu: Muhasebe fişi başlığı (yevmiye kaydı). 113 alanın Türkçe açıklaması ve tipi: TransId, Number, Series, TransType, CreatedBy, BaseRef.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OJDT.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -59,6 +59,80 @@
 <tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
 <tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
 <tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>OrignCurr</code></td><td>Değerleme para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BtfLine</code></td><td>Fiş yığınındaki satır numarası</td><td>int</td></tr>
+<tr><td><code>PCAddition</code></td><td>PCA eki</td><td>char (1)</td></tr>
+<tr><td><code>DataSource</code></td><td>Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi)</td><td>char (1)</td></tr>
+<tr><td><code>UserSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>RefndRprt</code></td><td>İade raporuna girsin mi</td><td>char (1)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>RevSource</code></td><td>Değerleme kaynağı</td><td>char (1)</td></tr>
+<tr><td><code>Corisptivi</code></td><td>Perakende satış tutarları (İtalya)</td><td>char (1)</td></tr>
+<tr><td><code>StampTax</code></td><td>Damga vergisine tabi mi</td><td>char (1)</td></tr>
+<tr><td><code>DocSeries</code></td><td>Belge serisi</td><td>int</td></tr>
+<tr><td><code>FolioPref</code></td><td>Folyo ön eki</td><td>nvarchar (4)</td></tr>
+<tr><td><code>FolioNum</code></td><td>Folyo numarası</td><td>int</td></tr>
+<tr><td><code>CreateTime</code></td><td>Oluşturulma saati</td><td>smallint</td></tr>
+<tr><td><code>BlockDunn</code></td><td>İhtar gönderilmesin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ReportEU</code></td><td>AB raporuna girsin mi</td><td>char (1)</td></tr>
+<tr><td><code>Report347</code></td><td>347 raporuna girsin mi (İspanya)</td><td>char (1)</td></tr>
+<tr><td><code>Printed</code></td><td>Yazdırıldı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>DocType</code></td><td>Belge türü</td><td>nvarchar (60)</td></tr>
+<tr><td><code>AttNum</code></td><td>Ek dosya sayısı</td><td>int</td></tr>
+<tr><td><code>GenRegNo</code></td><td>Kayıt numarası üretilsin mi</td><td>char (1)</td></tr>
+<tr><td><code>RG23APart2</code></td><td>RG23A 2. bölüm numarası (Hindistan)</td><td>int</td></tr>
+<tr><td><code>RG23CPart2</code></td><td>RG23C 2. bölüm numarası (Hindistan)</td><td>int</td></tr>
+<tr><td><code>MatType</code></td><td>Malzeme türü (Brezilya)</td><td>int</td></tr>
+<tr><td><code>Location</code></td><td>Yer</td><td>int</td></tr>
+<tr><td><code>SeqCode</code></td><td>Mali sıra kodu (Brezilya)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Mali seri numarası (Brezilya)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Mali seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Mali alt seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>WTSumSC</code></td><td>Stopaj tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Stopaj tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Uygulanan stopaj</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedS</code></td><td>Uygulanan stopaj (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedF</code></td><td>Uygulanan stopaj (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmnt</code></td><td>Stopaj matrahı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntSC</code></td><td>Stopaj matrahı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntFC</code></td><td>Stopaj matrahı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAt</code></td><td>Stopaj matrahındaki KDV</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtSC</code></td><td>Stopaj matrahındaki KDV (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtFC</code></td><td>Stopaj matrahındaki KDV (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VersionNum</code></td><td>Kaydı oluşturan program sürümü</td><td>nvarchar (11)</td></tr>
+<tr><td><code>BaseTrans</code></td><td>Kaynak fişin iç numarası</td><td>int</td></tr>
+<tr><td><code>ResidenNum</code></td><td>Mukim numarası</td><td>char (1)</td></tr>
+<tr><td><code>OperatCode</code></td><td>İşlem kodu</td><td>char (1)</td></tr>
+<tr><td><code>SSIExmpt</code></td><td>SSI beyanı dışında mı</td><td>char (1)</td></tr>
+<tr><td><code>SignMsg</code></td><td>Dijital imza girdi metni</td><td>ntext</td></tr>
+<tr><td><code>SignDigest</code></td><td>Dijital imza özeti</td><td>ntext</td></tr>
+<tr><td><code>CertifNum</code></td><td>İmza sertifikası numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>KeyVersion</code></td><td>İmza anahtarının sürümü</td><td>int</td></tr>
+<tr><td><code>CUP</code></td><td>Proje tekil kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>İhale sözleşme kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>SupplCode</code></td><td>Ek kod</td><td>nvarchar (254)</td></tr>
+<tr><td><code>SPSrcType</code></td><td>Hizmet kaydının kaynak türü</td><td>int</td></tr>
+<tr><td><code>SPSrcID</code></td><td>Hizmet kaydının kaynak numarası</td><td>int</td></tr>
+<tr><td><code>SPSrcDLN</code></td><td>Hizmet kaydının kaynak teslimatı</td><td>int</td></tr>
+<tr><td><code>DeferedTax</code></td><td>Ertelenmiş vergi fişi mi</td><td>char (1)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Çerçeve anlaşma numarası</td><td>int</td></tr>
+<tr><td><code>SeqNum</code></td><td>Sıra numarası</td><td>int</td></tr>
+<tr><td><code>ECDPosTyp</code></td><td>Elektronik defter kayıt türü (Brezilya)</td><td>char (1)</td></tr>
+<tr><td><code>RptPeriod</code></td><td>Raporlama dönemi</td><td>nvarchar (5)</td></tr>
+<tr><td><code>RptMonth</code></td><td>Raporlama ayı</td><td>datetime</td></tr>
+<tr><td><code>ExTransId</code></td><td>Açılan (sergilenen) fişin iç numarası</td><td>int</td></tr>
+<tr><td><code>PrlLinked</code></td><td>Bordroya bağlı mı (Meksika)</td><td>char (1)</td></tr>
+<tr><td><code>PTICode</code></td><td>Belge kesim noktası kodu (Arjantin)</td><td>nvarchar (5)</td></tr>
+<tr><td><code>Letter</code></td><td>Folyo harfi (Arjantin)</td><td>char (1)</td></tr>
+<tr><td><code>FolNumFrom</code></td><td>Folyo numarası başlangıcı</td><td>int</td></tr>
+<tr><td><code>FolNumTo</code></td><td>Folyo numarası bitişi</td><td>int</td></tr>
+<tr><td><code>RepSection</code></td><td>Beyan bölümü</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ExclTaxRep</code></td><td>Kontrol beyanı dışında mı</td><td>char (1)</td></tr>
+<tr><td><code>IsCoEntry</code></td><td>Masraf merkezi aktarım fişi mi</td><td>char (1)</td></tr>
+<tr><td><code>SAPPassprt</code></td><td>Teknik izleme bilgisi (SAP Passport)</td><td>ntext</td></tr>
+<tr><td><code>Attachment</code></td><td>Ek dosya yolu</td><td>ntext</td></tr>
+<tr><td><code>EBookable</code></td><td>Elektronik deftere girsin mi (Yunanistan) *</td><td>char</td></tr>
+<tr><td><code>DataVers</code></td><td>Veri sürümü (teknik)</td><td>int</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -72,7 +146,7 @@
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="JDT2.html"><code>JDT2</code></a>, <a href="OITR.html"><code>OITR</code></a>, <a href="OMTH.html"><code>OMTH</code></a>, <a href="OCFT.html"><code>OCFT</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="OBOT.html"><code>OBOT</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="DRN1.html"><code>DRN1</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="OIPF.html"><code>OIPF</code></a>, <a href="ODRF.html"><code>ODRF</code></a></p>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="JDT2.html"><code>JDT2</code></a>, <a href="OITR.html"><code>OITR</code></a>, <a href="OMTH.html"><code>OMTH</code></a>, <a href="OCFT.html"><code>OCFT</code></a>, <a href="ORTM.html"><code>ORTM</code></a>, <a href="RTM1.html"><code>RTM1</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OCSI.html"><code>OCSI</code></a>, <a href="OCSV.html"><code>OCSV</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OCPI.html"><code>OCPI</code></a>, <a href="OCPV.html"><code>OCPV</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="OBOT.html"><code>OBOT</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="SVR1.html"><code>SVR1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="DRN1.html"><code>DRN1</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="ACQ2.html"><code>ACQ2</code></a>, <a href="ACD2.html"><code>ACD2</code></a>, <a href="FTR2.html"><code>FTR2</code></a>, <a href="RTI2.html"><code>RTI2</code></a>, <a href="MDP2.html"><code>MDP2</code></a>, <a href="OIPF.html"><code>OIPF</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="AJDT.html"><code>AJDT</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#ojdt">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

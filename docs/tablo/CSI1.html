@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSI1 tablosu: Müşteri düzeltme faturası: kalem ve hizmet satırları | SAP Business One</title>
+<meta name="description" content="SAP Business One CSI1 tablosu: Müşteri düzeltme faturası: kalem ve hizmet satırları. 79 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, VisOrder, LineStatus, ItemCode, Dscription.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CSI1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CSI1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CSI1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m2">Satış</a></nav>
+<h1><code>CSI1</code> tablosu</h1>
+<p>Müşteri düzeltme faturası: kalem ve hizmet satırları. SAP Business One veritabanında, Satış modülünde yer alır.</p>
+<p class="not"><code>LineTotal</code> satır indiriminden sonraki, belge indiriminden önceki KDV hariç tutardır.</p>
+<p class="not">Bütün alanların listesi <code>INV1</code> tablosundadır; belge satırlarının yapısı aynıdır.</p>
+<p>Birincil anahtar: <code>DocEntry, LineNum</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Satır numarası (0&#x27;dan başlar, silinen satırlarda boşluk kalır)</td><td>int</td></tr>
+<tr><td><code>VisOrder</code></td><td>Satırın ekrandaki sırası</td><td>int</td></tr>
+<tr><td><code>LineStatus</code></td><td>Satır durumu (O: Açık, C: Kapalı)</td><td>char (1)</td></tr>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Dscription</code></td><td>Kalem veya hizmet açıklaması</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SubCatNum</code></td><td>Muhatabın katalog numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>CodeBars</code></td><td>Barkod</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Quantity</code></td><td>Miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenQty</code></td><td>Açık miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DelivrdQty</code></td><td>Teslim edilen miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InvQty</code></td><td>Stok ölçü birimiyle miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenInvQty</code></td><td>Stok ölçü birimiyle açık miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UomEntry</code></td><td>Ölçü biriminin iç numarası</td><td>int</td></tr>
+<tr><td><code>UomCode</code></td><td>Ölçü birimi kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>unitMsr</code></td><td>Ölçü birimi adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumPerMsr</code></td><td>Ölçü birimindeki stok birimi sayısı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceBefDi</code></td><td>İndirimden önceki birim fiyat</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Satır indirimi (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Price</code></td><td>Birim fiyat (satır indiriminden sonra)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceAfVAT</code></td><td>KDV dahil birim fiyat</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Satır para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Rate</code></td><td>Kur</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineTotal</code></td><td>Satır tutarı, KDV hariç (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Satır tutarı, KDV hariç (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalSumSy</code></td><td>Satır tutarı, KDV hariç (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenSum</code></td><td>Açık tutar (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenSumFC</code></td><td>Açık tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Vergi kodu (vergi kodlu yerelleştirmelerde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WtLiable</code></td><td>Stopaja tabi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>GTotal</code></td><td>Satırın vergi dahil toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>FromWhsCod</code></td><td>Kaynak depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>ShipDate</code></td><td>Satır teslim tarihi</td><td>datetime</td></tr>
+<tr><td><code>ActDelDate</code></td><td>Gerçekleşen teslim tarihi</td><td>datetime</td></tr>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>Commission</code></td><td>Komisyon oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AcctCode</code></td><td>Gelir veya gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CogsAcct</code></td><td>Satılan malın maliyet hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>2. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>3. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>4. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>5. boyutun dağıtım kuralı</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CogsOcrCod</code></td><td>Maliyet kaydının dağıtım kuralı (1. boyut)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BaseType</code></td><td>Kaynak belgenin nesne türü; kaynak yoksa -1</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Kaynak belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>BaseRef</code></td><td>Kaynak belgenin numarası</td><td>nvarchar (16)</td></tr>
+<tr><td><code>TargetType</code></td><td>Hedef belgenin nesne türü; hedef yoksa -1</td><td>int</td></tr>
+<tr><td><code>TrgetEntry</code></td><td>Hedef belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseCard</code></td><td>Kaynak belgenin muhatabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TreeType</code></td><td>Reçete satırı türü (N: Reçete değil, S: Satış, I: Satış reçetesi bileşeni, P: Üretim, A: Montaj)</td><td>char (1)</td></tr>
+<tr><td><code>StockPrice</code></td><td>Stok maliyeti (birim)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockValue</code></td><td>Stok değeri</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossBuyPr</code></td><td>Brüt kâr hesabındaki maliyet fiyatı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrssProfit</code></td><td>Satırın brüt kârı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NoInvtryMv</code></td><td>Stok hareketi yapılmasın mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>DropShip</code></td><td>Doğrudan teslimat mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>BackOrdr</code></td><td>Kısmi teslimatta kalan bekletilsin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Ayırma (toplama) durumu</td><td>char (1)</td></tr>
+<tr><td><code>PickIdNo</code></td><td>Ayırma listesinin numarası</td><td>int</td></tr>
+<tr><td><code>FreeTxt</code></td><td>Serbest metin</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Text</code></td><td>Satır metni</td><td>ntext</td></tr>
+<tr><td><code>LineVendor</code></td><td>Satırdaki satıcı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Çerçeve anlaşma numarası</td><td>int</td></tr>
+<tr><td><code>AgrLnNum</code></td><td>Çerçeve anlaşmanın satır numarası</td><td>int</td></tr>
+<tr><td><code>SerialNum</code></td><td>Seri numarası (metin)</td><td>nvarchar (17)</td></tr>
+<tr><td><code>CountryOrg</code></td><td>Menşe ülke</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Weight1</code></td><td>Ağırlık</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Volume</code></td><td>Hacim</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OCSI.html"><code>OCSI</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>UomEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>UomEntry = UomEntry</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+<tr><td><code>FromWhsCod</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>FromWhsCod = WhsCode</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>AcctCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AcctCode = AcctCode</td></tr>
+<tr><td><code>CogsAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CogsAcct = AcctCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>CogsOcrCod</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>CogsOcrCod = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>BaseCard</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>BaseCard = CardCode</td></tr>
+<tr><td><code>LineVendor</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>LineVendor = CardCode</td></tr>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/03-satis.md#csi1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -20,6 +20,11 @@ Her raporun iki sürümü vardır: SQL Server ve SAP HANA. Sonuçları aynıdır
 | [Satın alma, mal girişi ve fatura farkı](12-satin-alma-mal-girisi-farki.sql) | [HANA sürümü](12-satin-alma-mal-girisi-farki-hana.sql) | Sipariş, gelen, iade edilen ve faturalanan miktarlar; farkı olan satırlar |
 | [Faturası gelmemiş mal girişleri](13-faturasiz-mal-girisleri.sql) | [HANA sürümü](13-faturasiz-mal-girisleri-hana.sql) | Malı gelmiş ama satıcı faturası işlenmemiş satırlar ve KDV hariç tutarları |
 | [Kullanıcı tanımlı alanlar](14-kullanici-alanlari.sql) | [HANA sürümü](14-kullanici-alanlari-hana.sql) | Sisteminize eklenmiş alanların tablosu, veritabanındaki adı ve seçenekleri |
+| [Muhatap kartı değişiklikleri](15-muhatap-kart-degisiklikleri.sql) | [HANA sürümü](15-muhatap-kart-degisiklikleri-hana.sql) | Kart adı, vergi numarası, kredi limiti ve ödeme koşulu ne zaman, kim tarafından değişti |
+| [Onay bekleyen belgeler](16-onay-bekleyenler.sql) | [HANA sürümü](16-onay-bekleyenler-hana.sql) | Bekleyen onay kayıtları, kimin onayında olduğu ve kaç gündür beklediği |
+| [Son kullanma tarihi yaklaşan partiler](17-son-kullanma-tarihi.sql) | [HANA sürümü](17-son-kullanma-tarihi-hana.sql) | Stokta olup süresi geçen veya 90 gün içinde dolacak partiler |
+| [Açık üretim emirleri](18-acik-uretim-emirleri.sql) | [HANA sürümü](18-acik-uretim-emirleri-hana.sql) | Onaylanmış emirlerin planlanan, üretilen ve kalan miktarı ile gecikmesi |
+| [Satış elemanı bazında satış](19-satis-elemani-satislari.sql) | [HANA sürümü](19-satis-elemani-satislari-hana.sql) | Satış, iade ve net satış; KDV hariç, iptaller dışarıda |
 
 ## Çalıştırmadan önce
 

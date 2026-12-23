@@ -1,6 +1,6 @@
 # Yönetim, Kullanıcı Alanları ve Onay Modülü
 
-[← Ana sayfa](../README.md) · 52 tablo
+[← Ana sayfa](../README.md) · 94 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -56,6 +56,48 @@
 | [`OLNG`](#olng) | Diller | 5 |
 | [`OECM`](#oecm) | Elektronik belge iletişim türleri | 3 |
 | [`ECM2`](#ecm2) | Elektronik belge gönderim kayıtları | 15 |
+| [`OAAR`](#oaar) | Onaylayan vekilleri: izindeyken yerine kimin onaylayacağı | 10 |
+| [`ALT1`](#alt1) | Uyarının gönderileceği kullanıcılar | 6 |
+| [`ALT2`](#alt2) | Uyarının gönderileceği kullanıcı grupları | 6 |
+| [`ALR1`](#alr1) | Gönderim kuyruğundaki e-posta ve SMS'ler | 8 |
+| [`ALR2`](#alr2) | Uyarı sonucundaki sütun başlıkları | 4 |
+| [`ALR3`](#alr3) | Uyarı sonucundaki hücre değerleri | 6 |
+| [`AOB1`](#aob1) | Gönderilen mesajın alıcıları ve teslim durumu | 11 |
+| [`OMLS`](#omls) | Dağıtım listeleri | 2 |
+| [`MLS1`](#mls1) | Dağıtım listesinin alıcıları | 7 |
+| [`UGR1`](#ugr1) | Yetki grubunun yetkileri | 3 |
+| [`OPPA`](#oppa) | Şifre kuralları ve güvenlik düzeyi | 10 |
+| [`OUAL`](#oual) | Kullanıcı işlem kayıtları: hangi kayıt ne zaman açıldı | 7 |
+| [`OSUL`](#osul) | Destek kullanıcısının giriş kayıtları | 9 |
+| [`UDG1`](#udg1) | Kullanıcı varsayılanlarının belge yazdırma ayarları | 8 |
+| [`UDG2`](#udg2) | Kullanıcı varsayılanlarının kredi kartı hesapları | 3 |
+| [`NNM4`](#nnm4) | Elektronik belge serileri | 9 |
+| [`NNM5`](#nnm5) | Numara serilerinden silinen (boşa çıkan) numaralar | 4 |
+| [`CUVV`](#cuvv) | Alanlara tanımlanan seçenek listesi (kullanıcı değerleri) | 3 |
+| [`OUKD`](#oukd) | Kullanıcı tablolarına eklenen indeksler | 4 |
+| [`UKD1`](#ukd1) | Kullanıcı indekslerinin alanları | 4 |
+| [`ODOW`](#odow) | Veri sahipliği: hangi belge türünde sahiplik denetleniyor | 7 |
+| [`ODOX`](#odox) | Veri sahipliği istisnaları: sahiplik denetiminden muaf sorgular | 6 |
+| [`ORER`](#orer) | İade nedenleri | 2 |
+| [`OREA`](#orea) | İadede yapılacak işlemler | 2 |
+| [`OPDT`](#opdt) | Belgelere eklenen hazır metinler | 3 |
+| [`OADP`](#oadp) | Yazdırma ayarları | 7 |
+| [`ODGP`](#odgp) | Belge üretme sihirbazı parametre setleri | 10 |
+| [`OPQW`](#opqw) | Toplu satın alma teklifi sihirbazı parametre setleri | 9 |
+| [`PQW1`](#pqw1) | Toplu satın alma teklifi sihirbazının satırları | 12 |
+| [`OPQN`](#opqn) | Satın alma teklif grupları | 2 |
+| [`OMDC`](#omdc) | Ana veri temizleme çalıştırmaları | 5 |
+| [`MDC1`](#mdc1) | Ana veri temizlemede silinen veya pasif yapılan kayıtlar | 8 |
+| [`ODAR`](#odar) | Veri arşivleme çalıştırmaları | 8 |
+| [`DAR1`](#dar1) | Arşivlemede işlenen belgeler | 8 |
+| [`CULG`](#culg) | Şirket veritabanının sürüm yükseltme kayıtları | 7 |
+| [`OCLC`](#oclc) | Geçmiş kayıtlarını temizleme çalıştırmaları | 5 |
+| [`CLC1`](#clc1) | Geçmiş temizleme çalıştırmasının kapsamı | 4 |
+| [`OPFS`](#opfs) | Kişisel veri alanlarının tanımı (KVKK/GDPR araçları) | 9 |
+| [`OGDP`](#ogdp) | Kişisel veri yönetimi sihirbazı çalıştırmaları | 8 |
+| [`GDP2`](#gdp2) | Kişisel veri sihirbazında işlenen gerçek kişiler | 6 |
+| [`OSDL`](#osdl) | Hassas kişisel veriye erişim kayıtları | 9 |
+| [`OTIZ`](#otiz) | Şirketin saat dilimi | 4 |
 
 ## OADM
 
@@ -199,7 +241,7 @@ Program kullanıcıları
 | `U_NAME` | nvarchar | 155 | Kullanıcı adı |
 | `SUPERUSER` | char | 1 | Süper kullanıcı mı (Y: Evet, N: Hayır) |
 | `Locked` | char | 1 | Kilitli mi (Y: Evet, N: Hayır) |
-| `GROUPS` | smallint |  | Kullanıcı grubu |
+| `GROUPS` | smallint |  | Kullanıcı durumu (0: Normal, 99: Silinmiş) |
 | `E_Mail` | nvarchar | 100 | E-posta |
 | `PortNum` | nvarchar | 50 | Cep telefonu |
 | `Department` | smallint |  | Departman |
@@ -1292,3 +1334,890 @@ Elektronik belge gönderim kayıtları
 |---|---|---|
 | `Code` | [`OECM`](#oecm) | `Code` = `Code` |
 | `BPLId` | [`OBPL`](#obpl) | `BPLId` = `BPLId` |
+
+## OAAR
+
+Onaylayan vekilleri: izindeyken yerine kimin onaylayacağı
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `AuthrID` | int |  | Asıl onaylayan |
+| `SubsttID` | int |  | Vekil onaylayan |
+| `FromDate` | datetime |  | Başlangıç tarihi |
+| `ToDate` | datetime |  | Bitiş tarihi |
+| `WtmCode` | int |  | Onay şablonu |
+| `Active` | char |  | Etkin mi (Y: Evet, N: Hayır) |
+| `Applied` | char |  | Uygulandı mı |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AuthrID` | [`OUSR`](#ousr) | `AuthrID` = `USERID` |
+| `SubsttID` | [`OUSR`](#ousr) | `SubsttID` = `USERID` |
+| `WtmCode` | [`OWTM`](#owtm) | `WtmCode` = `WtmCode` |
+
+## ALT1
+
+Uyarının gönderileceği kullanıcılar
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Uyarı tanımı numarası |
+| `UserSign` | smallint |  | Kullanıcının iç numarası |
+| `SendIntrnl` | char | 1 | Program içinden gönderilsin mi |
+| `SendEMail` | char | 1 | E-posta gönderilsin mi |
+| `SendSMS` | char | 1 | SMS gönderilsin mi |
+| `SendFax` | char | 1 | Faks gönderilsin mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OALT`](#oalt) | `Code` = `Code` |
+| `UserSign` | [`OUSR`](#ousr) | `UserSign` = `USERID` |
+
+## ALT2
+
+Uyarının gönderileceği kullanıcı grupları
+
+**Birincil anahtar:** `Code`, `GroupId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Uyarı tanımı numarası |
+| `GroupId` | smallint |  | Kullanıcı grubu numarası |
+| `SendIntrnl` | char | 1 | Program içinden gönderilsin mi |
+| `SendEMail` | char | 1 | E-posta gönderilsin mi |
+| `SendSMS` | char | 1 | SMS gönderilsin mi |
+| `SendFax` | char | 1 | Faks gönderilsin mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OALT`](#oalt) | `Code` = `Code` |
+| `GroupId` | [`OUGR`](#ougr) | `GroupId` = `GroupId` |
+
+## ALR1
+
+Gönderim kuyruğundaki e-posta ve SMS'ler
+
+**Birincil anahtar:** `Code`, `LineId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Mesaj numarası |
+| `LineId` | int |  | Satır numarası |
+| `NameFrom` | nvarchar | 155 | Gönderen adı |
+| `AddrFrom` | nvarchar | 100 | Yanıt adresi |
+| `NameTo` | nvarchar | 155 | Alıcı adı |
+| `Address` | nvarchar | 100 | Alıcı adresi |
+| `IsSMS` | char | 1 | SMS mi |
+| `Status` | char | 1 | Gönderim durumu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OALR`](#oalr) | `Code` = `Code` |
+
+## ALR2
+
+Uyarı sonucundaki sütun başlıkları
+
+**Birincil anahtar:** `Code`, `Location` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Mesaj numarası |
+| `Location` | int |  | Sütun sırası |
+| `ColName` | nvarchar | 30 | Sütun başlığı |
+| `Link` | char | 1 | Kayda bağlantı var mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OALR`](#oalr) | `Code` = `Code` |
+
+## ALR3
+
+Uyarı sonucundaki hücre değerleri
+
+**Birincil anahtar:** `Code`, `Location`, `Line` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Mesaj numarası |
+| `Location` | int |  | Sütun sırası |
+| `Line` | int |  | Satır sırası |
+| `Value` | nvarchar | 254 | Hücre değeri |
+| `ObjType` | nvarchar | 20 | Bağlı kaydın nesne türü |
+| `KeyStr` | nvarchar | 254 | Bağlı kaydın anahtarı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OALR`](#oalr) | `Code` = `Code` |
+
+## AOB1
+
+Gönderilen mesajın alıcıları ve teslim durumu
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AlertCode` | int |  | Mesaj numarası |
+| `ObjType` | nvarchar | 20 | Alıcının nesne türü |
+| `ObjCode` | nvarchar | 50 | Alıcının kodu |
+| `ObjName` | nvarchar | 155 | Alıcının adı |
+| `SendIntrnl` | char | 1 | Program içinden gönderildi mi |
+| `Confirmed1` | char | 1 | Program içi mesaj teslim edildi mi |
+| `SendEMail` | char | 1 | E-posta gönderildi mi |
+| `E_Mail` | nvarchar | 100 | E-posta |
+| `Confirmed2` | char | 1 | E-posta teslim edildi mi |
+| `SendSMS` | char | 1 | SMS gönderildi mi |
+| `PortNum` | nvarchar | 50 | Cep telefonu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AlertCode` | [`OALR`](#oalr) | `AlertCode` = `Code` |
+
+## OMLS
+
+Dağıtım listeleri
+
+**Birincil anahtar:** `Code`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Liste kodu |
+| `Name` | nvarchar | 30 | Liste adı |
+
+## MLS1
+
+Dağıtım listesinin alıcıları
+
+**Birincil anahtar:** `Code`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | int |  | Liste kodu |
+| `LineNum` | int |  | Satır numarası |
+| `ObjType` | nvarchar | 20 | Alıcının nesne türü |
+| `ObjCode` | nvarchar | 50 | Alıcının kodu |
+| `ObjName` | nvarchar | 155 | Alıcının adı |
+| `E_Mail` | nvarchar | 100 | E-posta |
+| `PortNum` | nvarchar | 50 | Cep telefonu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OMLS`](#omls) | `Code` = `Code` |
+
+## UGR1
+
+Yetki grubunun yetkileri
+
+**Birincil anahtar:** `GroupLink`, `PermId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `GroupLink` | smallint |  | Yetki grubu numarası |
+| `PermId` | nvarchar | 20 | Yetki kodu |
+| `Permission` | char | 1 | Yetki düzeyi (F: Tam, R: Salt okunur, N: Yok) * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `GroupLink` | [`OUGR`](#ougr) | `GroupLink` = `GroupId` |
+| `PermId` | [`OUPT`](#oupt) | `PermId` = `AbsId` |
+
+## OPPA
+
+Şifre kuralları ve güvenlik düzeyi
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `SecLevel` | nvarchar | 20 | Güvenlik düzeyi |
+| `PwdExp` | int |  | Şifrenin geçerlilik süresi (gün) |
+| `PwdMinLen` | int |  | En az uzunluk |
+| `MinUppers` | int |  | En az büyük harf sayısı |
+| `MinLowCase` | int |  | En az küçük harf sayısı |
+| `MinDigits` | int |  | En az rakam sayısı |
+| `MinNonAlph` | int |  | En az özel karakter sayısı |
+| `NumPrevPwd` | int |  | Yinelenemeyecek eski şifre sayısı |
+| `NumAuthLoc` | int |  | Hesap kilitlenmeden önceki deneme sayısı |
+
+## OUAL
+
+Kullanıcı işlem kayıtları: hangi kayıt ne zaman açıldı
+
+**Birincil anahtar:** `Id` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Id` | int |  | Kayıt numarası |
+| `UserId` | smallint |  | Kullanıcının iç numarası |
+| `ActionDate` | datetime |  | İşlem tarihi |
+| `ActionTime` | int |  | İşlem saati |
+| `ActionType` | char | 1 | İşlem türü |
+| `ObjectId` | int |  | Kaydın nesne türü |
+| `ObjectKey` | nvarchar | 64 | Kaydın anahtarı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `UserId` | [`OUSR`](#ousr) | `UserId` = `USERID` |
+
+## OSUL
+
+Destek kullanıcısının giriş kayıtları
+
+**Birincil anahtar:** `ID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ID` | int |  | Kayıt numarası |
+| `RealName` | nvarchar | 100 | Giren kişinin adı |
+| `LogReason` | nvarchar | 100 | Giriş nedeni |
+| `LogDetail` | ntext |  | Giriş ayrıntısı |
+| `Machine` | nvarchar | 100 | Bilgisayar adı |
+| `StartDate` | datetime |  | Başlangıç tarihi |
+| `EndDate` | datetime |  | Bitiş tarihi |
+| `StartTime` | int |  | Başlangıç saati |
+| `EndTime` | int |  | Bitiş saati |
+
+## UDG1
+
+Kullanıcı varsayılanlarının belge yazdırma ayarları
+
+**Birincil anahtar:** `Code`, `ObjType` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | nvarchar | 8 | Varsayılan değer grubu |
+| `ObjType` | nvarchar | 20 | Belgenin nesne türü |
+| `Copies` | smallint |  | Kopya sayısı |
+| `PrintOnAdd` | char | 1 | Kaydedince yazdırılsın mı |
+| `ExprtOnAdd` | char | 1 | Kaydedince dışa aktarılsın mı |
+| `EmailOnAdd` | char | 1 | Kaydedince e-posta gönderilsin mi |
+| `PDFOnAdd` | char | 1 | Kaydedince PDF oluşturulsun mu |
+| `Remark` | ntext |  | Kalıcı açıklama |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OUDG`](#oudg) | `Code` = `Code` |
+
+## UDG2
+
+Kullanıcı varsayılanlarının kredi kartı hesapları
+
+**Birincil anahtar:** `Code`, `CreditCard` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | nvarchar | 8 | Varsayılan değer grubu |
+| `CreditCard` | smallint |  | Kredi kartı türü |
+| `AcctCode` | nvarchar | 15 | Kredi kartı hesabı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Code` | [`OUDG`](#oudg) | `Code` = `Code` |
+| `CreditCard` | [`OCRC`](08-banka.md#ocrc) | `CreditCard` = `CreditCard` |
+| `AcctCode` | [`OACT`](01-finans.md#oact) | `AcctCode` = `AcctCode` |
+
+## NNM4
+
+Elektronik belge serileri
+
+**Birincil anahtar:** `ESeries` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ESeries` | smallint |  | Elektronik seri numarası |
+| `Series` | int |  | Bağlı numara serisi |
+| `SeriesName` | nvarchar | 8 | Seri adı |
+| `InitialNum` | nvarchar | 20 | İlk numara |
+| `NextNumber` | nvarchar | 20 | Sıradaki numara |
+| `LastNum` | nvarchar | 20 | Son numara |
+| `Prefix` | nvarchar | 10 | Ön ek |
+| `ApprovYear` | int |  | Onay yılı |
+| `ApprovNum` | int |  | Onay numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Series` | [`NNM1`](#nnm1) | `Series` = `Series` |
+
+## NNM5
+
+Numara serilerinden silinen (boşa çıkan) numaralar
+
+> Seride atlanan belge numaralarını araştırırken kullanılır.
+
+**Birincil anahtar:** `ObjectCode`, `Series`, `DocSubType`, `Number` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ObjectCode` | nvarchar | 20 | Belgenin nesne türü |
+| `Series` | int |  | Numara serisi |
+| `DocSubType` | nvarchar | 2 | Belge alt türü |
+| `Number` | int |  | Boşa çıkan numara |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Series` | [`NNM1`](#nnm1) | `Series` = `Series` |
+
+## CUVV
+
+Alanlara tanımlanan seçenek listesi (kullanıcı değerleri)
+
+> Listenin hangi ekran alanına bağlı olduğu `CSHS` tablosundadır.
+
+**Birincil anahtar:** `IndexID`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IndexID` | int |  | Listenin numarası |
+| `LineNum` | int |  | Satır numarası |
+| `Value` | nvarchar | 254 | Seçenek değeri |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `IndexID` | [`CSHS`](#cshs) | `IndexID` = `IndexID` |
+
+## OUKD
+
+Kullanıcı tablolarına eklenen indeksler
+
+**Birincil anahtar:** `TableName`, `KeyId`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `TableName` | nvarchar | 20 | Tablo adı |
+| `KeyId` | smallint |  | İndeks numarası |
+| `KeyName` | nvarchar | 10 | İndeks adı |
+| `UniqueKey` | char | 1 | Benzersiz mi |
+
+## UKD1
+
+Kullanıcı indekslerinin alanları
+
+**Birincil anahtar:** `TableName`, `KeyId`, `SubKeyId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `TableName` | nvarchar | 20 | Tablo adı |
+| `KeyId` | smallint |  | İndeks numarası |
+| `SubKeyId` | smallint |  | Alanın sırası |
+| `ColAlias` | nvarchar | 18 | Alan adı |
+
+## ODOW
+
+Veri sahipliği: hangi belge türünde sahiplik denetleniyor
+
+**Birincil anahtar:** `Object`, `SubObject`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Object` | nvarchar | 20 | Nesne türü |
+| `SubObject` | smallint |  | Alt bölüm |
+| `Active` | char | 1 | Denetleniyor mu |
+| `OwnerField` | smallint |  | Sahip alanının sırası |
+| `OwnerCtrl` | smallint |  | Sahipliğin nasıl belirlendiği |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+## ODOX
+
+Veri sahipliği istisnaları: sahiplik denetiminden muaf sorgular
+
+**Birincil anahtar:** `QueryId`, `Object`, `SubObject`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `QueryId` | nvarchar | 20 | Sorgu numarası |
+| `Object` | nvarchar | 20 | Nesne türü |
+| `SubObject` | smallint |  | Alt bölüm |
+| `OwnerShpBy` | char | 1 | Sahiplik yöntemi |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `QueryId` | [`OUQR`](#ouqr) | `QueryId` = `IntrnalKey` |
+
+## ORER
+
+İade nedenleri
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `Reason` | nvarchar | 228 | İade nedeni |
+
+## OREA
+
+İadede yapılacak işlemler
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `Action` | nvarchar | 228 | Yapılacak işlem |
+
+## OPDT
+
+Belgelere eklenen hazır metinler
+
+**Birincil anahtar:** `AbsEntry`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `TextCode` | nvarchar | 20 | Metin kodu |
+| `Text` | ntext |  | Metin |
+
+## OADP
+
+Yazdırma ayarları
+
+**Birincil anahtar:** `PrintId`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `PrintId` | nvarchar | 4 | Ayar numarası |
+| `ObjList` | int |  | Geçerli olduğu nesneler |
+| `MaxLineNum` | smallint |  | Sayfadaki en çok satır |
+| `PrnCompany` | char | 1 | Antetli kâğıda mı yazdırılıyor |
+| `WordPath` | ntext |  | Word şablon klasörü |
+| `BitmapPath` | ntext |  | Resim klasörü |
+| `ExportCode` | char | 1 | Dışa aktarma kodu |
+
+## ODGP
+
+Belge üretme sihirbazı parametre setleri
+
+> Siparişlerden toplu teslimat veya fatura oluşturan sihirbazın kayıtlı ayarlarıdır.
+
+**Birincil anahtar:** `AbsEntry`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `SetName` | nvarchar | 20 | Set adı |
+| `SetDesc` | nvarchar | 100 | Açıklama |
+| `Target` | nvarchar | 20 | Oluşturulacak belgenin nesne türü |
+| `PostDate` | datetime |  | Kayıt tarihi |
+| `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
+| `Series` | int |  | Numara serisi |
+| `CreatDraft` | char | 1 | Taslak olarak mı oluşturulsun |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `ModifyDate` | datetime |  | Son değişiklik tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `Series` | [`NNM1`](#nnm1) | `Series` = `Series` |
+
+## OPQW
+
+Toplu satın alma teklifi sihirbazı parametre setleri
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `SetName` | nvarchar | 20 | Set adı |
+| `SetDesc` | nvarchar | 100 | Açıklama |
+| `ReqDate` | datetime |  | İstenen tarih |
+| `ValidUntil` | datetime |  | Geçerlilik tarihi |
+| `CreatDraft` | char | 1 | Taslak olarak mı oluşturulsun |
+| `GroupBy` | char | 1 | Gruplama ölçütü |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `BPLId` | [`OBPL`](#obpl) | `BPLId` = `BPLId` |
+
+## PQW1
+
+Toplu satın alma teklifi sihirbazının satırları
+
+**Birincil anahtar:** `AbsEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `LineNum` | int |  | Satır numarası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `Dscription` | nvarchar | 100 | Kalem veya hizmet açıklaması |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `PQTReqQty` | numeric | 19,6 | İstenen miktar |
+| `PQTReqDate` | datetime |  | İstenen tarih |
+| `BuyUnitMsr` | nvarchar | 100 | Satın alma ölçü birimi adı |
+| `PRAbsEntry` | int |  | Kaynak satın alma talebinin iç numarası |
+| `PRLineNum` | int |  | Kaynak talebin satır numarası |
+| `ReqName` | nvarchar | 155 | Talep edenin adı |
+| `PQTGrpNum` | int |  | Teklif grubu numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPQW`](#opqw) | `AbsEntry` = `AbsEntry` |
+| `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
+| `WhsCode` | [`OWHS`](05-stok.md#owhs) | `WhsCode` = `WhsCode` |
+| `PRAbsEntry` | [`OPRQ`](04-satin-alma.md#oprq) | `PRAbsEntry` = `DocEntry` |
+
+## OPQN
+
+Satın alma teklif grupları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Teklif grubu numarası |
+| `DocDate` | datetime |  | Kayıt tarihi (muhasebe tarihi) |
+
+## OMDC
+
+Ana veri temizleme çalıştırmaları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `Name` | nvarchar | 100 | Çalıştırma adı |
+| `Status` | char | 1 | Durum |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdUser` | nvarchar | 30 | Son değiştiren kullanıcı |
+
+## MDC1
+
+Ana veri temizlemede silinen veya pasif yapılan kayıtlar
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Çalıştırmanın iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `ObjectType` | nvarchar | 20 | Kaydın nesne türü |
+| `ObjectKey` | nvarchar | 20 | Kaydın anahtarı |
+| `Name` | nvarchar | 100 | Kaydın adı |
+| `LastDate` | datetime |  | Son işlem tarihi |
+| `Action` | char | 1 | Yapılan işlem |
+| `ActFailed` | char | 1 | İşlem başarısız mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OMDC`](#omdc) | `AbsEntry` = `AbsEntry` |
+
+## ODAR
+
+Veri arşivleme çalıştırmaları
+
+> Arşivlenen dönemin belgeleri özet kayıtlarla değiştirilir; eski dönem raporlarında bunu dikkate alın.
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `PeriodDate` | datetime |  | Arşivlenen dönemin son tarihi |
+| `CreateDate` | datetime |  | Arşivleme tarihi |
+| `CreateTime` | smallint |  | Arşivleme saati |
+| `JEPerLen` | char | 1 | Özet fişlerin dönem uzunluğu |
+| `JEMemo` | nvarchar | 50 | Özet fiş açıklaması |
+| `INPerLen` | char | 1 | Özet stok kayıtlarının dönem uzunluğu |
+| `INPriceSrc` | smallint |  | Stok fiyatının kaynağı |
+
+## DAR1
+
+Arşivlemede işlenen belgeler
+
+**Birincil anahtar:** `ArcEntry`, `Line_ID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ArcEntry` | int |  | Arşivlemenin iç numarası |
+| `Line_ID` | int |  | Satır numarası |
+| `DocType` | nvarchar | 20 | Belgenin nesne türü |
+| `DocNum` | int |  | Belge numarası |
+| `DocAbs` | int |  | Belgenin iç numarası |
+| `RefDate` | datetime |  | Kayıt tarihi (muhasebe tarihi) |
+| `Total` | numeric | 19,6 | Tutar |
+| `Remarks` | nvarchar | 100 | Açıklama |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ArcEntry` | [`ODAR`](#odar) | `ArcEntry` = `AbsEntry` |
+
+## CULG
+
+Şirket veritabanının sürüm yükseltme kayıtları
+
+**Birincil anahtar:** `LogId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `LogId` | int |  | Kayıt numarası |
+| `VersFrom` | int |  | Eski sürüm |
+| `VersTo` | int |  | Yeni sürüm |
+| `UpgStart` | nvarchar | 30 | Yükseltme başlangıcı |
+| `ErrLevel` | nvarchar | 30 | Hata düzeyi |
+| `ErrMessage` | nvarchar | 254 | Hata mesajı |
+| `UserID` | int |  | Yükselten kullanıcı |
+
+## OCLC
+
+Geçmiş kayıtlarını temizleme çalıştırmaları
+
+> Geçmiş tablolarında eski kayıt bulamıyorsanız burada temizlenip temizlenmediğine bakın.
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `ClnpScn` | nvarchar | 100 | Çalıştırma adı |
+| `ClnpDate` | datetime |  | Temizleme tarihi |
+| `UpTo` | datetime |  | Hangi tarihe kadarki kayıtların silindiği |
+| `Rmrks` | nvarchar | 254 | Açıklama |
+
+## CLC1
+
+Geçmiş temizleme çalıştırmasının kapsamı
+
+**Birincil anahtar:** `AbsEntry`, `ModObjKey` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Çalıştırmanın iç numarası |
+| `ModObjKey` | nvarchar | 8 | Modül veya nesne anahtarı |
+| `CurSize` | numeric | 19,6 | Kaplanan alan (MB) |
+| `Status` | int |  | Durum |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OCLC`](#oclc) | `AbsEntry` = `AbsEntry` |
+
+## OPFS
+
+Kişisel veri alanlarının tanımı (KVKK/GDPR araçları)
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `TableName` | nvarchar | 20 | Tablo adı |
+| `FieldName` | nvarchar | 50 | Alan adı |
+| `RefObjType` | nvarchar | 20 | Verinin ait olduğu nesne türü |
+| `Category` | char | 1 | Veri kategorisi |
+| `Type` | char | 1 | Veri sınıfı |
+| `Descr` | nvarchar | 254 | Açıklama |
+| `CreateDate` | datetime |  | Oluşturulma tarihi |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+## OGDP
+
+Kişisel veri yönetimi sihirbazı çalıştırmaları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `RunName` | nvarchar | 100 | Çalıştırma adı |
+| `RunDate` | datetime |  | Çalıştırma tarihi |
+| `Action` | char | 1 | Yapılan işlem (rapor, silme gibi) |
+| `Status` | char | 1 | Durum |
+| `BPType` | char | 1 | Muhatap türü |
+| `EmpType` | char | 1 | Çalışan türü |
+| `PostDateTo` | datetime |  | Hangi tarihe kadar |
+
+## GDP2
+
+Kişisel veri sihirbazında işlenen gerçek kişiler
+
+**Birincil anahtar:** `AbsEntry`, `LineNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Çalıştırmanın iç numarası |
+| `LineNum` | smallint |  | Satır numarası |
+| `NatObjType` | nvarchar | 20 | Kişinin nesne türü |
+| `NatObjKey1` | nvarchar | 20 | Kişinin anahtarı |
+| `Result` | int |  | Sonuç |
+| `ErrorStr` | nvarchar | 254 | Hata mesajı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OGDP`](#ogdp) | `AbsEntry` = `AbsEntry` |
+
+## OSDL
+
+Hassas kişisel veriye erişim kayıtları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `UserSign` | int |  | Erişen kullanıcının iç numarası |
+| `AccessDate` | int |  | Erişim tarihi |
+| `AccessTime` | int |  | Erişim saati |
+| `AccessChnl` | char | 1 | Erişim kanalı |
+| `DataSubjct` | char | 1 | Kişinin nesne türü |
+| `SubjctKey` | nvarchar | 100 | Kişinin anahtarı |
+| `DataTable` | nvarchar | 5 | Erişilen tablo |
+| `Property` | nvarchar | 50 | Erişilen özellik |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `UserSign` | [`OUSR`](#ousr) | `UserSign` = `USERID` |
+
+## OTIZ
+
+Şirketin saat dilimi
+
+**Birincil anahtar:** `Id` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Id` | int |  | Kayıt numarası |
+| `ChangeDate` | nvarchar | 50 | Değişiklik tarihi |
+| `TimeZone` | int |  | Saat dilimi numarası |
+| `ActiveDst` | char | 1 | Yaz saati uygulanıyor mu |

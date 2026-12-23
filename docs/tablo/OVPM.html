@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OVPM tablosu: Ödeme (giden ödeme) başlığı | SAP Business One</title>
-<meta name="description" content="SAP Business One OVPM tablosu: Ödeme (giden ödeme) başlığı. 39 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, DocType, Canceled, Series, DocDate.">
+<meta name="description" content="SAP Business One OVPM tablosu: Ödeme (giden ödeme) başlığı. 193 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, DocType, Canceled, Series, DocDate.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OVPM.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -58,6 +58,160 @@
 <tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
 <tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
 <tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>Handwrtten</code></td><td>Elle numara verildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Printed</code></td><td>Yazdırıldı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Address</code></td><td>Adres</td><td>nvarchar (254)</td></tr>
+<tr><td><code>DdctPrcnt</code></td><td>Stopaj kesintisi oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DdctSum</code></td><td>Kesinti toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DdctSumFC</code></td><td>Kesinti toplamı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredSumFC</code></td><td>Kredi kartı tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PayNoDoc</code></td><td>Belgeye bağlı olmayan ödeme mi</td><td>char (1)</td></tr>
+<tr><td><code>NoDocSumFC</code></td><td>Belgeye bağlanmayan tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiffCurr</code></td><td>Yerel para biriminde mi girildi</td><td>char (1)</td></tr>
+<tr><td><code>SysRate</code></td><td>Sistem para birimi kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DocTime</code></td><td>Kayıt saati (SSDD biçiminde sayı)</td><td>smallint</td></tr>
+<tr><td><code>ShowAtCard</code></td><td>Muhatap referansı gösterilsin mi</td><td>char (1)</td></tr>
+<tr><td><code>SpiltTrans</code></td><td>Muhasebe fişi bölünsün mü</td><td>char (1)</td></tr>
+<tr><td><code>CreateTran</code></td><td>Muhasebe fişi oluşturulsun mu</td><td>char (1)</td></tr>
+<tr><td><code>Flags</code></td><td>Belge işaretleri (teknik)</td><td>int</td></tr>
+<tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>DdctSumSy</code></td><td>Kesinti toplamı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashSumSy</code></td><td>Nakit tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredSumSy</code></td><td>Kredi kartı tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CheckSumSy</code></td><td>Çek tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TrsfrSumSy</code></td><td>Havale tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NoDocSumSy</code></td><td>Belgeye bağlanmayan tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>StornoRate</code></td><td>İptal kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>ApplyVAT</code></td><td>Vergi uygulansın mı</td><td>char (1)</td></tr>
+<tr><td><code>confirmed</code></td><td>Onaylandı mı</td><td>char (1)</td></tr>
+<tr><td><code>ShowJDT</code></td><td>Muhasebe fişleri gösterilsin mi</td><td>char (1)</td></tr>
+<tr><td><code>BankCode</code></td><td>Ödeme yapılacak banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BankAcct</code></td><td>Havalenin banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DataSource</code></td><td>Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi)</td><td>char (1)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>VatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatSum</code></td><td>KDV tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFC</code></td><td>KDV tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumSy</code></td><td>KDV tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Dcount</code></td><td>İndirim (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DcntSum</code></td><td>İndirim tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DcntSumFC</code></td><td>İndirim tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DcntSumSy</code></td><td>İndirim tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SpltCredLn</code></td><td>Satıcı alacak satırı bölünsün mü</td><td>char (1)</td></tr>
+<tr><td><code>PaymentRef</code></td><td>Ödeme referans numarası</td><td>nvarchar (27)</td></tr>
+<tr><td><code>Submitted</code></td><td>Gönderildi mi</td><td>char (1)</td></tr>
+<tr><td><code>Status</code></td><td>Durum</td><td>char (1)</td></tr>
+<tr><td><code>PayMth</code></td><td>Ödeme yöntemi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BankCountr</code></td><td>Bankanın ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>FreightSum</code></td><td>Ek masraf tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FreigtFC</code></td><td>Ek masraf tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FreigtSC</code></td><td>Ek masraf tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeAcc</code></td><td>Senet hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BoeNum</code></td><td>Senet numarası</td><td>int</td></tr>
+<tr><td><code>BoeSumFc</code></td><td>Senet tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeSumSc</code></td><td>Senet tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeAgent</code></td><td>Senet aracısı</td><td>nvarchar (32)</td></tr>
+<tr><td><code>BoeStatus</code></td><td>Senet durumu (G: Oluşturuldu, S: Gönderildi, D: Yatırıldı, P: Ödendi, C: İptal, L: Kapalı, F: Başarısız, V: Satıcıya verildi)</td><td>char (1)</td></tr>
+<tr><td><code>WtCode</code></td><td>Stopaj kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>WtSum</code></td><td>Stopaj tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtSumFrgn</code></td><td>Stopaj tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtSumSys</code></td><td>Stopaj tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtAccount</code></td><td>Stopaj hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WtBaseAmnt</code></td><td>Stopaja giren matrah</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Proforma</code></td><td>Proforma mı</td><td>char (1)</td></tr>
+<tr><td><code>BoeAbs</code></td><td>Senedin iç numarası</td><td>int</td></tr>
+<tr><td><code>BpAct</code></td><td>Muhatabın kontrol hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BcgSum</code></td><td>Banka masrafı tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BcgSumFC</code></td><td>Banka masrafı tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BcgSumSy</code></td><td>Banka masrafı tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PIndicator</code></td><td>Dönem göstergesi</td><td>nvarchar (10)</td></tr>
+<tr><td><code>PaPriority</code></td><td>Ödeme önceliği</td><td>char (1)</td></tr>
+<tr><td><code>PayToCode</code></td><td>Ödeme adresi kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>IsPaytoBnk</code></td><td>Bankaya mı ödenecek</td><td>char (1)</td></tr>
+<tr><td><code>PBnkCnt</code></td><td>Ödeme yapılan bankanın ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>PBnkCode</code></td><td>Ödeme yapılan banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>PBnkAccnt</code></td><td>Ödeme yapılan banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PBnkBranch</code></td><td>Ödeme yapılan banka şubesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>WizDunBlck</code></td><td>Sihirbazda ihtar blokajı</td><td>char (1)</td></tr>
+<tr><td><code>WtBaseSum</code></td><td>Stopaj matrahı toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtBaseSumF</code></td><td>Stopaj matrahı toplamı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtBaseSumS</code></td><td>Stopaj matrahı toplamı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UndOvDiff</code></td><td>Eksik veya fazla ödeme farkı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UndOvDiffS</code></td><td>Eksik veya fazla ödeme farkı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BankActKey</code></td><td>Banka hesabının iç numarası</td><td>int</td></tr>
+<tr><td><code>VersionNum</code></td><td>Kaydı oluşturan program sürümü</td><td>nvarchar (11)</td></tr>
+<tr><td><code>VatDate</code></td><td>KDV tarihi</td><td>datetime</td></tr>
+<tr><td><code>TransCode</code></td><td>İşlem kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>PaymType</code></td><td>Ödeme türü</td><td>char (1)</td></tr>
+<tr><td><code>TfrRealAmt</code></td><td>Havalenin gerçek tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CancelDate</code></td><td>İptal tarihi</td><td>datetime</td></tr>
+<tr><td><code>OpenBalFc</code></td><td>Açık tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenBalSc</code></td><td>Açık tutar (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BcgTaxSum</code></td><td>Banka masrafının vergisi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BcgTaxSumF</code></td><td>Banka masrafının vergisi (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BcgTaxSumS</code></td><td>Banka masrafının vergisi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TpwID</code></td><td>Vergi ödeme sihirbazı numarası</td><td>int</td></tr>
+<tr><td><code>ChallanNo</code></td><td>Vergi ödeme makbuzu numarası (Hindistan)</td><td>nvarchar (32)</td></tr>
+<tr><td><code>ChallanBak</code></td><td>Vergi ödeme makbuzunun bankası (Hindistan)</td><td>nvarchar (60)</td></tr>
+<tr><td><code>ChallanDat</code></td><td>Vergi ödeme makbuzunun tarihi (Hindistan)</td><td>datetime</td></tr>
+<tr><td><code>WddStatus</code></td><td>Onay süreci durumu (-: Onaysız, W: Bekliyor, Y: Onaylandı, N: Reddedildi, P: Belge oluşturuldu, A: Onaylayan oluşturdu, C: İptal)</td><td>char (1)</td></tr>
+<tr><td><code>BcgVatGrp</code></td><td>Banka masrafının KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>BcgVatPcnt</code></td><td>Banka masrafının KDV oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SeqCode</code></td><td>Mali sıra kodu (Brezilya)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Mali seri numarası (Brezilya)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Mali seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Mali alt seri metni (Brezilya)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BSRCode</code></td><td>Banka şube kodu BSR (Hindistan)</td><td>nvarchar (25)</td></tr>
+<tr><td><code>LocCode</code></td><td>Yer kodu</td><td>int</td></tr>
+<tr><td><code>WTOnhldPst</code></td><td>Bekletilen stopaj kaydedildi mi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UserSign2</code></td><td>Kaydı son değiştiren kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>BuildDesc</code></td><td>Kaydı oluşturan program derlemesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ResidenNum</code></td><td>Mukim numarası</td><td>char (1)</td></tr>
+<tr><td><code>OperatCode</code></td><td>İşlem kodu</td><td>char (1)</td></tr>
+<tr><td><code>UndOvDiffF</code></td><td>Eksik veya fazla ödeme farkı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MIEntry</code></td><td>Ödemenin girdiği aylık fatura</td><td>int</td></tr>
+<tr><td><code>FreeText1</code></td><td>Serbest metin 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FreeText2</code></td><td>Serbest metin 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FreeText3</code></td><td>Serbest metin 3</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ShowDocNo</code></td><td>Belge numarası gösterilsin mi</td><td>char (1)</td></tr>
+<tr><td><code>TDSInterst</code></td><td>Stopaj faizi (Hindistan)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TDSCharges</code></td><td>Stopajın diğer masrafları (Hindistan)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CUP</code></td><td>Proje tekil kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>İhale sözleşme kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>MIType</code></td><td>Ödemenin girdiği aylık faturanın türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SupplCode</code></td><td>Ek kod</td><td>nvarchar (254)</td></tr>
+<tr><td><code>BPLName</code></td><td>Şube adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Şubenin vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>BPLCentPmt</code></td><td>Ödeme merkezî şubeden mi</td><td>char (1)</td></tr>
+<tr><td><code>DraftKey</code></td><td>Ödeme taslağının iç numarası</td><td>int</td></tr>
+<tr><td><code>TDSFee</code></td><td>Stopaj ücreti (Hindistan)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MinHeadCL</code></td><td>Vergi ödeme makbuzu alt başlığı (Hindistan)</td><td>int</td></tr>
+<tr><td><code>SEPADate</code></td><td>İstenen SEPA ödeme tarihi</td><td>datetime</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>int</td></tr>
+<tr><td><code>AgrNo</code></td><td>Çerçeve anlaşma numarası</td><td>int</td></tr>
+<tr><td><code>CreateTS</code></td><td>Oluşturulma saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Son değişiklik saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>TDSType</code></td><td>Stopaj türü (Hindistan)</td><td>char (1)</td></tr>
+<tr><td><code>DrNo</code></td><td>Dr. numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>PmntWTCert</code></td><td>Yalnızca stopaj belgesiyle mi ödendi</td><td>char (1)</td></tr>
+<tr><td><code>EnPBnkAcct</code></td><td>Ödeme yapılan banka hesabının şifreli hâli</td><td>ntext</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Şifreleme başlangıç değeri (teknik)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DPPStatus</code></td><td>Kişisel veri koruma durumu (N: Yok, D: Silindi)</td><td>char (1)</td></tr>
+<tr><td><code>PriceMode</code></td><td>Fiyat türü (net veya brüt)</td><td>char</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Ek dosyaların kayıt numarası</td><td>int</td></tr>
+<tr><td><code>Attachment</code></td><td>Ek dosya yolu</td><td>ntext</td></tr>
+<tr><td><code>EnblDpmTax</code></td><td>Avans vergisi etkin mi</td><td>char</td></tr>
+<tr><td><code>SignMsg</code></td><td>Dijital imza girdi metni</td><td>ntext</td></tr>
+<tr><td><code>SignDigest</code></td><td>Dijital imza özeti</td><td>ntext</td></tr>
+<tr><td><code>CertifNum</code></td><td>İmza sertifikası numarası</td><td>nvarchar</td></tr>
+<tr><td><code>KeyVersion</code></td><td>İmza anahtarının sürümü</td><td>int</td></tr>
+<tr><td><code>QRCodeSPGn</code></td><td>Ödeme karekodunun metni</td><td>ntext</td></tr>
+<tr><td><code>DataVers</code></td><td>Veri sürümü (teknik)</td><td>int</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -71,9 +225,13 @@
 <tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
 <tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="VPM1.html"><code>VPM1</code></a>, <a href="VPM2.html"><code>VPM2</code></a>, <a href="VPM3.html"><code>VPM3</code></a>, <a href="VPM4.html"><code>VPM4</code></a>, <a href="VPM6.html"><code>VPM6</code></a>, <a href="OCHO.html"><code>OCHO</code></a></p>
+<p><a href="VPM1.html"><code>VPM1</code></a>, <a href="VPM2.html"><code>VPM2</code></a>, <a href="VPM3.html"><code>VPM3</code></a>, <a href="VPM4.html"><code>VPM4</code></a>, <a href="VPM6.html"><code>VPM6</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="VPM7.html"><code>VPM7</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#ovpm">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRD1 tablosu: Muhatabın fatura ve teslimat adresleri | SAP Business One</title>
-<meta name="description" content="SAP Business One CRD1 tablosu: Muhatabın fatura ve teslimat adresleri. 20 alanın Türkçe açıklaması ve tipi: CardCode, Address, AdresType, LineNum, Street, StreetNo.">
+<meta name="description" content="SAP Business One CRD1 tablosu: Muhatabın fatura ve teslimat adresleri. 36 alanın Türkçe açıklaması ve tipi: CardCode, Address, AdresType, LineNum, Street, StreetNo.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CRD1.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -39,14 +39,31 @@
 <tr><td><code>TaxCode</code></td><td>Vergi kodu (vergi kodlu yerelleştirmelerde)</td><td>nvarchar (8)</td></tr>
 <tr><td><code>AltCrdName</code></td><td>Adresteki farklı unvan</td><td>nvarchar (100)</td></tr>
 <tr><td><code>GlblLocNum</code></td><td>Küresel yer numarası (GLN)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>AddrType</code></td><td>Adres türü (cadde, bulvar gibi)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AltTaxId</code></td><td>Diğer vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Ntnlty</code></td><td>Uyruk</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DIOTNat</code></td><td>DIOT uyruğu (Meksika)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>GSTRegnNo</code></td><td>Mal ve hizmet vergisi numarası (Hindistan)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GSTType</code></td><td>Mal ve hizmet vergisi kayıt türü (Hindistan)</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Oluşturulma saati (SSDDSN biçiminde sayı)</td><td>int</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Şifreleme başlangıç değeri (teknik)</td><td>nvarchar</td></tr>
+<tr><td><code>VatResDate</code></td><td>KDV muafiyet kararının tarihi</td><td>datetime</td></tr>
+<tr><td><code>VatResCode</code></td><td>KDV muafiyet nedeni kodu</td><td>int</td></tr>
+<tr><td><code>VatResName</code></td><td>KDV muafiyetini veren kurum</td><td>nvarchar</td></tr>
+<tr><td><code>VatResAddr</code></td><td>KDV muafiyetini veren kurumun adresi</td><td>nvarchar</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
 <tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="CRD7.html"><code>CRD7</code></a></p>
+<p><a href="CRD7.html"><code>CRD7</code></a>, <a href="ACR1.html"><code>ACR1</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/02-is-ortaklari.md#crd1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

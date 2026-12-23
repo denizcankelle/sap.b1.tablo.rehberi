@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRA1 tablosu: Zamanlanmış raporun parametreleri | SAP Business One</title>
+<meta name="description" content="SAP Business One SRA1 tablosu: Zamanlanmış raporun parametreleri. 6 alanın Türkçe açıklaması ve tipi: ActionCode, ParamCode, KeyString, ValString, ValNumber, ValMoney.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/SRA1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "SRA1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/SRA1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m18">Rapor, Sorgu ve Entegrasyon</a></nav>
+<h1><code>SRA1</code> tablosu</h1>
+<p>Zamanlanmış raporun parametreleri. SAP Business One veritabanında, Rapor, Sorgu ve Entegrasyon modülünde yer alır.</p>
+<p>Birincil anahtar: <code>ActionCode, ParamCode *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ActionCode</code></td><td>Zamanlama kodu</td><td>int</td></tr>
+<tr><td><code>ParamCode</code></td><td>Parametre kodu</td><td>int</td></tr>
+<tr><td><code>KeyString</code></td><td>Parametre anahtarı</td><td>nvarchar (32)</td></tr>
+<tr><td><code>ValString</code></td><td>Değer (metin)</td><td>ntext</td></tr>
+<tr><td><code>ValNumber</code></td><td>Değer (sayı)</td><td>int</td></tr>
+<tr><td><code>ValMoney</code></td><td>Değer (tutar)</td><td>numeric (19,6)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ActionCode</code></td><td><a href="OSRA.html"><code>OSRA</code></a></td><td>ActionCode = ActionCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/19-rapor-entegrasyon.md#sra1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

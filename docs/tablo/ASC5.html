@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASC5 tablosu: SCL5 geçmişi: servis çağrısına bağlı aktiviteler | SAP Business One</title>
+<meta name="description" content="SAP Business One ASC5 tablosu: SCL5 geçmişi: servis çağrısına bağlı aktiviteler. 7 alanın Türkçe açıklaması ve tipi: SrvcCallId, Line, LogInstanc, ClgID, UserSign, UserSign2.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ASC5.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ASC5", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ASC5.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m19">Geçmiş (Değişiklik Kayıtları)</a></nav>
+<h1><code>ASC5</code> tablosu</h1>
+<p>SCL5 geçmişi: servis çağrısına bağlı aktiviteler. SAP Business One veritabanında, Geçmiş (Değişiklik Kayıtları) modülünde yer alır.</p>
+<p class="not">Kayıt değişince eski hâli buraya yazılır. Alanları <code>SCL5</code> ile aynıdır, burada başlıcaları yazıldı.</p>
+<p>Birincil anahtar: <code>SrvcCallId, Line, LogInstanc *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>SrvcCallId</code></td><td>Çağrının iç numarası</td><td>int</td></tr>
+<tr><td><code>Line</code></td><td>Satır numarası</td><td>smallint</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Değişiklik sırası; her kayıt değişikliğinde artar</td><td>int</td></tr>
+<tr><td><code>ClgID</code></td><td>Aktivite numarası</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Değişikliği yapan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>SrvcCallId</code></td><td><a href="SCL5.html"><code>SCL5</code></a></td><td>SrvcCallId = SrvcCallId</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/20-gecmis.md#asc5">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWTD tablosu: Stopaj tanımları (tarihli oran yapısı) | SAP Business One</title>
+<meta name="description" content="SAP Business One OWTD tablosu: Stopaj tanımları (tarihli oran yapısı). 12 alanın Türkçe açıklaması ve tipi: AbsEntry, WTCode, WTName, Rate, EffecDate, Category.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWTD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OWTD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWTD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m10">Vergi, Stopaj ve İhtar</a></nav>
+<h1><code>OWTD</code> tablosu</h1>
+<p>Stopaj tanımları (tarihli oran yapısı). SAP Business One veritabanında, Vergi, Stopaj ve İhtar modülünde yer alır.</p>
+<p class="not">Bazı yerelleştirmelerde <code>OWHT</code> yerine kullanılır.</p>
+<p>Birincil anahtar: <code>AbsEntry *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>İç numara (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>WTCode</code></td><td>Stopaj kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>WTName</code></td><td>Stopaj adı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Rate</code></td><td>Oran (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EffecDate</code></td><td>Geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>Category</code></td><td>Uygulanma zamanı (I: Fatura, P: Ödeme)</td><td>char (1)</td></tr>
+<tr><td><code>BaseType</code></td><td>Matrah türü (N: Net, V: KDV, G: Brüt)</td><td>char (1)</td></tr>
+<tr><td><code>BaseMin</code></td><td>En düşük matrah</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PrctBsAmnt</code></td><td>Matrahın vergiye giren yüzdesi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OffclCode</code></td><td>Resmî kod</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Account</code></td><td>Stopaj hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Inactive</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>WTCode</code></td><td><a href="OWHT.html"><code>OWHT</code></a></td><td>WTCode = WTCode</td></tr>
+<tr><td><code>Account</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>Account = AcctCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="WTD1.html"><code>WTD1</code></a>, <a href="AWTD.html"><code>AWTD</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/11-vergi.md#owtd">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

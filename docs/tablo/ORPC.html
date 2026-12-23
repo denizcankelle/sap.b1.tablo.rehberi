@@ -15,6 +15,7 @@
 <nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m3">Satın Alma</a></nav>
 <h1><code>ORPC</code> tablosu</h1>
 <p>Satıcı alacak dekontu başlıkları. SAP Business One veritabanında, Satın Alma modülünde yer alır.</p>
+<p class="not">Bütün alanların listesi <code>OINV</code> tablosundadır; belge başlıklarının yapısı aynıdır.</p>
 <p>Birincil anahtar: <code>DocEntry</code></p>
 <h2>Alanlar</h2>
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
@@ -33,9 +34,9 @@
 <tr><td><code>DocDueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
 <tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
 <tr><td><code>CardCode</code></td><td>Satıcı kodu</td><td>nvarchar (15)</td></tr>
-<tr><td><code>CardName</code></td><td>Satıcı adı (belge anındaki)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardName</code></td><td>Satıcı adı (belge anındaki)</td><td>nvarchar (200)</td></tr>
 <tr><td><code>LicTradNum</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
-<tr><td><code>NumAtCard</code></td><td>Satıcı referans numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Satıcı referans numarası</td><td>nvarchar (200)</td></tr>
 <tr><td><code>CntctCode</code></td><td>İlgili kişinin iç numarası</td><td>int</td></tr>
 <tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>int</td></tr>
 <tr><td><code>SlpCode</code></td><td>Satın alma sorumlusu kodu</td><td>int</td></tr>
@@ -75,7 +76,7 @@
 <tr><td><code>DpmPrcnt</code></td><td>Avans oranı (%)</td><td>numeric (19,6)</td></tr>
 <tr><td><code>DpmAppl</code></td><td>Belgeye uygulanan avans tutarı</td><td>numeric (19,6)</td></tr>
 <tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
-<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (254)</td></tr>
 <tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (11)</td></tr>
 <tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (11)</td></tr>
 <tr><td><code>TransId</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
@@ -137,7 +138,7 @@
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC2.html"><code>RPC2</code></a>, <a href="RPC3.html"><code>RPC3</code></a>, <a href="RPC4.html"><code>RPC4</code></a>, <a href="RPC5.html"><code>RPC5</code></a>, <a href="RPC6.html"><code>RPC6</code></a>, <a href="RPC7.html"><code>RPC7</code></a>, <a href="RPC8.html"><code>RPC8</code></a>, <a href="RPC9.html"><code>RPC9</code></a>, <a href="RPC10.html"><code>RPC10</code></a>, <a href="RPC11.html"><code>RPC11</code></a>, <a href="RPC12.html"><code>RPC12</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="RPC21.html"><code>RPC21</code></a></p>
+<p><a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC2.html"><code>RPC2</code></a>, <a href="RPC3.html"><code>RPC3</code></a>, <a href="RPC4.html"><code>RPC4</code></a>, <a href="RPC5.html"><code>RPC5</code></a>, <a href="RPC6.html"><code>RPC6</code></a>, <a href="RPC7.html"><code>RPC7</code></a>, <a href="RPC8.html"><code>RPC8</code></a>, <a href="RPC9.html"><code>RPC9</code></a>, <a href="RPC10.html"><code>RPC10</code></a>, <a href="RPC11.html"><code>RPC11</code></a>, <a href="RPC12.html"><code>RPC12</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="RPC21.html"><code>RPC21</code></a>, <a href="RPC13.html"><code>RPC13</code></a>, <a href="RPC15.html"><code>RPC15</code></a>, <a href="RPC25.html"><code>RPC25</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/04-satin-alma.md#orpc">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

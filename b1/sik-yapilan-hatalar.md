@@ -86,3 +86,17 @@ Alan adlarının büyük ve küçük harfleri tabloya göre değişir: `OITM.Ite
 ## 11. Büyük tabloları süzmeden okumak
 
 `JDT1`, `OINM` ve `INV1` milyonlarca satıra çıkabilir. Tarih koşulunu her zaman yazın. SQL Server'da yoğun saatlerde rapor çekiyorsanız kilitlenmeleri azaltmak için sistem yöneticinizle okuma yöntemini konuşun.
+
+## 12. Geçmiş tablosunu ana tablo sanmak
+
+`ACRD`, `AITM` ve `ADOC` gibi `A` ile başlayan tablolar kaydın eski hâllerini tutar; her değişiklik yeni bir satırdır. Bunları rapora doğrudan katarsanız aynı kart veya belge birkaç kez sayılır. Birleştirirken `LogInstanc` alanını da kullanın.
+
+`ADOC` bütün belge türlerini bir arada tutar. `DocEntry` tek başına yetmez, `ObjType` koşulunu da yazın:
+
+```sql
+SELECT * FROM ADOC WHERE ObjType = '13' AND DocEntry = 1250 ORDER BY LogInstanc
+```
+
+## 13. Taslak, şablon ve kopya tabloları karıştırmak
+
+`ODRF` belge, `OPDF` ödeme, `OICD` sayım, `OIPD` sayım farkı taslağıdır. Hiçbiri stoku veya bakiyeyi değiştirmez. Adında `SITM`, `UITM` gibi başka bir ön ek bulunan tablolar programın hesaplama sırasında kullandığı kopyalardır; raporda kullanmayın, bu yüzden rehbere de alınmadılar.

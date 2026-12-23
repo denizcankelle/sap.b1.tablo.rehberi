@@ -1,6 +1,6 @@
 # Belge Taslakları Modülü
 
-[← Ana sayfa](../README.md) · 15 tablo
+[← Ana sayfa](../README.md) · 16 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -19,6 +19,7 @@
 | [`DRF12`](#drf12) | Belge taslağı: vergi eki ve parçalı adres bilgileri | 26 |
 | [`DRF19`](#drf19) | Belge taslağı: satırların raf yeri dağılımı | 12 |
 | [`DRF21`](#drf21) | Belge taslağı: ilişkili belge referansları | 10 |
+| [`DRF16`](#drf16) | Belge taslağı: taslakta seçilen seri ve parti numaraları | 8 |
 
 ## ODRF
 
@@ -47,9 +48,9 @@ Belge taslaklarının başlıkları (bütün belge türleri)
 | `DocDueDate` | datetime |  | Vade tarihi |
 | `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
 | `CardCode` | nvarchar | 15 | Muhatap kodu |
-| `CardName` | nvarchar | 100 | Muhatap adı (belge anındaki) |
+| `CardName` | nvarchar | 200 | Muhatap adı (belge anındaki) |
 | `LicTradNum` | nvarchar | 32 | Vergi numarası |
-| `NumAtCard` | nvarchar | 100 | Muhatap referans numarası |
+| `NumAtCard` | nvarchar | 200 | Muhatap referans numarası |
 | `CntctCode` | int |  | İlgili kişinin iç numarası |
 | `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
 | `SlpCode` | int |  | Satış elemanı kodu |
@@ -89,7 +90,7 @@ Belge taslaklarının başlıkları (bütün belge türleri)
 | `DpmPrcnt` | numeric | 19,6 | Avans oranı (%) |
 | `DpmAppl` | numeric | 19,6 | Belgeye uygulanan avans tutarı |
 | `Comments` | nvarchar | 254 | Açıklama |
-| `JrnlMemo` | nvarchar | 50 | Muhasebe fişi açıklaması |
+| `JrnlMemo` | nvarchar | 254 | Muhasebe fişi açıklaması |
 | `Ref1` | nvarchar | 11 | Referans 1 |
 | `Ref2` | nvarchar | 11 | Referans 2 |
 | `TransId` | int |  | Muhasebe fişinin iç numarası |
@@ -168,7 +169,7 @@ Belge taslağı: kalem ve hizmet satırları
 | `VisOrder` | int |  | Satırın ekrandaki sırası |
 | `LineStatus` | char | 1 | Satır durumu (O: Açık, C: Kapalı) |
 | `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
-| `Dscription` | nvarchar | 100 | Kalem veya hizmet açıklaması |
+| `Dscription` | nvarchar | 200 | Kalem veya hizmet açıklaması |
 | `SubCatNum` | nvarchar | 50 | Muhatabın katalog numarası |
 | `CodeBars` | nvarchar | 254 | Barkod |
 | `Quantity` | numeric | 19,6 | Miktar |
@@ -293,7 +294,7 @@ Belge taslağı: ek masrafın satırlara dağılımı
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `Stock` | char | 1 | Stok maliyetine eklensin mi (Y: Evet, N: Hayır) |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -310,7 +311,7 @@ Belge taslağı: ek masrafın satırlara dağılımı
 
 Belge taslağı: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 
-**Birincil anahtar:** `DocEntry`, `LineNum` *
+**Birincil anahtar:** `DocEntry`, `LineNum`
 
 **Alanlar**
 
@@ -338,7 +339,7 @@ Belge taslağı: belge düzeyindeki ek masraflar (nakliye, sigorta gibi)
 | `PaidToDate` | numeric | 19,6 | Kapatılan masraf tutarı |
 | `OcrCode` | nvarchar | 8 | 1. boyutun dağıtım kuralı (masraf merkezi) |
 | `Project` | nvarchar | 20 | Proje kodu |
-| `Status` | char | 1 | Masraf satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Masraf satırının durumu |
 
 **İlişkiler**
 
@@ -405,12 +406,12 @@ Belge taslağı: stopaj satırları
 | `WTAmntFC` | numeric | 19,6 | Stopaj tutarı (döviz) |
 | `WTAmntSC` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
 | `ApplAmnt` | numeric | 19,6 | Uygulanan stopaj tutarı |
-| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) * |
+| `Category` | char | 1 | Stopajın uygulanma zamanı (I: Fatura, P: Ödeme) |
 | `Account` | nvarchar | 15 | Stopaj hesabı |
 | `BaseType` | char | 1 | Kaynak belgenin nesne türü; kaynak yoksa -1 |
 | `BaseAbsEnt` | int |  | Kaynak belgenin iç numarası |
 | `BaseLine` | int |  | Kaynak belgenin satır numarası |
-| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) * |
+| `Status` | char | 1 | Stopaj satırının durumu (O: Açık, C: Kapalı) |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
 **İlişkiler**
@@ -462,7 +463,7 @@ Belge taslağı: taksitler
 
 Belge taslağı: sevkiyat paketleri
 
-**Birincil anahtar:** `DocEntry`, `PackageNum` *
+**Birincil anahtar:** `DocEntry`, `PackageNum`
 
 **Alanlar**
 
@@ -558,7 +559,7 @@ Belge taslağı: metin ve ara toplam satırları
 | `LineSeq` | int |  | Özel satırın sırası |
 | `AftLineNum` | int |  | Hangi kalem satırından sonra geldiği |
 | `OrderNum` | int |  | Aynı yerdeki özel satırların sırası |
-| `LineType` | char | 1 | Satır türü (T: Metin, S: Ara toplam) * |
+| `LineType` | char | 1 | Satır türü (metin veya ara toplam) |
 | `LineText` | ntext |  | Satır metni |
 | `ObjType` | nvarchar | 20 | Nesne türü kodu |
 
@@ -655,6 +656,8 @@ Belge taslağı: satırların raf yeri dağılımı
 
 > Yalnızca raf yönetimi açık depolarda dolar.
 
+**Birincil anahtar:** `DocEntry`, `BinAllocSe`
+
 **Alanlar**
 
 | Alan | Tip | Uzunluk | Açıklama |
@@ -707,3 +710,30 @@ Belge taslağı: ilişkili belge referansları
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `DocEntry` | [`ODRF`](#odrf) | `DocEntry` = `DocEntry` |
+
+## DRF16
+
+Belge taslağı: taslakta seçilen seri ve parti numaraları
+
+**Birincil anahtar:** `AbsEntry`, `LineNum`, `SnBIndex` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Taslağın iç numarası |
+| `LineNum` | int |  | Satır numarası |
+| `SnBIndex` | int |  | Seri/parti satırının sırası |
+| `ItemCode` | nvarchar | 50 | Kalem (stok) kodu |
+| `WhsCode` | nvarchar | 8 | Depo kodu |
+| `ObjId` | int |  | İzleme türü (10000044: Parti, 10000045: Seri) |
+| `ObjAbs` | int |  | Seri veya parti kartının iç numarası |
+| `Quantity` | numeric | 19,6 | Miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`ODRF`](#odrf) | `AbsEntry` = `DocEntry` |
+| `ItemCode` | [`OITM`](05-stok.md#oitm) | `ItemCode` = `ItemCode` |
+| `WhsCode` | [`OWHS`](05-stok.md#owhs) | `WhsCode` = `WhsCode` |

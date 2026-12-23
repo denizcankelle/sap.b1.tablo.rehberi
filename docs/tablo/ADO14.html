@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADO14 tablosu: Belge geçmişi: montaj reçetesi bileşenleri | SAP Business One</title>
+<meta name="description" content="SAP Business One ADO14 tablosu: Belge geçmişi: montaj reçetesi bileşenleri. 11 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, ChildNum, ObjectType, LogInstanc, ItemCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ADO14.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ADO14", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ADO14.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m19">Geçmiş (Değişiklik Kayıtları)</a></nav>
+<h1><code>ADO14</code> tablosu</h1>
+<p>Belge geçmişi: montaj reçetesi bileşenleri. SAP Business One veritabanında, Geçmiş (Değişiklik Kayıtları) modülünde yer alır.</p>
+<p class="not">Bütün belge türleri bu tablodadır; türü <code>ObjectType</code> ile ayırın. Alanları <code>INV14</code> ile aynıdır.</p>
+<p>Birincil anahtar: <code>DocEntry, LineNum, ChildNum, ObjectType, LogInstanc *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>ChildNum</code></td><td>Bileşenin sırası</td><td>int</td></tr>
+<tr><td><code>ObjectType</code></td><td>Belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Değişiklik sırası; her kayıt değişikliğinde artar</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Quantity</code></td><td>Bir ana kalem için miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalQty</code></td><td>Toplam miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenQty</code></td><td>Açık miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseChildN</code></td><td>Kaynak belgedeki bileşenin sırası</td><td>int</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/20-gecmis.md#ado14">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

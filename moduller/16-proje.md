@@ -1,6 +1,6 @@
 # Proje Yönetimi Modülü
 
-[← Ana sayfa](../README.md) · 15 tablo
+[← Ana sayfa](../README.md) · 26 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -19,6 +19,17 @@
 | [`PMC2`](#pmc2) | Aşama tanımları | 3 |
 | [`PMC5`](#pmc5) | Zaman çizelgesi aktivite türleri | 5 |
 | [`PMC6`](#pmc6) | Görev tanımları | 2 |
+| [`PMG2`](#pmg2) | Proje aşamalarının açık konuları | 12 |
+| [`PMG3`](#pmg3) | Proje aşamalarının ek dosyaları | 6 |
+| [`PHA3`](#pha3) | Alt proje aşamalarının ek dosyaları | 6 |
+| [`PMG5`](#pmg5) | Proje aşamalarında çalışan kişiler | 3 |
+| [`PHA5`](#pha5) | Alt proje aşamalarında çalışan kişiler | 3 |
+| [`PMG6`](#pmg6) | Proje aşamalarının aktiviteleri | 6 |
+| [`PHA6`](#pha6) | Alt proje aşamalarının aktiviteleri | 6 |
+| [`PMG7`](#pmg7) | Proje aşamalarının üretim emirleri | 7 |
+| [`PHA7`](#pha7) | Alt proje aşamalarının üretim emirleri | 7 |
+| [`PMC3`](#pmc3) | Açık konu alanı tanımları | 2 |
+| [`PMC4`](#pmc4) | Açık konu önceliği tanımları | 2 |
 
 ## OPMG
 
@@ -467,3 +478,242 @@ Görev tanımları
 |---|---|---|---|
 | `TaskID` | int |  | Görev numarası |
 | `Name` | nvarchar | 100 | Görev adı |
+
+## PMG2
+
+Proje aşamalarının açık konuları
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `AREA` | int |  | Konu alanı |
+| `PRIORITY` | int |  | Öncelik |
+| `REMARKS` | ntext |  | Açıklama |
+| `CLOSED` | char | 1 | Kapandı mı |
+| `SOLUTION` | nvarchar | 254 | Çözüm |
+| `RESPNSIBLE` | int |  | Sorumlu |
+| `ENTERED` | int |  | Kaydeden |
+| `DATE` | datetime |  | Kayıt tarihi |
+| `EFFORT` | numeric | 19,6 | Emek maliyeti |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPMG`](#opmg) | `AbsEntry` = `AbsEntry` |
+
+## PMG3
+
+Proje aşamalarının ek dosyaları
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `PATH` | ntext |  | Dosya klasörü |
+| `FILE` | nvarchar | 100 | Dosya adı |
+| `DATE` | datetime |  | Eklenme tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPMG`](#opmg) | `AbsEntry` = `AbsEntry` |
+
+## PHA3
+
+Alt proje aşamalarının ek dosyaları
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Alt projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `PATH` | ntext |  | Dosya klasörü |
+| `FILE` | nvarchar | 100 | Dosya adı |
+| `DATE` | datetime |  | Eklenme tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPHA`](#opha) | `AbsEntry` = `AbsEntry` |
+
+## PMG5
+
+Proje aşamalarında çalışan kişiler
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPMG`](#opmg) | `AbsEntry` = `AbsEntry` |
+
+## PHA5
+
+Alt proje aşamalarında çalışan kişiler
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Alt projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPHA`](#opha) | `AbsEntry` = `AbsEntry` |
+
+## PMG6
+
+Proje aşamalarının aktiviteleri
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `ACTIVITYID` | int |  | Aktivite numarası |
+| `Chargeable` | char | 1 | Faturalanabilir mi |
+| `Charged` | numeric | 19,6 | Faturalandı mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPMG`](#opmg) | `AbsEntry` = `AbsEntry` |
+| `ACTIVITYID` | [`OCLG`](14-crm.md#oclg) | `ACTIVITYID` = `ClgCode` |
+
+## PHA6
+
+Alt proje aşamalarının aktiviteleri
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Alt projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `ACTIVITYID` | int |  | Aktivite numarası |
+| `Chargeable` | char | 1 | Faturalanabilir mi |
+| `Charged` | numeric | 19,6 | Faturalandı mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPHA`](#opha) | `AbsEntry` = `AbsEntry` |
+| `ACTIVITYID` | [`OCLG`](14-crm.md#oclg) | `ACTIVITYID` = `ClgCode` |
+
+## PMG7
+
+Proje aşamalarının üretim emirleri
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `DocEntry` | int |  | Üretim emrinin iç numarası |
+| `DOCNUM` | int |  | Üretim emrinin numarası |
+| `Chargeable` | char | 1 | Faturalanabilir mi |
+| `Charged` | numeric | 19,6 | Faturalandı mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPMG`](#opmg) | `AbsEntry` = `AbsEntry` |
+| `DocEntry` | [`OWOR`](09-uretim.md#owor) | `DocEntry` = `DocEntry` |
+
+## PHA7
+
+Alt proje aşamalarının üretim emirleri
+
+**Birincil anahtar:** `AbsEntry`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Alt projenin iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `StageID` | int |  | Aşama numarası |
+| `DocEntry` | int |  | Üretim emrinin iç numarası |
+| `DOCNUM` | int |  | Üretim emrinin numarası |
+| `Chargeable` | char | 1 | Faturalanabilir mi |
+| `Charged` | numeric | 19,6 | Faturalandı mı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPHA`](#opha) | `AbsEntry` = `AbsEntry` |
+| `DocEntry` | [`OWOR`](09-uretim.md#owor) | `DocEntry` = `DocEntry` |
+
+## PMC3
+
+Açık konu alanı tanımları
+
+**Birincil anahtar:** `AreaID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AreaID` | int |  | Alan numarası |
+| `Name` | nvarchar | 100 | Alan adı |
+
+## PMC4
+
+Açık konu önceliği tanımları
+
+**Birincil anahtar:** `PriorityID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `PriorityID` | int |  | Öncelik numarası |
+| `Name` | nvarchar | 100 | Öncelik adı |

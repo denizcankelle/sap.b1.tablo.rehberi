@@ -1,16 +1,16 @@
 # Banka, Kasa, Çek ve Senet Modülü
 
-[← Ana sayfa](../README.md) · 44 tablo
+[← Ana sayfa](../README.md) · 71 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`ORCT`](#orct) | Tahsilat (gelen ödeme) başlığı | 51 |
+| [`ORCT`](#orct) | Tahsilat (gelen ödeme) başlığı | 193 |
 | [`RCT1`](#rct1) | Tahsilatın çekleri | 17 |
 | [`RCT2`](#rct2) | Tahsilatın kapattığı belgeler | 17 |
 | [`RCT3`](#rct3) | Tahsilatın kredi kartı ödemeleri | 15 |
 | [`RCT4`](#rct4) | Hesaba yapılan tahsilatın satırları | 15 |
 | [`RCT6`](#rct6) | Tahsilatın stopaj satırları | 9 |
-| [`OVPM`](#ovpm) | Ödeme (giden ödeme) başlığı | 39 |
+| [`OVPM`](#ovpm) | Ödeme (giden ödeme) başlığı | 193 |
 | [`VPM1`](#vpm1) | Ödemede verilen çekler | 13 |
 | [`VPM2`](#vpm2) | Ödemenin kapattığı belgeler | 14 |
 | [`VPM3`](#vpm3) | Ödemenin kredi kartı satırları | 9 |
@@ -48,6 +48,33 @@
 | [`PWZ4`](#pwz4) | Ödeme sihirbazının oluşturduğu ödemeler | 10 |
 | [`OPEX`](#opex) | Ödeme dosyasına aktarılan ödemeler | 15 |
 | [`OBTC`](#obtc) | Banka işlem kodları (iç kodlar) | 5 |
+| [`BNK2`](#bnk2) | Ekstre satırı için önerilen eşleşmeler | 15 |
+| [`OMTC`](#omtc) | Ekstre eşleştirme ölçütleri | 7 |
+| [`BTC1`](#btc1) | Banka işlem kodunun hesapları | 6 |
+| [`OBOC`](#oboc) | Bankanın kendi işlem kodlarının grupları | 3 |
+| [`BOC1`](#boc1) | Bankanın işlem kodu ile programdaki kodun eşleşmesi | 5 |
+| [`OSVR`](#osvr) | Kaydedilmiş elle banka mutabakatları | 5 |
+| [`SVR1`](#svr1) | Kaydedilmiş mutabakatın fiş satırları | 3 |
+| [`OCHD`](#ochd) | Ödeme çeki taslakları | 18 |
+| [`CHD1`](#chd1) | Ödeme çeki taslağının satırları | 7 |
+| [`CHO2`](#cho2) | Ödeme çeklerinin yazdırılma geçmişi | 5 |
+| [`BOE1`](#boe1) | Senedin satırları | 7 |
+| [`ODTY`](#odty) | Senet belge türleri | 3 |
+| [`OIST`](#oist) | Senet talimatları | 4 |
+| [`OPTF`](#optf) | Senet portföyleri | 5 |
+| [`OBST`](#obst) | Senet damga vergisi dilimleri | 3 |
+| [`OBCA`](#obca) | Banka masrafının kime ait olduğunu gösteren kodlar | 2 |
+| [`OPWB`](#opwb) | Ödeme sihirbazında kullanılan şirket banka hesapları | 10 |
+| [`PWZ2`](#pwz2) | Ödeme sihirbazında seçilen ödeme yöntemleri | 13 |
+| [`PWZ5`](#pwz5) | Ödeme sihirbazının ödenemeyen belgeleri ve hata nedenleri | 13 |
+| [`PWZ6`](#pwz6) | Ödeme sihirbazının seçim ölçütleri | 11 |
+| [`PWZ7`](#pwz7) | Ödeme sihirbazında seçilen şubeler | 2 |
+| [`PYD1`](#pyd1) | Ödeme koşusunda izin verilen ödeme yöntemleri | 2 |
+| [`PEX1`](#pex1) | Ödeme dosyasına aktarılan belge satırları | 16 |
+| [`PDF3`](#pdf3) | Ödeme taslağının kredi kartı satırları | 12 |
+| [`RCT7`](#rct7) | Tahsilatın kapattığı belgelerdeki vergi payı | 8 |
+| [`VPM7`](#vpm7) | Ödemenin kapattığı belgelerdeki vergi payı | 8 |
+| [`PDF7`](#pdf7) | Ödeme taslağının kapattığı belgelerdeki vergi payı | 8 |
 
 ## ORCT
 
@@ -116,6 +143,148 @@ Tahsilat (gelen ödeme) başlığı
 | `AgrNo` | int |  | Çerçeve anlaşma numarası |
 | `CreateDate` | datetime |  | Oluşturulma tarihi |
 | `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `Handwrtten` | char | 1 | Elle numara verildi mi (Y: Evet, N: Hayır) |
+| `Printed` | char | 1 | Yazdırıldı mı (Y: Evet, N: Hayır) |
+| `DdctPrcnt` | numeric | 19,6 | Stopaj kesintisi oranı (%) |
+| `DdctSum` | numeric | 19,6 | Kesinti toplamı |
+| `DdctSumFC` | numeric | 19,6 | Kesinti toplamı (döviz) |
+| `DiffCurr` | char | 1 | Yerel para biriminde mi girildi |
+| `SysRate` | numeric | 19,6 | Sistem para birimi kuru |
+| `DocTime` | smallint |  | Kayıt saati (SSDD biçiminde sayı) |
+| `ShowAtCard` | char | 1 | Muhatap referansı gösterilsin mi |
+| `SpiltTrans` | char | 1 | Muhasebe fişi bölünsün mü |
+| `CreateTran` | char | 1 | Muhasebe fişi oluşturulsun mu |
+| `Flags` | int |  | Belge işaretleri (teknik) |
+| `DdctSumSy` | numeric | 19,6 | Kesinti toplamı (sistem para birimi) |
+| `CashSumSy` | numeric | 19,6 | Nakit tutarı (sistem para birimi) |
+| `CredSumSy` | numeric | 19,6 | Kredi kartı tutarı (sistem para birimi) |
+| `CheckSumSy` | numeric | 19,6 | Çek tutarı (sistem para birimi) |
+| `TrsfrSumSy` | numeric | 19,6 | Havale tutarı (sistem para birimi) |
+| `NoDocSumSy` | numeric | 19,6 | Belgeye bağlanmayan tutar (sistem para birimi) |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `StornoRate` | numeric | 19,6 | İptal kuru |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+| `ApplyVAT` | char | 1 | Vergi uygulansın mı |
+| `confirmed` | char | 1 | Onaylandı mı |
+| `ShowJDT` | char | 1 | Muhasebe fişleri gösterilsin mi |
+| `BankCode` | nvarchar | 30 | Ödeme yapılacak banka kodu |
+| `BankAcct` | nvarchar | 50 | Havalenin banka hesabı |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `VatGroup` | nvarchar | 8 | KDV grubu |
+| `VatSum` | numeric | 19,6 | KDV tutarı |
+| `VatSumFC` | numeric | 19,6 | KDV tutarı (döviz) |
+| `VatSumSy` | numeric | 19,6 | KDV tutarı (sistem para birimi) |
+| `VatPrcnt` | numeric | 19,6 | KDV oranı (%) |
+| `Dcount` | numeric | 19,6 | İndirim (%) |
+| `DcntSum` | numeric | 19,6 | İndirim tutarı |
+| `DcntSumFC` | numeric | 19,6 | İndirim tutarı (döviz) |
+| `DcntSumSy` | numeric | 19,6 | İndirim tutarı (sistem para birimi) |
+| `SpltCredLn` | char | 1 | Satıcı alacak satırı bölünsün mü |
+| `PaymentRef` | nvarchar | 27 | Ödeme referans numarası |
+| `Submitted` | char | 1 | Gönderildi mi |
+| `Status` | char | 1 | Durum |
+| `PayMth` | nvarchar | 15 | Ödeme yöntemi |
+| `BankCountr` | nvarchar | 3 | Bankanın ülkesi |
+| `FreightSum` | numeric | 19,6 | Ek masraf tutarı |
+| `FreigtFC` | numeric | 19,6 | Ek masraf tutarı (döviz) |
+| `FreigtSC` | numeric | 19,6 | Ek masraf tutarı (sistem para birimi) |
+| `BoeSumFc` | numeric | 19,6 | Senet tutarı (döviz) |
+| `BoeSumSc` | numeric | 19,6 | Senet tutarı (sistem para birimi) |
+| `BoeAgent` | nvarchar | 32 | Senet aracısı |
+| `BoeStatus` | char | 1 | Senet durumu (G: Oluşturuldu, S: Gönderildi, D: Yatırıldı, P: Ödendi, C: İptal, L: Kapalı, F: Başarısız, V: Satıcıya verildi) |
+| `WtCode` | nvarchar | 4 | Stopaj kodu |
+| `WtSum` | numeric | 19,6 | Stopaj tutarı |
+| `WtSumFrgn` | numeric | 19,6 | Stopaj tutarı (döviz) |
+| `WtSumSys` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
+| `WtAccount` | nvarchar | 15 | Stopaj hesabı |
+| `WtBaseAmnt` | numeric | 19,6 | Stopaja giren matrah |
+| `Proforma` | char | 1 | Proforma mı |
+| `BpAct` | nvarchar | 15 | Muhatabın kontrol hesabı |
+| `BcgSum` | numeric | 19,6 | Banka masrafı tutarı |
+| `BcgSumFC` | numeric | 19,6 | Banka masrafı tutarı (döviz) |
+| `BcgSumSy` | numeric | 19,6 | Banka masrafı tutarı (sistem para birimi) |
+| `PIndicator` | nvarchar | 10 | Dönem göstergesi |
+| `PaPriority` | char | 1 | Ödeme önceliği |
+| `PayToCode` | nvarchar | 50 | Ödeme adresi kodu |
+| `IsPaytoBnk` | char | 1 | Bankaya mı ödenecek |
+| `PBnkCnt` | nvarchar | 3 | Ödeme yapılan bankanın ülkesi |
+| `PBnkCode` | nvarchar | 30 | Ödeme yapılan banka kodu |
+| `PBnkAccnt` | nvarchar | 50 | Ödeme yapılan banka hesabı |
+| `PBnkBranch` | nvarchar | 50 | Ödeme yapılan banka şubesi |
+| `WizDunBlck` | char | 1 | Sihirbazda ihtar blokajı |
+| `WtBaseSum` | numeric | 19,6 | Stopaj matrahı toplamı |
+| `WtBaseSumF` | numeric | 19,6 | Stopaj matrahı toplamı (döviz) |
+| `WtBaseSumS` | numeric | 19,6 | Stopaj matrahı toplamı (sistem para birimi) |
+| `UndOvDiff` | numeric | 19,6 | Eksik veya fazla ödeme farkı |
+| `UndOvDiffS` | numeric | 19,6 | Eksik veya fazla ödeme farkı (sistem para birimi) |
+| `BankActKey` | int |  | Banka hesabının iç numarası |
+| `VersionNum` | nvarchar | 11 | Kaydı oluşturan program sürümü |
+| `VatDate` | datetime |  | KDV tarihi |
+| `TransCode` | nvarchar | 4 | İşlem kodu |
+| `PaymType` | char | 1 | Ödeme türü |
+| `TfrRealAmt` | numeric | 19,6 | Havalenin gerçek tutarı |
+| `CancelDate` | datetime |  | İptal tarihi |
+| `OpenBalFc` | numeric | 19,6 | Açık tutar (döviz) |
+| `OpenBalSc` | numeric | 19,6 | Açık tutar (sistem para birimi) |
+| `BcgTaxSum` | numeric | 19,6 | Banka masrafının vergisi |
+| `BcgTaxSumF` | numeric | 19,6 | Banka masrafının vergisi (döviz) |
+| `BcgTaxSumS` | numeric | 19,6 | Banka masrafının vergisi (sistem para birimi) |
+| `TpwID` | int |  | Vergi ödeme sihirbazı numarası |
+| `ChallanNo` | nvarchar | 32 | Vergi ödeme makbuzu numarası (Hindistan) |
+| `ChallanBak` | nvarchar | 60 | Vergi ödeme makbuzunun bankası (Hindistan) |
+| `ChallanDat` | datetime |  | Vergi ödeme makbuzunun tarihi (Hindistan) |
+| `WddStatus` | char | 1 | Onay süreci durumu (-: Onaysız, W: Bekliyor, Y: Onaylandı, N: Reddedildi, P: Belge oluşturuldu, A: Onaylayan oluşturdu, C: İptal) |
+| `BcgVatGrp` | nvarchar | 8 | Banka masrafının KDV grubu |
+| `BcgVatPcnt` | numeric | 19,6 | Banka masrafının KDV oranı (%) |
+| `SeqCode` | smallint |  | Mali sıra kodu (Brezilya) |
+| `Serial` | int |  | Mali seri numarası (Brezilya) |
+| `SeriesStr` | nvarchar | 3 | Mali seri metni (Brezilya) |
+| `SubStr` | nvarchar | 3 | Mali alt seri metni (Brezilya) |
+| `BSRCode` | nvarchar | 25 | Banka şube kodu BSR (Hindistan) |
+| `LocCode` | int |  | Yer kodu |
+| `WTOnhldPst` | numeric | 19,6 | Bekletilen stopaj kaydedildi mi |
+| `UserSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `BuildDesc` | nvarchar | 50 | Kaydı oluşturan program derlemesi |
+| `ResidenNum` | char | 1 | Mukim numarası |
+| `OperatCode` | char | 1 | İşlem kodu |
+| `UndOvDiffF` | numeric | 19,6 | Eksik veya fazla ödeme farkı (döviz) |
+| `MIEntry` | int |  | Ödemenin girdiği aylık fatura |
+| `FreeText1` | nvarchar | 100 | Serbest metin 1 |
+| `FreeText2` | nvarchar | 100 | Serbest metin 2 |
+| `FreeText3` | nvarchar | 100 | Serbest metin 3 |
+| `ShowDocNo` | char | 1 | Belge numarası gösterilsin mi |
+| `TDSInterst` | numeric | 19,6 | Stopaj faizi (Hindistan) |
+| `TDSCharges` | numeric | 19,6 | Stopajın diğer masrafları (Hindistan) |
+| `CUP` | int |  | Proje tekil kodu (İtalya) |
+| `CIG` | int |  | İhale sözleşme kodu (İtalya) |
+| `MIType` | nvarchar | 20 | Ödemenin girdiği aylık faturanın türü |
+| `SupplCode` | nvarchar | 254 | Ek kod |
+| `VATRegNum` | nvarchar | 32 | Şubenin vergi numarası |
+| `BPLCentPmt` | char | 1 | Ödeme merkezî şubeden mi |
+| `DraftKey` | int |  | Ödeme taslağının iç numarası |
+| `TDSFee` | numeric | 19,6 | Stopaj ücreti (Hindistan) |
+| `MinHeadCL` | int |  | Vergi ödeme makbuzu alt başlığı (Hindistan) |
+| `SEPADate` | datetime |  | İstenen SEPA ödeme tarihi |
+| `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `UpdateTS` | int |  | Son değişiklik saati (SSDDSN biçiminde sayı) |
+| `TDSType` | char | 1 | Stopaj türü (Hindistan) |
+| `DrNo` | nvarchar | 32 | Dr. numarası |
+| `PmntWTCert` | char | 1 | Yalnızca stopaj belgesiyle mi ödendi |
+| `EnPBnkAcct` | ntext |  | Ödeme yapılan banka hesabının şifreli hâli |
+| `EncryptIV` | nvarchar | 100 | Şifreleme başlangıç değeri (teknik) |
+| `DPPStatus` | char | 1 | Kişisel veri koruma durumu (N: Yok, D: Silindi) |
+| `PriceMode` | char |  | Fiyat türü (net veya brüt) |
+| `AtcEntry` | int |  | Ek dosyaların kayıt numarası |
+| `Attachment` | ntext |  | Ek dosya yolu |
+| `EnblDpmTax` | char |  | Avans vergisi etkin mi |
+| `SignMsg` | ntext |  | Dijital imza girdi metni |
+| `SignDigest` | ntext |  | Dijital imza özeti |
+| `CertifNum` | nvarchar |  | İmza sertifikası numarası |
+| `KeyVersion` | int |  | İmza anahtarının sürümü |
+| `QRCodeSPGn` | ntext |  | Ödeme karekodunun metni |
+| `DataVers` | int |  | Veri sürümü (teknik) |
 
 **İlişkiler**
 
@@ -134,6 +303,9 @@ Tahsilat (gelen ödeme) başlığı
 | `FinncPriod` | [`OFPR`](01-finans.md#ofpr) | `FinncPriod` = `AbsEntry` |
 | `CntctCode` | [`OCPR`](02-is-ortaklari.md#ocpr) | `CntctCode` = `CntctCode` |
 | `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
+| `VatGroup` | [`OVTG`](11-vergi.md#ovtg) | `VatGroup` = `Code` |
+| `OwnerCode` | [`OHEM`](15-insan-kaynaklari.md#ohem) | `OwnerCode` = `empID` |
+| `AtcEntry` | [`OATC`](17-yonetim.md#oatc) | `AtcEntry` = `AbsEntry` |
 
 ## RCT1
 
@@ -362,6 +534,160 @@ Tahsilatın stopaj satırları
 | `FinncPriod` | int |  | Mali dönemin iç numarası |
 | `CreateDate` | datetime |  | Oluşturulma tarihi |
 | `UserSign` | smallint |  | Kaydı oluşturan kullanıcının iç numarası |
+| `Handwrtten` | char | 1 | Elle numara verildi mi (Y: Evet, N: Hayır) |
+| `Printed` | char | 1 | Yazdırıldı mı (Y: Evet, N: Hayır) |
+| `Address` | nvarchar | 254 | Adres |
+| `DdctPrcnt` | numeric | 19,6 | Stopaj kesintisi oranı (%) |
+| `DdctSum` | numeric | 19,6 | Kesinti toplamı |
+| `DdctSumFC` | numeric | 19,6 | Kesinti toplamı (döviz) |
+| `CredSumFC` | numeric | 19,6 | Kredi kartı tutarı (döviz) |
+| `PayNoDoc` | char | 1 | Belgeye bağlı olmayan ödeme mi |
+| `NoDocSumFC` | numeric | 19,6 | Belgeye bağlanmayan tutar (döviz) |
+| `DiffCurr` | char | 1 | Yerel para biriminde mi girildi |
+| `SysRate` | numeric | 19,6 | Sistem para birimi kuru |
+| `Ref1` | nvarchar | 11 | Referans 1 |
+| `Ref2` | nvarchar | 8 | Referans 2 |
+| `DocTime` | smallint |  | Kayıt saati (SSDD biçiminde sayı) |
+| `ShowAtCard` | char | 1 | Muhatap referansı gösterilsin mi |
+| `SpiltTrans` | char | 1 | Muhasebe fişi bölünsün mü |
+| `CreateTran` | char | 1 | Muhasebe fişi oluşturulsun mu |
+| `Flags` | int |  | Belge işaretleri (teknik) |
+| `CntctCode` | int |  | İlgili kişinin iç numarası |
+| `DdctSumSy` | numeric | 19,6 | Kesinti toplamı (sistem para birimi) |
+| `CashSumSy` | numeric | 19,6 | Nakit tutarı (sistem para birimi) |
+| `CredSumSy` | numeric | 19,6 | Kredi kartı tutarı (sistem para birimi) |
+| `CheckSumSy` | numeric | 19,6 | Çek tutarı (sistem para birimi) |
+| `TrsfrSumSy` | numeric | 19,6 | Havale tutarı (sistem para birimi) |
+| `NoDocSumSy` | numeric | 19,6 | Belgeye bağlanmayan tutar (sistem para birimi) |
+| `ObjType` | nvarchar | 20 | Nesne türü kodu |
+| `StornoRate` | numeric | 19,6 | İptal kuru |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+| `ApplyVAT` | char | 1 | Vergi uygulansın mı |
+| `confirmed` | char | 1 | Onaylandı mı |
+| `ShowJDT` | char | 1 | Muhasebe fişleri gösterilsin mi |
+| `BankCode` | nvarchar | 30 | Ödeme yapılacak banka kodu |
+| `BankAcct` | nvarchar | 50 | Havalenin banka hesabı |
+| `DataSource` | char | 1 | Kaydın kaynağı (I: Arayüz, O: DI API, S: Service Layer, N: Bilinmiyor gibi) |
+| `LogInstanc` | int |  | Geçmiş kaydı numarası |
+| `VatGroup` | nvarchar | 8 | KDV grubu |
+| `VatSum` | numeric | 19,6 | KDV tutarı |
+| `VatSumFC` | numeric | 19,6 | KDV tutarı (döviz) |
+| `VatSumSy` | numeric | 19,6 | KDV tutarı (sistem para birimi) |
+| `VatPrcnt` | numeric | 19,6 | KDV oranı (%) |
+| `Dcount` | numeric | 19,6 | İndirim (%) |
+| `DcntSum` | numeric | 19,6 | İndirim tutarı |
+| `DcntSumFC` | numeric | 19,6 | İndirim tutarı (döviz) |
+| `DcntSumSy` | numeric | 19,6 | İndirim tutarı (sistem para birimi) |
+| `SpltCredLn` | char | 1 | Satıcı alacak satırı bölünsün mü |
+| `PaymentRef` | nvarchar | 27 | Ödeme referans numarası |
+| `Submitted` | char | 1 | Gönderildi mi |
+| `Status` | char | 1 | Durum |
+| `PayMth` | nvarchar | 15 | Ödeme yöntemi |
+| `BankCountr` | nvarchar | 3 | Bankanın ülkesi |
+| `FreightSum` | numeric | 19,6 | Ek masraf tutarı |
+| `FreigtFC` | numeric | 19,6 | Ek masraf tutarı (döviz) |
+| `FreigtSC` | numeric | 19,6 | Ek masraf tutarı (sistem para birimi) |
+| `BoeAcc` | nvarchar | 15 | Senet hesabı |
+| `BoeNum` | int |  | Senet numarası |
+| `BoeSumFc` | numeric | 19,6 | Senet tutarı (döviz) |
+| `BoeSumSc` | numeric | 19,6 | Senet tutarı (sistem para birimi) |
+| `BoeAgent` | nvarchar | 32 | Senet aracısı |
+| `BoeStatus` | char | 1 | Senet durumu (G: Oluşturuldu, S: Gönderildi, D: Yatırıldı, P: Ödendi, C: İptal, L: Kapalı, F: Başarısız, V: Satıcıya verildi) |
+| `WtCode` | nvarchar | 4 | Stopaj kodu |
+| `WtSum` | numeric | 19,6 | Stopaj tutarı |
+| `WtSumFrgn` | numeric | 19,6 | Stopaj tutarı (döviz) |
+| `WtSumSys` | numeric | 19,6 | Stopaj tutarı (sistem para birimi) |
+| `WtAccount` | nvarchar | 15 | Stopaj hesabı |
+| `WtBaseAmnt` | numeric | 19,6 | Stopaja giren matrah |
+| `Proforma` | char | 1 | Proforma mı |
+| `BoeAbs` | int |  | Senedin iç numarası |
+| `BpAct` | nvarchar | 15 | Muhatabın kontrol hesabı |
+| `BcgSum` | numeric | 19,6 | Banka masrafı tutarı |
+| `BcgSumFC` | numeric | 19,6 | Banka masrafı tutarı (döviz) |
+| `BcgSumSy` | numeric | 19,6 | Banka masrafı tutarı (sistem para birimi) |
+| `PIndicator` | nvarchar | 10 | Dönem göstergesi |
+| `PaPriority` | char | 1 | Ödeme önceliği |
+| `PayToCode` | nvarchar | 50 | Ödeme adresi kodu |
+| `IsPaytoBnk` | char | 1 | Bankaya mı ödenecek |
+| `PBnkCnt` | nvarchar | 3 | Ödeme yapılan bankanın ülkesi |
+| `PBnkCode` | nvarchar | 30 | Ödeme yapılan banka kodu |
+| `PBnkAccnt` | nvarchar | 50 | Ödeme yapılan banka hesabı |
+| `PBnkBranch` | nvarchar | 50 | Ödeme yapılan banka şubesi |
+| `WizDunBlck` | char | 1 | Sihirbazda ihtar blokajı |
+| `WtBaseSum` | numeric | 19,6 | Stopaj matrahı toplamı |
+| `WtBaseSumF` | numeric | 19,6 | Stopaj matrahı toplamı (döviz) |
+| `WtBaseSumS` | numeric | 19,6 | Stopaj matrahı toplamı (sistem para birimi) |
+| `UndOvDiff` | numeric | 19,6 | Eksik veya fazla ödeme farkı |
+| `UndOvDiffS` | numeric | 19,6 | Eksik veya fazla ödeme farkı (sistem para birimi) |
+| `BankActKey` | int |  | Banka hesabının iç numarası |
+| `VersionNum` | nvarchar | 11 | Kaydı oluşturan program sürümü |
+| `VatDate` | datetime |  | KDV tarihi |
+| `TransCode` | nvarchar | 4 | İşlem kodu |
+| `PaymType` | char | 1 | Ödeme türü |
+| `TfrRealAmt` | numeric | 19,6 | Havalenin gerçek tutarı |
+| `CancelDate` | datetime |  | İptal tarihi |
+| `OpenBalFc` | numeric | 19,6 | Açık tutar (döviz) |
+| `OpenBalSc` | numeric | 19,6 | Açık tutar (sistem para birimi) |
+| `BcgTaxSum` | numeric | 19,6 | Banka masrafının vergisi |
+| `BcgTaxSumF` | numeric | 19,6 | Banka masrafının vergisi (döviz) |
+| `BcgTaxSumS` | numeric | 19,6 | Banka masrafının vergisi (sistem para birimi) |
+| `TpwID` | int |  | Vergi ödeme sihirbazı numarası |
+| `ChallanNo` | nvarchar | 32 | Vergi ödeme makbuzu numarası (Hindistan) |
+| `ChallanBak` | nvarchar | 60 | Vergi ödeme makbuzunun bankası (Hindistan) |
+| `ChallanDat` | datetime |  | Vergi ödeme makbuzunun tarihi (Hindistan) |
+| `WddStatus` | char | 1 | Onay süreci durumu (-: Onaysız, W: Bekliyor, Y: Onaylandı, N: Reddedildi, P: Belge oluşturuldu, A: Onaylayan oluşturdu, C: İptal) |
+| `BcgVatGrp` | nvarchar | 8 | Banka masrafının KDV grubu |
+| `BcgVatPcnt` | numeric | 19,6 | Banka masrafının KDV oranı (%) |
+| `SeqCode` | smallint |  | Mali sıra kodu (Brezilya) |
+| `Serial` | int |  | Mali seri numarası (Brezilya) |
+| `SeriesStr` | nvarchar | 3 | Mali seri metni (Brezilya) |
+| `SubStr` | nvarchar | 3 | Mali alt seri metni (Brezilya) |
+| `BSRCode` | nvarchar | 25 | Banka şube kodu BSR (Hindistan) |
+| `LocCode` | int |  | Yer kodu |
+| `WTOnhldPst` | numeric | 19,6 | Bekletilen stopaj kaydedildi mi |
+| `UserSign2` | smallint |  | Kaydı son değiştiren kullanıcının iç numarası |
+| `BuildDesc` | nvarchar | 50 | Kaydı oluşturan program derlemesi |
+| `ResidenNum` | char | 1 | Mukim numarası |
+| `OperatCode` | char | 1 | İşlem kodu |
+| `UndOvDiffF` | numeric | 19,6 | Eksik veya fazla ödeme farkı (döviz) |
+| `MIEntry` | int |  | Ödemenin girdiği aylık fatura |
+| `FreeText1` | nvarchar | 100 | Serbest metin 1 |
+| `FreeText2` | nvarchar | 100 | Serbest metin 2 |
+| `FreeText3` | nvarchar | 100 | Serbest metin 3 |
+| `ShowDocNo` | char | 1 | Belge numarası gösterilsin mi |
+| `TDSInterst` | numeric | 19,6 | Stopaj faizi (Hindistan) |
+| `TDSCharges` | numeric | 19,6 | Stopajın diğer masrafları (Hindistan) |
+| `CUP` | int |  | Proje tekil kodu (İtalya) |
+| `CIG` | int |  | İhale sözleşme kodu (İtalya) |
+| `MIType` | nvarchar | 20 | Ödemenin girdiği aylık faturanın türü |
+| `SupplCode` | nvarchar | 254 | Ek kod |
+| `BPLName` | nvarchar | 100 | Şube adı |
+| `VATRegNum` | nvarchar | 32 | Şubenin vergi numarası |
+| `BPLCentPmt` | char | 1 | Ödeme merkezî şubeden mi |
+| `DraftKey` | int |  | Ödeme taslağının iç numarası |
+| `TDSFee` | numeric | 19,6 | Stopaj ücreti (Hindistan) |
+| `MinHeadCL` | int |  | Vergi ödeme makbuzu alt başlığı (Hindistan) |
+| `SEPADate` | datetime |  | İstenen SEPA ödeme tarihi |
+| `OwnerCode` | int |  | Belge sahibi çalışanın numarası |
+| `AgrNo` | int |  | Çerçeve anlaşma numarası |
+| `CreateTS` | int |  | Oluşturulma saati (SSDDSN biçiminde sayı) |
+| `UpdateTS` | int |  | Son değişiklik saati (SSDDSN biçiminde sayı) |
+| `TDSType` | char | 1 | Stopaj türü (Hindistan) |
+| `DrNo` | nvarchar | 32 | Dr. numarası |
+| `PmntWTCert` | char | 1 | Yalnızca stopaj belgesiyle mi ödendi |
+| `EnPBnkAcct` | ntext |  | Ödeme yapılan banka hesabının şifreli hâli |
+| `EncryptIV` | nvarchar | 100 | Şifreleme başlangıç değeri (teknik) |
+| `DPPStatus` | char | 1 | Kişisel veri koruma durumu (N: Yok, D: Silindi) |
+| `PriceMode` | char |  | Fiyat türü (net veya brüt) |
+| `AtcEntry` | int |  | Ek dosyaların kayıt numarası |
+| `Attachment` | ntext |  | Ek dosya yolu |
+| `EnblDpmTax` | char |  | Avans vergisi etkin mi |
+| `SignMsg` | ntext |  | Dijital imza girdi metni |
+| `SignDigest` | ntext |  | Dijital imza özeti |
+| `CertifNum` | nvarchar |  | İmza sertifikası numarası |
+| `KeyVersion` | int |  | İmza anahtarının sürümü |
+| `QRCodeSPGn` | ntext |  | Ödeme karekodunun metni |
+| `DataVers` | int |  | Veri sürümü (teknik) |
 
 **İlişkiler**
 
@@ -377,6 +703,10 @@ Tahsilatın stopaj satırları
 | `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
 | `FinncPriod` | [`OFPR`](01-finans.md#ofpr) | `FinncPriod` = `AbsEntry` |
 | `UserSign` | [`OUSR`](17-yonetim.md#ousr) | `UserSign` = `USERID` |
+| `CntctCode` | [`OCPR`](02-is-ortaklari.md#ocpr) | `CntctCode` = `CntctCode` |
+| `VatGroup` | [`OVTG`](11-vergi.md#ovtg) | `VatGroup` = `Code` |
+| `OwnerCode` | [`OHEM`](15-insan-kaynaklari.md#ohem) | `OwnerCode` = `empID` |
+| `AtcEntry` | [`OATC`](17-yonetim.md#oatc) | `AtcEntry` = `AbsEntry` |
 
 ## VPM1
 
@@ -767,7 +1097,7 @@ Senetler ve poliçeler (alınan ve verilen)
 | `PmntDate` | datetime |  | Ödeme belgesinin tarihi |
 | `PmntNum` | int |  | Ödeme veya tahsilat belgesinin iç numarası |
 | `CardCode` | nvarchar | 15 | Muhatap kodu |
-| `CardName` | nvarchar | 100 | Muhatap adı |
+| `CardName` | nvarchar | 200 | Muhatap adı |
 | `Currency` | nvarchar | 3 | Para birimi |
 | `BoeSum` | numeric | 19,6 | Senet tutarı (yerel para birimi) |
 | `BoeSumFC` | numeric | 19,6 | Senet tutarı (döviz) |
@@ -997,7 +1327,7 @@ Banka ekstresi başlıkları
 | `ActKey` | int |  | Şirketin banka hesabının iç numarası |
 | `BSFileNum` | nvarchar | 50 | Ekstre numarası |
 | `BSDate` | datetime |  | Ekstre tarihi |
-| `Status` | char | 1 | Ekstre durumu |
+| `Status` | char | 1 | Ekstre durumu (E: Kesinleşti, D: Taslak, O: Eski) |
 | `Currency` | nvarchar | 3 | Para birimi |
 | `StrtBlncL` | numeric | 19,6 | Açılış bakiyesi (yerel para birimi) |
 | `EndBlncL` | numeric | 19,6 | Kapanış bakiyesi (yerel para birimi) |
@@ -1465,3 +1795,623 @@ Banka işlem kodları (iç kodlar)
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `ActFee` | [`OACT`](01-finans.md#oact) | `ActFee` = `AcctCode` |
+
+## BNK2
+
+Ekstre satırı için önerilen eşleşmeler
+
+**Birincil anahtar:** `IdNumber`, `BSLine`, `ListLineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IdNumber` | int |  | Ekstrenin iç numarası |
+| `BSLine` | int |  | Ekstre satırı |
+| `ListLineID` | smallint |  | Öneri satırı |
+| `DocType` | smallint |  | Belgenin nesne türü |
+| `DocID` | nvarchar | 27 | Belgenin kimliği |
+| `DocNum` | int |  | Belge numarası |
+| `JdtLine` | int |  | Muhasebe fişi satırı |
+| `Installmnt` | int |  | Taksit numarası |
+| `GLAct` | nvarchar | 15 | Ana hesap veya muhatap kodu |
+| `AmntLC` | numeric | 19,6 | Uygulanan tutar (yerel para birimi) |
+| `AmntFC` | numeric | 19,6 | Uygulanan tutar (döviz) |
+| `DueBal` | numeric | 19,6 | Kalan borç |
+| `IsDebit` | char | 1 | Borç mu |
+| `Selected` | char | 1 | Öneri seçildi mi |
+| `Project` | nvarchar | 20 | Proje kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `IdNumber` | [`OBNH`](#obnh) | `IdNumber` = `IdNumber` |
+| `Project` | [`OPRJ`](01-finans.md#oprj) | `Project` = `PrjCode` |
+
+## OMTC
+
+Ekstre eşleştirme ölçütleri
+
+**Birincil anahtar:** `MatchID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `MatchID` | smallint |  | Ölçüt numarası |
+| `MtcRule` | smallint |  | Eşleştirme kuralı |
+| `MtcAlias` | nvarchar | 18 | Eşleştirilen alan |
+| `Differnce` | int |  | Farka izin var mı |
+| `DiffAmnt` | numeric | 19,6 | İzin verilen fark tutarı |
+| `Round` | smallint |  | Yuvarlama yapılsın mı |
+| `RuleIndex` | smallint |  | Kural sırası |
+
+## BTC1
+
+Banka işlem kodunun hesapları
+
+**Birincil anahtar:** `AbsEntry`, `LineId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Banka işlem kodunun iç numarası |
+| `LineId` | smallint |  | Satır numarası |
+| `GLAct` | nvarchar | 15 | Ana hesap |
+| `Project` | nvarchar | 20 | Proje kodu |
+| `PrftCenter` | nvarchar | 8 | 1. boyutun dağıtım kuralı |
+| `VatCode` | nvarchar | 8 | KDV grubu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OBTC`](#obtc) | `AbsEntry` = `AbsEntry` |
+| `GLAct` | [`OACT`](01-finans.md#oact) | `GLAct` = `AcctCode` |
+| `Project` | [`OPRJ`](01-finans.md#oprj) | `Project` = `PrjCode` |
+| `VatCode` | [`OVTG`](11-vergi.md#ovtg) | `VatCode` = `Code` |
+
+## OBOC
+
+Bankanın kendi işlem kodlarının grupları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `OpCodeCat` | nvarchar | 30 | İşlem kodu grubu |
+| `UpdateDate` | datetime |  | Son değişiklik tarihi |
+
+## BOC1
+
+Bankanın işlem kodu ile programdaki kodun eşleşmesi
+
+**Birincil anahtar:** `AbsEntry`, `LineId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Grubun iç numarası |
+| `LineId` | smallint |  | Satır numarası |
+| `ExOpCode` | nvarchar | 40 | Bankanın işlem kodu |
+| `OPDscrpt` | nvarchar | 40 | Açıklama |
+| `InOpCode` | int |  | Programdaki işlem kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OBOC`](#oboc) | `AbsEntry` = `AbsEntry` |
+
+## OSVR
+
+Kaydedilmiş elle banka mutabakatları
+
+**Birincil anahtar:** `acctCode`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `acctCode` | nvarchar | 15 | Ana hesap kodu |
+| `statemntNo` | int |  | Ekstre numarası |
+| `endDate` | datetime |  | Ekstre bitiş tarihi |
+| `endBalanc` | numeric | 19,6 | Ekstre bitiş bakiyesi |
+| `createDate` | datetime |  | Oluşturulma tarihi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `acctCode` | [`OACT`](01-finans.md#oact) | `acctCode` = `AcctCode` |
+
+## SVR1
+
+Kaydedilmiş mutabakatın fiş satırları
+
+**Birincil anahtar:** `acctCode`, `transID`, `transLine` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `acctCode` | nvarchar | 15 | Ana hesap kodu |
+| `transID` | int |  | Muhasebe fişinin iç numarası |
+| `transLine` | int |  | Muhasebe fişinin satır numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `acctCode` | [`OSVR`](#osvr) | `acctCode` = `acctCode` |
+| `transID` | [`OJDT`](01-finans.md#ojdt) | `transID` = `TransId` |
+
+## OCHD
+
+Ödeme çeki taslakları
+
+**Birincil anahtar:** `CheckKey`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `CheckKey` | int |  | Taslağın iç numarası |
+| `CheckNum` | int |  | Çek numarası |
+| `CheckDate` | datetime |  | Çek tarihi |
+| `CheckSum` | numeric | 19,6 | Çek tutarı |
+| `Currency` | nvarchar | 3 | Para birimi |
+| `VendorCode` | nvarchar | 15 | Satıcı kodu |
+| `VendorName` | nvarchar | 100 | Satıcı adı |
+| `CardOrAcct` | char | 1 | Muhataba mı, hesaba mı (C: Muhatap, A: Hesap) |
+| `BankNum` | nvarchar | 30 | Banka kodu |
+| `BankName` | nvarchar | 250 | Banka adı |
+| `Branch` | nvarchar | 50 | Banka şubesi |
+| `AcctNum` | nvarchar | 50 | Hesap numarası |
+| `PmntDate` | datetime |  | Ödeme tarihi |
+| `PmntNum` | int |  | Ödeme numarası |
+| `Canceled` | char | 1 | İptal edildi mi (Y: Evet, N: Hayır) |
+| `Printed` | char | 1 | Yazdırıldı mı (Y: Evet, N: Hayır) |
+| `Trnsfrable` | char | 1 | Ciro edilebilir mi (Y: Evet, N: Hayır) |
+| `Details` | nvarchar | 50 | Açıklama |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `VendorCode` | [`OCRD`](02-is-ortaklari.md#ocrd) | `VendorCode` = `CardCode` |
+
+## CHD1
+
+Ödeme çeki taslağının satırları
+
+**Birincil anahtar:** `CheckKey`, `LineId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `CheckKey` | int |  | Taslağın iç numarası |
+| `LineId` | int |  | Satır numarası |
+| `LineDitail` | nvarchar | 40 | Açıklama |
+| `LineMoney` | numeric | 19,6 | Satır tutarı |
+| `LineCurr` | nvarchar | 3 | Satırın para birimi |
+| `LineAcct` | nvarchar | 15 | Satırın hesabı |
+| `CredAcct` | nvarchar | 15 | Alacaklandırılan hesap |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `CheckKey` | [`OCHD`](#ochd) | `CheckKey` = `CheckKey` |
+
+## CHO2
+
+Ödeme çeklerinin yazdırılma geçmişi
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Kaydın numarası |
+| `LineNum` | int |  | Satır numarası |
+| `ChkNum` | int |  | Çek numarası |
+| `Status` | char | 1 | Yazdırma durumu |
+| `PrnBy` | smallint |  | Yazdıran kullanıcı |
+
+## BOE1
+
+Senedin satırları
+
+**Birincil anahtar:** `BoeKey`, `LineId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `BoeKey` | int |  | Senedin iç numarası |
+| `LineId` | int |  | Satır numarası |
+| `LineDitail` | nvarchar | 40 | Açıklama |
+| `LineMoney` | numeric | 19,6 | Satır tutarı |
+| `LineCurr` | nvarchar | 3 | Satırın para birimi |
+| `LineAcct` | nvarchar | 15 | Satırın hesabı |
+| `CredAcct` | nvarchar | 15 | Alacaklandırılan hesap |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `BoeKey` | [`OBOE`](#oboe) | `BoeKey` = `BoeKey` |
+
+## ODTY
+
+Senet belge türleri
+
+**Birincil anahtar:** `AbsEntry`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `DocType` | nvarchar | 2 | Belge türü kodu |
+| `DocDespt` | nvarchar | 20 | Açıklama |
+
+## OIST
+
+Senet talimatları
+
+**Birincil anahtar:** `AbsEntry`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `InstrCode` | nvarchar | 2 | Talimat kodu |
+| `InstrDespt` | nvarchar | 128 | Açıklama |
+| `IsCancel` | char | 1 | İptal talimatı mı |
+
+## OPTF
+
+Senet portföyleri
+
+**Birincil anahtar:** `AbsEntry`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `PtfId` | nvarchar | 3 | Portföyün iç kodu |
+| `PtfCode` | nvarchar | 2 | Portföy kodu |
+| `PtfNum` | nvarchar | 4 | Portföy numarası |
+| `PtfDespt` | nvarchar | 20 | Açıklama |
+
+## OBST
+
+Senet damga vergisi dilimleri
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `Amount` | numeric | 19,6 | Senet tutarı sınırı |
+| `StampTax` | numeric | 19,6 | Damga vergisi tutarı |
+
+## OBCA
+
+Banka masrafının kime ait olduğunu gösteren kodlar
+
+**Birincil anahtar:** `Code`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Code` | nvarchar | 3 | Paylaşım kodu |
+| `Name` | nvarchar | 50 | Açıklama |
+
+## OPWB
+
+Ödeme sihirbazında kullanılan şirket banka hesapları
+
+**Birincil anahtar:** `AbsEntry` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | İç numara (kayıt anahtarı) |
+| `PWZAbsEntr` | int |  | Sihirbaz çalıştırmasının iç numarası |
+| `BankKey` | int |  | Banka hesabının iç numarası |
+| `BankCode` | nvarchar | 30 | Banka kodu |
+| `Account` | nvarchar | 50 | Banka hesap numarası |
+| `AcctName` | nvarchar | 250 | Hesap adı |
+| `Branch` | nvarchar | 50 | Banka şubesi |
+| `IBAN` | nvarchar | 50 | IBAN |
+| `SwiftNum` | nvarchar | 50 | SWIFT kodu |
+| `Country` | nvarchar | 3 | Ülke kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `PWZAbsEntr` | [`OPWZ`](#opwz) | `PWZAbsEntr` = `IdNumber` |
+| `BankKey` | [`DSC1`](#dsc1) | `BankKey` = `AbsEntry` |
+| `Country` | [`OCRY`](02-is-ortaklari.md#ocry) | `Country` = `Code` |
+
+## PWZ2
+
+Ödeme sihirbazında seçilen ödeme yöntemleri
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IdEntry` | int |  | Sihirbaz çalıştırmasının iç numarası |
+| `PymCode` | nvarchar | 15 | Ödeme yöntemi kodu |
+| `PymDisc` | nvarchar | 100 | Ödeme yöntemi açıklaması |
+| `PymType` | char | 1 | Yönü (gelen veya giden) |
+| `PaymenMean` | char | 1 | Ödeme aracı |
+| `BnkAccount` | nvarchar | 15 | Banka ana hesabı |
+| `BnkCode` | nvarchar | 30 | Banka kodu |
+| `BnkAccNo` | nvarchar | 50 | Banka hesap numarası |
+| `MaxIncom` | numeric | 19,6 | En yüksek tahsilat tutarı |
+| `MaxOutgo` | numeric | 19,6 | En yüksek ödeme tutarı |
+| `Balance` | numeric | 19,6 | Hesabın bakiyesi |
+| `ExpectBal` | numeric | 19,6 | Beklenen bakiye |
+| `Checked` | char | 1 | Seçili mi |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `IdEntry` | [`OPWZ`](#opwz) | `IdEntry` = `IdNumber` |
+| `PymCode` | [`OPYM`](#opym) | `PymCode` = `PayMethCod` |
+| `BnkAccount` | [`OACT`](01-finans.md#oact) | `BnkAccount` = `AcctCode` |
+
+## PWZ5
+
+Ödeme sihirbazının ödenemeyen belgeleri ve hata nedenleri
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IdEntry` | int |  | Sihirbaz çalıştırmasının iç numarası |
+| `Object` | nvarchar | 20 | Belgenin nesne türü |
+| `InvID` | int |  | Belgenin iç numarası |
+| `invNum` | int |  | Belge numarası |
+| `InstlmntID` | smallint |  | Taksit numarası |
+| `CardCode` | nvarchar | 15 | Muhatap kodu |
+| `CardName` | nvarchar | 100 | Muhatap adı |
+| `Amount` | numeric | 19,6 | Belge tutarı |
+| `DueBal` | numeric | 19,6 | Kalan borç |
+| `Currency` | nvarchar | 3 | Para birimi |
+| `PostDate` | datetime |  | Kayıt tarihi |
+| `ValDate` | datetime |  | Vade tarihi |
+| `ErrDisc` | nvarchar | 254 | Hata açıklaması |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `IdEntry` | [`OPWZ`](#opwz) | `IdEntry` = `IdNumber` |
+| `CardCode` | [`OCRD`](02-is-ortaklari.md#ocrd) | `CardCode` = `CardCode` |
+
+## PWZ6
+
+Ödeme sihirbazının seçim ölçütleri
+
+**Birincil anahtar:** `IdEntry`, `CondNum` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IdEntry` | int |  | Sihirbaz çalıştırmasının iç numarası |
+| `CondNum` | int |  | Ölçüt numarası |
+| `SelFldID` | nvarchar | 100 | Ölçüt alanı |
+| `FromString` | nvarchar | 200 | Başlangıç değeri (metin) |
+| `ToString` | nvarchar | 200 | Bitiş değeri (metin) |
+| `FromNumber` | int |  | Başlangıç değeri (sayı) |
+| `ToNumber` | int |  | Bitiş değeri (sayı) |
+| `FromMoney` | numeric | 19,6 | Başlangıç değeri (tutar) |
+| `ToMoney` | numeric | 19,6 | Bitiş değeri (tutar) |
+| `FromDate` | datetime |  | Başlangıç değeri (tarih) |
+| `ToDate` | datetime |  | Bitiş değeri (tarih) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `IdEntry` | [`OPWZ`](#opwz) | `IdEntry` = `IdNumber` |
+
+## PWZ7
+
+Ödeme sihirbazında seçilen şubeler
+
+**Birincil anahtar:** `IdNumber`, `BPLId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IdNumber` | int |  | Sihirbaz çalıştırmasının iç numarası |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `IdNumber` | [`OPWZ`](#opwz) | `IdNumber` = `IdNumber` |
+| `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
+
+## PYD1
+
+Ödeme koşusunda izin verilen ödeme yöntemleri
+
+**Birincil anahtar:** `PYDCode`, `PYMCode` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `PYDCode` | nvarchar | 20 | Ödeme koşusu kodu |
+| `PYMCode` | nvarchar | 15 | Ödeme yöntemi kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `PYDCode` | [`OPYD`](#opyd) | `PYDCode` = `Code` |
+| `PYMCode` | [`OPYM`](#opym) | `PYMCode` = `PayMethCod` |
+
+## PEX1
+
+Ödeme dosyasına aktarılan belge satırları
+
+**Birincil anahtar:** `AbsEntry`, `LineId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AbsEntry` | int |  | Ödeme sonucunun iç numarası |
+| `LineId` | int |  | Satır numarası |
+| `PaymWizCod` | int |  | Ödeme sihirbazı numarası |
+| `PayRunDate` | datetime |  | Ödeme koşusu tarihi |
+| `PaymDocNum` | int |  | Ödeme belgesinin numarası |
+| `PaymMethod` | nvarchar | 15 | Ödeme aracı |
+| `VendorNum` | nvarchar | 15 | Satıcı kodu |
+| `CustNum` | nvarchar | 15 | Müşteri kodu |
+| `VendRefNum` | nvarchar | 100 | Satıcı referans numarası |
+| `ObjType` | nvarchar | 20 | Ödenen belgenin nesne türü |
+| `DocDate` | datetime |  | Kayıt tarihi (muhasebe tarihi) |
+| `TaxDate` | datetime |  | Belge tarihi (belgenin üzerindeki tarih) |
+| `DocTotal` | numeric | 19,6 | Belge toplamı, vergi dahil (yerel para birimi) |
+| `DocTotalFC` | numeric | 19,6 | Belge toplamı, vergi dahil (döviz) |
+| `DocCurr` | nvarchar | 3 | Belge para birimi |
+| `DocRate` | numeric | 19,6 | Belge kuru |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `AbsEntry` | [`OPEX`](#opex) | `AbsEntry` = `AbsEntry` |
+
+## PDF3
+
+Ödeme taslağının kredi kartı satırları
+
+**Birincil anahtar:** `DocNum`, `LineID` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocNum` | int |  | Taslağın iç numarası |
+| `LineID` | int |  | Satır numarası |
+| `CreditCard` | smallint |  | Kredi kartı türü |
+| `CreditAcct` | nvarchar | 15 | Kredi kartı hesabı |
+| `VoucherNum` | nvarchar | 20 | Slip numarası |
+| `NumOfPmnts` | smallint |  | Taksit sayısı |
+| `FirstDue` | datetime |  | İlk ödeme tarihi |
+| `FirstSum` | numeric | 19,6 | İlk ödeme tutarı |
+| `AddPmntSum` | numeric | 19,6 | Sonraki ödemelerin tutarı |
+| `CreditSum` | numeric | 19,6 | Kart tutarı |
+| `CreditCur` | nvarchar | 3 | Para birimi |
+| `ConfNum` | nvarchar | 20 | Onay numarası |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocNum` | [`OPDF`](#opdf) | `DocNum` = `DocEntry` |
+| `CreditCard` | [`OCRC`](#ocrc) | `CreditCard` = `CreditCard` |
+| `CreditAcct` | [`OACT`](01-finans.md#oact) | `CreditAcct` = `AcctCode` |
+
+## RCT7
+
+Tahsilatın kapattığı belgelerdeki vergi payı
+
+**Birincil anahtar:** `DocNum`, `LineSeq` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocNum` | int |  | Tahsilatın iç numarası |
+| `LineSeq` | int |  | Satır sırası |
+| `InvoiceSeq` | int |  | Kapatılan belge satırının sırası |
+| `ValueDate` | datetime |  | Vade tarihi |
+| `BaseSum` | numeric | 19,6 | Matrah (yerel para birimi) |
+| `BaseSumFrg` | numeric | 19,6 | Matrah (döviz) |
+| `TaxSum` | numeric | 19,6 | Vergi tutarı (yerel para birimi) |
+| `TaxSumFrgn` | numeric | 19,6 | Vergi tutarı (döviz) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocNum` | [`ORCT`](#orct) | `DocNum` = `DocEntry` |
+
+## VPM7
+
+Ödemenin kapattığı belgelerdeki vergi payı
+
+**Birincil anahtar:** `DocNum`, `LineSeq` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocNum` | int |  | Ödemenin iç numarası |
+| `LineSeq` | int |  | Satır sırası |
+| `InvoiceSeq` | int |  | Kapatılan belge satırının sırası |
+| `ValueDate` | datetime |  | Vade tarihi |
+| `BaseSum` | numeric | 19,6 | Matrah (yerel para birimi) |
+| `BaseSumFrg` | numeric | 19,6 | Matrah (döviz) |
+| `TaxSum` | numeric | 19,6 | Vergi tutarı (yerel para birimi) |
+| `TaxSumFrgn` | numeric | 19,6 | Vergi tutarı (döviz) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocNum` | [`OVPM`](#ovpm) | `DocNum` = `DocEntry` |
+
+## PDF7
+
+Ödeme taslağının kapattığı belgelerdeki vergi payı
+
+**Birincil anahtar:** `DocNum`, `LineSeq` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DocNum` | int |  | Ödemenin iç numarası |
+| `LineSeq` | int |  | Satır sırası |
+| `InvoiceSeq` | int |  | Kapatılan belge satırının sırası |
+| `ValueDate` | datetime |  | Vade tarihi |
+| `BaseSum` | numeric | 19,6 | Matrah (yerel para birimi) |
+| `BaseSumFrg` | numeric | 19,6 | Matrah (döviz) |
+| `TaxSum` | numeric | 19,6 | Vergi tutarı (yerel para birimi) |
+| `TaxSumFrgn` | numeric | 19,6 | Vergi tutarı (döviz) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `DocNum` | [`OPDF`](#opdf) | `DocNum` = `DocEntry` |

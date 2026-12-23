@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JDT1 tablosu: Muhasebe fişi satırları | SAP Business One</title>
-<meta name="description" content="SAP Business One JDT1 tablosu: Muhasebe fişi satırları. 54 alanın Türkçe açıklaması ve tipi: TransId, Line_ID, Account, ShortName, ContraAct, Debit.">
+<meta name="description" content="SAP Business One JDT1 tablosu: Muhasebe fişi satırları. 136 alanın Türkçe açıklaması ve tipi: TransId, Line_ID, Account, ShortName, ContraAct, Debit.">
 <link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/JDT1.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -43,8 +43,8 @@
 <tr><td><code>DueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
 <tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
 <tr><td><code>LineMemo</code></td><td>Satır açıklaması</td><td>nvarchar (50)</td></tr>
-<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (100)</td></tr>
-<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (200)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (200)</td></tr>
 <tr><td><code>Ref3Line</code></td><td>Satır referansı 3</td><td>nvarchar (27)</td></tr>
 <tr><td><code>TransType</code></td><td>İşlemin nesne türü (13: Müşteri faturası, 24: Tahsilat, 30: Elle girilen fiş gibi)</td><td>nvarchar (20)</td></tr>
 <tr><td><code>CreatedBy</code></td><td>İşlemi oluşturan belgenin iç numarası</td><td>int</td></tr>
@@ -74,6 +74,88 @@
 <tr><td><code>PayBlock</code></td><td>Ödeme blokajı var mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
 <tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
 <tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>Ref2Date</code></td><td>Referans tarihi</td><td>datetime</td></tr>
+<tr><td><code>TransCode</code></td><td>İşlem kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>SystemRate</code></td><td>Sistem para birimi kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToMthSum</code></td><td>Mutabakata alınan toplam</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RelTransId</code></td><td>Bağlı fişin iç numarası</td><td>int</td></tr>
+<tr><td><code>RelLineID</code></td><td>Bağlı fişin satır numarası</td><td>int</td></tr>
+<tr><td><code>RelType</code></td><td>Bağlantı türü</td><td>char (1)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Geçmiş kaydı numarası</td><td>int</td></tr>
+<tr><td><code>Indicator</code></td><td>Gösterge</td><td>nvarchar (2)</td></tr>
+<tr><td><code>RevSource</code></td><td>Değerleme kaynağı</td><td>char (1)</td></tr>
+<tr><td><code>VatDate</code></td><td>KDV tarihi</td><td>datetime</td></tr>
+<tr><td><code>PaymentRef</code></td><td>Ödeme referans numarası</td><td>nvarchar (27)</td></tr>
+<tr><td><code>SYSBaseSum</code></td><td>KDV matrahı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MultMatch</code></td><td>Çoklu muhatap mutabakat numarası</td><td>int</td></tr>
+<tr><td><code>SYSVatSum</code></td><td>KDV tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossValue</code></td><td>Brüt tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CheckAbs</code></td><td>Çek kartının iç numarası</td><td>int</td></tr>
+<tr><td><code>LineType</code></td><td>Satır türü</td><td>int</td></tr>
+<tr><td><code>SequenceNr</code></td><td>Verilen sıra numarası</td><td>int</td></tr>
+<tr><td><code>StornoAcc</code></td><td>Ters kayıt hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IsNet</code></td><td>Net tutar mı girildi</td><td>char (1)</td></tr>
+<tr><td><code>DunWizBlck</code></td><td>İhtar sihirbazında bloke mi</td><td>char (1)</td></tr>
+<tr><td><code>DunDate</code></td><td>Son ihtar tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxType</code></td><td>Vergi türü</td><td>smallint</td></tr>
+<tr><td><code>TaxPostAcc</code></td><td>Vergi hesabı türü (N: Değil, R: Satış vergisi, P: Satın alma vergisi)</td><td>char (1)</td></tr>
+<tr><td><code>StaCode</code></td><td>Vergi bileşeni kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>StaType</code></td><td>Vergi bileşeni türü</td><td>int</td></tr>
+<tr><td><code>TaxCode</code></td><td>Vergi kodu (vergi kodlu yerelleştirmelerde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>GrossValFc</code></td><td>Brüt tutar (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LvlUpdDate</code></td><td>İhtar seviyesinin değişme tarihi</td><td>datetime</td></tr>
+<tr><td><code>MIEntry</code></td><td>Ödemenin girdiği aylık fatura</td><td>int</td></tr>
+<tr><td><code>MIVEntry</code></td><td>Satıcı aylık faturasının iç numarası</td><td>int</td></tr>
+<tr><td><code>ClsInTP</code></td><td>Vergi ödeme sihirbazında kapandı mı</td><td>int</td></tr>
+<tr><td><code>CenVatCom</code></td><td>CENVAT bileşeni (Hindistan)</td><td>int</td></tr>
+<tr><td><code>MatType</code></td><td>Malzeme türü (Brezilya)</td><td>int</td></tr>
+<tr><td><code>PstngType</code></td><td>Kayıt türü</td><td>int</td></tr>
+<tr><td><code>ValidFrom2</code></td><td>2. boyut dağıtım kuralının geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>ValidFrom3</code></td><td>3. boyut dağıtım kuralının geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>ValidFrom4</code></td><td>4. boyut dağıtım kuralının geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>ValidFrom5</code></td><td>5. boyut dağıtım kuralının geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>Location</code></td><td>Yer</td><td>int</td></tr>
+<tr><td><code>WTaxCode</code></td><td>Stopaj kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>EquVatRate</code></td><td>Eşitleme vergisi oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSum</code></td><td>Eşitleme vergisi toplamı (İspanya)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SYSEquSum</code></td><td>Eşitleme vergisi tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalVat</code></td><td>Toplam vergi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SYSTVat</code></td><td>Toplam vergi (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Stopaja tabi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>WTLine</code></td><td>Stopaj satırı mı</td><td>char (1)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Uygulanan stopaj</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedS</code></td><td>Uygulanan stopaj (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedF</code></td><td>Uygulanan stopaj (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSum</code></td><td>Stopaj tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Stopaj tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumSC</code></td><td>Stopaj tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PayBlckRef</code></td><td>Ödeme blokajı nedeninin iç numarası</td><td>int</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>InterimTyp</code></td><td>Ara hesap türü</td><td>int</td></tr>
+<tr><td><code>DprId</code></td><td>Avans talebinin numarası</td><td>int</td></tr>
+<tr><td><code>MatchRef</code></td><td>Mutabakat referansı</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Ordered</code></td><td>Ödeme emrine alındı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CUP</code></td><td>Proje tekil kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>İhale sözleşme kodu (İtalya)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Şube adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VatRegNum</code></td><td>KDV kayıt numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>SLEDGERF</code></td><td>Yardımcı defter işareti</td><td>char (1)</td></tr>
+<tr><td><code>InitRef2</code></td><td>İlk referans 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>InitRef3Ln</code></td><td>İlk satır referansı 3</td><td>nvarchar (27)</td></tr>
+<tr><td><code>ExpUUID</code></td><td>Gider belgesinin tekil kimliği</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ExpOPType</code></td><td>Gider işlem türü</td><td>char (1)</td></tr>
+<tr><td><code>ExTransId</code></td><td>Açılan (sergilenen) fişin iç numarası</td><td>int</td></tr>
+<tr><td><code>DocArr</code></td><td>Kaydın geldiği belge bölümü</td><td>smallint</td></tr>
+<tr><td><code>DocLine</code></td><td>Kaynak satırın iç numarası</td><td>int</td></tr>
+<tr><td><code>MYFtype</code></td><td>MYF beyan türü (Yunanistan)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Belge türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocSubType</code></td><td>Belge alt türü</td><td>nvarchar (2)</td></tr>
+<tr><td><code>RmrkTmpt</code></td><td>Açıklama şablonu</td><td>int</td></tr>
+<tr><td><code>CemCode</code></td><td>Maliyet unsuru kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>EBVatExCau</code></td><td>KDV muafiyet nedeni (elektronik defter)</td><td>int</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -92,7 +174,7 @@
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="ITR1.html"><code>ITR1</code></a></p>
+<p><a href="ITR1.html"><code>ITR1</code></a>, <a href="AJD1.html"><code>AJD1</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#jdt1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

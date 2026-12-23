@@ -284,11 +284,11 @@ Pazarlama kampanyaları
 |---|---|---|---|
 | `CpnNo` | int |  | Kampanya numarası |
 | `Name` | nvarchar | 100 | Kampanya adı |
-| `Type` | char | 1 | Kampanya türü |
+| `Type` | char | 1 | Kampanya türü (E: E-posta, M: Posta, F: Faks, P: Telefon, T: Toplantı, S: SMS, W: Web, O: Diğer) |
 | `TargetGrp` | nvarchar | 20 | Hedef grup kodu |
 | `TargetType` | char | 1 | Hedef türü |
 | `Owner` | int |  | Kampanya sahibi |
-| `Status` | char | 1 | Kampanya durumu |
+| `Status` | char | 1 | Kampanya durumu (O: Açık, F: Bitti, C: İptal) |
 | `StartDate` | datetime |  | Başlangıç tarihi |
 | `FinishDate` | datetime |  | Bitiş tarihi |
 | `Remarks` | ntext |  | Açıklama |
@@ -298,7 +298,6 @@ Pazarlama kampanyaları
 
 | Alan | Tablo | Koşul |
 |---|---|---|
-| `Type` | [`OCPT`](#ocpt) | `Type` = `AbsEntry` |
 | `TargetGrp` | [`OTGG`](#otgg) | `TargetGrp` = `TargetCode` |
 | `Owner` | [`OHEM`](15-insan-kaynaklari.md#ohem) | `Owner` = `empID` |
 | `AtcEntry` | [`OATC`](17-yonetim.md#oatc) | `AtcEntry` = `AbsEntry` |

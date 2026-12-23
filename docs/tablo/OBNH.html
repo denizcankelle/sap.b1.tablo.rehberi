@@ -22,7 +22,7 @@
 <tr><td><code>ActKey</code></td><td>Şirketin banka hesabının iç numarası</td><td>int</td></tr>
 <tr><td><code>BSFileNum</code></td><td>Ekstre numarası</td><td>nvarchar (50)</td></tr>
 <tr><td><code>BSDate</code></td><td>Ekstre tarihi</td><td>datetime</td></tr>
-<tr><td><code>Status</code></td><td>Ekstre durumu</td><td>char (1)</td></tr>
+<tr><td><code>Status</code></td><td>Ekstre durumu (E: Kesinleşti, D: Taslak, O: Eski)</td><td>char (1)</td></tr>
 <tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
 <tr><td><code>StrtBlncL</code></td><td>Açılış bakiyesi (yerel para birimi)</td><td>numeric (19,6)</td></tr>
 <tr><td><code>EndBlncL</code></td><td>Kapanış bakiyesi (yerel para birimi)</td><td>numeric (19,6)</td></tr>
@@ -34,7 +34,7 @@
 <tr><td><code>ActKey</code></td><td><a href="DSC1.html"><code>DSC1</code></a></td><td>ActKey = AbsEntry</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="OBNK.html"><code>OBNK</code></a>, <a href="BNK1.html"><code>BNK1</code></a></p>
+<p><a href="OBNK.html"><code>OBNK</code></a>, <a href="BNK1.html"><code>BNK1</code></a>, <a href="BNK2.html"><code>BNK2</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#obnh">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>

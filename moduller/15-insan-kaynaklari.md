@@ -1,6 +1,6 @@
 # İnsan Kaynakları Modülü
 
-[← Ana sayfa](../README.md) · 16 tablo
+[← Ana sayfa](../README.md) · 19 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -20,6 +20,9 @@
 | [`OUDP`](#oudp) | Departmanlar | 4 |
 | [`OUBR`](#oubr) | Çalışan ve kullanıcı şubeleri | 3 |
 | [`OHED`](#ohed) | Eğitim türleri | 4 |
+| [`HEM10`](#hem10) | Çalışanın atandığı şubeler | 2 |
+| [`HEM7`](#hem7) | Çalışan tasarruf sözleşmesi ödemeleri | 9 |
+| [`OIDT`](#oidt) | Çalışan kimlik belgesi türleri | 2 |
 
 ## OHEM
 
@@ -376,4 +379,63 @@ Eğitim türleri
 | `edType` | int |  | Eğitim türü numarası |
 | `name` | nvarchar | 20 | Eğitim türü adı |
 | `descriptio` | ntext |  | Açıklama |
+| `Locked` | char | 1 | Kilitli mi (Y: Evet, N: Hayır) |
+
+## HEM10
+
+Çalışanın atandığı şubeler
+
+**Birincil anahtar:** `empID`, `BPLId` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `empID` | int |  | Çalışan numarası |
+| `BPLId` | int |  | Şube numarası (çok şubeli kurulumda) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `empID` | [`OHEM`](#ohem) | `empID` = `empID` |
+| `BPLId` | [`OBPL`](17-yonetim.md#obpl) | `BPLId` = `BPLId` |
+
+## HEM7
+
+Çalışan tasarruf sözleşmesi ödemeleri
+
+**Birincil anahtar:** `empID`, `line` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `empID` | int |  | Çalışan numarası |
+| `line` | smallint |  | Satır numarası |
+| `ConName` | nvarchar | 50 | Sözleşme adı |
+| `AN` | numeric | 19,6 | Çalışan payı |
+| `AG` | numeric | 19,6 | İşveren payı |
+| `ANCurrency` | nvarchar | 3 | Çalışan payının para birimi |
+| `AGCurrency` | nvarchar | 3 | İşveren payının para birimi |
+| `BankName` | nvarchar | 50 | Banka adı |
+| `Sequence` | char | 1 | Ödeme sıklığı |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `empID` | [`OHEM`](#ohem) | `empID` = `empID` |
+
+## OIDT
+
+Çalışan kimlik belgesi türleri
+
+**Birincil anahtar:** `IDType` *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `IDType` | nvarchar | 30 | Kimlik belgesi türü |
 | `Locked` | char | 1 | Kilitli mi (Y: Evet, N: Hayır) |
