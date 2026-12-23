@@ -2,6 +2,10 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.3.0 (2026-12-23)
+
+- 4 new reports (SQL Server and HANA): profitability, inventory turnover, purchasing performance, VAT check
+
 ## 1.2.0 (2026-12-23)
 
 - English version added: table and field descriptions, guide pages, 19 reports for SQL Server and HANA, and the search page

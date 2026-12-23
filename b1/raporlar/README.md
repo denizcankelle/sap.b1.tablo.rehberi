@@ -25,6 +25,10 @@ Her raporun iki sürümü vardır: SQL Server ve SAP HANA. Sonuçları aynıdır
 | [Son kullanma tarihi yaklaşan partiler](17-son-kullanma-tarihi.sql) | [HANA sürümü](17-son-kullanma-tarihi-hana.sql) | Stokta olup süresi geçen veya 90 gün içinde dolacak partiler |
 | [Açık üretim emirleri](18-acik-uretim-emirleri.sql) | [HANA sürümü](18-acik-uretim-emirleri-hana.sql) | Onaylanmış emirlerin planlanan, üretilen ve kalan miktarı ile gecikmesi |
 | [Satış elemanı bazında satış](19-satis-elemani-satislari.sql) | [HANA sürümü](19-satis-elemani-satislari-hana.sql) | Satış, iade ve net satış; KDV hariç, iptaller dışarıda |
+| [Ürün kârlılığı](20-urun-karliligi.sql) | [HANA sürümü](20-urun-karliligi-hana.sql) | Ürün bazında net satış, maliyet, kâr ve kâr yüzdesi |
+| [Stok devir hızı](21-stok-devir-hizi.sql) | [HANA sürümü](21-stok-devir-hizi-hana.sql) | Dönem çıkışının ortalama stoka oranı ve stokta kalma günü |
+| [Satınalma performansı](22-satinalma-performansi.sql) | [HANA sürümü](22-satinalma-performansi-hana.sql) | Satıcı bazında zamanında teslim, gecikme ve karşılama oranı |
+| [KDV kontrolü](23-kdv-kontrolu.sql) | [HANA sürümü](23-kdv-kontrolu-hana.sql) | Kayıtlı KDV ile orandan hesaplanan KDV arasındaki farklar |
 
 ## Çalıştırmadan önce
 
