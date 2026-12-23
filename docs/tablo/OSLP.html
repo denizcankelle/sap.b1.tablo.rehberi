@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSLP tablosu: Satış elemanları ve satın almacılar | SAP Business One</title>
+<meta name="description" content="SAP Business One OSLP tablosu: Satış elemanları ve satın almacılar. 11 alanın Türkçe açıklaması ve tipi: SlpCode, SlpName, Memo, Commission, GroupCode, EmpID.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OSLP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OSLP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OSLP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m1">İş Ortakları</a></nav>
+<h1><code>OSLP</code> tablosu</h1>
+<p>Satış elemanları ve satın almacılar. SAP Business One veritabanında, İş Ortakları modülünde yer alır.</p>
+<p class="not">Satış elemanı seçilmeyen belgelerde kod -1&#x27;dir. Çalışan kartına <code>EmpID</code> ile, çalışandan buraya <code>OHEM.salesPrson</code> ile geçilir.</p>
+<p>Birincil anahtar: <code>SlpCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>SlpName</code></td><td>Satış elemanı adı</td><td>nvarchar (155)</td></tr>
+<tr><td><code>Memo</code></td><td>Açıklama</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Commission</code></td><td>Komisyon oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GroupCode</code></td><td>Komisyon grubu</td><td>smallint</td></tr>
+<tr><td><code>EmpID</code></td><td>Çalışan numarası</td><td>int</td></tr>
+<tr><td><code>Telephone</code></td><td>Telefon</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Mobil</code></td><td>Cep telefonu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Email</code></td><td>E-posta</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Active</code></td><td>Etkin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Locked</code></td><td>Kilitli mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>GroupCode</code></td><td><a href="OCOG.html"><code>OCOG</code></a></td><td>GroupCode = GroupCode</td></tr>
+<tr><td><code>EmpID</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>EmpID = empID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="FRC1.html"><code>FRC1</code></a>, <a href="OCRD.html"><code>OCRD</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="OOPR.html"><code>OOPR</code></a>, <a href="OPR1.html"><code>OPR1</code></a>, <a href="OCLG.html"><code>OCLG</code></a>, <a href="OHEM.html"><code>OHEM</code></a>, <a href="OPMG.html"><code>OPMG</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="DRF1.html"><code>DRF1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/02-is-ortaklari.md#oslp">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

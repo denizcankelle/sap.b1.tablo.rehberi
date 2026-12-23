@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCRD tablosu: Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları | SAP Business One</title>
+<meta name="description" content="SAP Business One OCRD tablosu: Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları. 79 alanın Türkçe açıklaması ve tipi: CardCode, CardName, CardFName, CardType, GroupCode, CmpPrivate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCRD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m1">İş Ortakları</a></nav>
+<h1><code>OCRD</code> tablosu</h1>
+<p>Muhatap ana verileri: müşteri, satıcı ve potansiyel müşteri kartları. SAP Business One veritabanında, İş Ortakları modülünde yer alır.</p>
+<p class="not">Müşteri ve satıcı ayrı tablolarda değildir; <code>CardType</code> ile ayrılır. Aynı firma hem müşteri hem satıcıysa iki kart açılır, <code>ConnBP</code> ile bağlanır.</p>
+<p class="not"><code>Balance</code> yerel para birimindedir. Müşteride artı bakiye borçlu olduğu anlamına gelir.</p>
+<p>Birincil anahtar: <code>CardCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardFName</code></td><td>Yabancı dildeki ad</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardType</code></td><td>Muhatap türü (C: Müşteri, S: Satıcı, L: Potansiyel müşteri)</td><td>char (1)</td></tr>
+<tr><td><code>GroupCode</code></td><td>Muhatap grubu numarası</td><td>smallint</td></tr>
+<tr><td><code>CmpPrivate</code></td><td>Şirket mi, şahıs mı (C: Şirket, I: Şahıs) *</td><td>char (1)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Vergi numarası (Türkiye&#x27;de VKN veya TCKN için kullanılır)</td><td>nvarchar (32)</td></tr>
+<tr><td><code>AddID</code></td><td>Ek kimlik numarası</td><td>nvarchar (64)</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi (##: Bütün para birimleri)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Balance</code></td><td>Güncel bakiye (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalanceSys</code></td><td>Güncel bakiye (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalanceFC</code></td><td>Güncel bakiye (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DNotesBal</code></td><td>Faturalanmamış irsaliye toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OrdersBal</code></td><td>Açık sipariş toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ChecksBal</code></td><td>Tahsil edilmemiş çek toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CreditLine</code></td><td>Kredi limiti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebtLine</code></td><td>Risk (taahhüt) limiti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Discount</code></td><td>Genel indirim (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GroupNum</code></td><td>Ödeme koşulu</td><td>smallint</td></tr>
+<tr><td><code>ListNum</code></td><td>Fiyat listesi numarası</td><td>smallint</td></tr>
+<tr><td><code>PymCode</code></td><td>Varsayılan ödeme yöntemi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SlpCode</code></td><td>Satış elemanı kodu</td><td>int</td></tr>
+<tr><td><code>AgentCode</code></td><td>Aracı kodu</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Territory</code></td><td>Bölge numarası</td><td>int</td></tr>
+<tr><td><code>IndustryC</code></td><td>Sektör numarası</td><td>int</td></tr>
+<tr><td><code>CommGrCode</code></td><td>Komisyon grubu</td><td>smallint</td></tr>
+<tr><td><code>Commission</code></td><td>Komisyon oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebPayAcct</code></td><td>Kontrol hesabı (alacaklar veya borçlar)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DpmClear</code></td><td>Avans kontrol hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VatStatus</code></td><td>Vergi durumu (Y: Vergiye tabi, N: Muaf, E: AB) *</td><td>char (1)</td></tr>
+<tr><td><code>ECVatGroup</code></td><td>KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Stopaja tabi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Address</code></td><td>Varsayılan fatura adresi</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ZipCode</code></td><td>Posta kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>City</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>County</code></td><td>İlçe</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>State1</code></td><td>Fatura adresinin ili veya eyaleti</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MailAddres</code></td><td>Varsayılan teslimat adresi</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailCity</code></td><td>Teslimat şehri</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailCounty</code></td><td>Teslimat ilçesi</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailCountr</code></td><td>Teslimat ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MailZipCod</code></td><td>Teslimat posta kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BillToDef</code></td><td>Varsayılan fatura adresinin kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ShipToDef</code></td><td>Varsayılan teslimat adresinin kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Phone1</code></td><td>Telefon 1</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Phone2</code></td><td>Telefon 2</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Cellular</code></td><td>Cep telefonu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Fax</code></td><td>Faks</td><td>nvarchar (20)</td></tr>
+<tr><td><code>E_Mail</code></td><td>E-posta</td><td>nvarchar (100)</td></tr>
+<tr><td><code>IntrntSite</code></td><td>Web sitesi</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CntctPrsn</code></td><td>Varsayılan ilgili kişinin adı</td><td>nvarchar (90)</td></tr>
+<tr><td><code>BankCode</code></td><td>Varsayılan banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BankCountr</code></td><td>Banka ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DflAccount</code></td><td>Varsayılan banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DflIBAN</code></td><td>Varsayılan IBAN</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DflSwift</code></td><td>Varsayılan SWIFT kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>HouseBank</code></td><td>Şirketin varsayılan bankası</td><td>nvarchar (30)</td></tr>
+<tr><td><code>HousBnkAct</code></td><td>Şirketin varsayılan banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>FatherCard</code></td><td>Bağlı olduğu ana muhatap (birleştirme)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FatherType</code></td><td>Birleştirme türü (P: Ödeme, D: Teslimat)</td><td>char (1)</td></tr>
+<tr><td><code>ConnBP</code></td><td>Bağlı müşteri veya satıcı kartı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ShipType</code></td><td>Sevkiyat türü</td><td>smallint</td></tr>
+<tr><td><code>ProjectCod</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DunTerm</code></td><td>İhtar koşulu</td><td>nvarchar (25)</td></tr>
+<tr><td><code>validFor</code></td><td>Etkin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>validFrom</code></td><td>Etkin dönemin başı</td><td>datetime</td></tr>
+<tr><td><code>frozenFor</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>frozenFrom</code></td><td>Pasif dönemin başı</td><td>datetime</td></tr>
+<tr><td><code>Free_Text</code></td><td>Notlar</td><td>ntext</td></tr>
+<tr><td><code>QryGroup1</code></td><td>1 numaralı özellik işaretli mi (Y/N); 64&#x27;e kadar devam eder</td><td>char (1)</td></tr>
+<tr><td><code>LangCode</code></td><td>Belge dili</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Belge sahibi çalışanın numarası</td><td>int</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Ek dosyaların kayıt numarası</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Kaydın iç numarası</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>GroupCode</code></td><td><a href="OCRG.html"><code>OCRG</code></a></td><td>GroupCode = GroupCode</td></tr>
+<tr><td><code>ListNum</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>ListNum = ListNum</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>Territory</code></td><td><a href="OTER.html"><code>OTER</code></a></td><td>Territory = territryID</td></tr>
+<tr><td><code>IndustryC</code></td><td><a href="OOND.html"><code>OOND</code></a></td><td>IndustryC = IndCode</td></tr>
+<tr><td><code>DebPayAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DebPayAcct = AcctCode</td></tr>
+<tr><td><code>ECVatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>ECVatGroup = Code</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>FatherCard</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>FatherCard = CardCode</td></tr>
+<tr><td><code>ConnBP</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>ConnBP = CardCode</td></tr>
+<tr><td><code>ShipType</code></td><td><a href="OSHP.html"><code>OSHP</code></a></td><td>ShipType = TrnspCode</td></tr>
+<tr><td><code>ProjectCod</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>ProjectCod = PrjCode</td></tr>
+<tr><td><code>DunTerm</code></td><td><a href="ODUT.html"><code>ODUT</code></a></td><td>DunTerm = TermCode</td></tr>
+<tr><td><code>LangCode</code></td><td><a href="OLNG.html"><code>OLNG</code></a></td><td>LangCode = Code</td></tr>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="ITR1.html"><code>ITR1</code></a>, <a href="CRD1.html"><code>CRD1</code></a>, <a href="CRD2.html"><code>CRD2</code></a>, <a href="CRD3.html"><code>CRD3</code></a>, <a href="CRD4.html"><code>CRD4</code></a>, <a href="CRD5.html"><code>CRD5</code></a>, <a href="CRD7.html"><code>CRD7</code></a>, <a href="CRD8.html"><code>CRD8</code></a>, <a href="OCRB.html"><code>OCRB</code></a>, <a href="OCPR.html"><code>OCPR</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OINM.html"><code>OINM</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="OITL.html"><code>OITL</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="ITM2.html"><code>ITM2</code></a>, <a href="OSCN.html"><code>OSCN</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="OSPP.html"><code>OSPP</code></a>, <a href="SPP1.html"><code>SPP1</code></a>, <a href="SPP2.html"><code>SPP2</code></a>, <a href="OSPG.html"><code>OSPG</code></a>, <a href="CPN1.html"><code>CPN1</code></a>, <a href="CPN3.html"><code>CPN3</code></a>, <a href="TGG1.html"><code>TGG1</code></a>, <a href="OOAT.html"><code>OOAT</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OPDF.html"><code>OPDF</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="OCRH.html"><code>OCRH</code></a>, <a href="OCRV.html"><code>OCRV</code></a>, <a href="PWZ1.html"><code>PWZ1</code></a>, <a href="PWZ3.html"><code>PWZ3</code></a>, <a href="PWZ4.html"><code>PWZ4</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="ORSC.html"><code>ORSC</code></a>, <a href="OWKO.html"><code>OWKO</code></a>, <a href="ORCM.html"><code>ORCM</code></a>, <a href="DWZ1.html"><code>DWZ1</code></a>, <a href="DWZ3.html"><code>DWZ3</code></a>, <a href="OIPF.html"><code>OIPF</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="OINS.html"><code>OINS</code></a>, <a href="OCTR.html"><code>OCTR</code></a>, <a href="OOPR.html"><code>OOPR</code></a>, <a href="OPR2.html"><code>OPR2</code></a>, <a href="OPRT.html"><code>OPRT</code></a>, <a href="OCLG.html"><code>OCLG</code></a>, <a href="OPMG.html"><code>OPMG</code></a>, <a href="OBPL.html"><code>OBPL</code></a>, <a href="OEML.html"><code>OEML</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="DRF1.html"><code>DRF1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/02-is-ortaklari.md#ocrd">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

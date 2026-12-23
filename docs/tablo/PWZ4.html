@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWZ4 tablosu: Ödeme sihirbazının oluşturduğu ödemeler | SAP Business One</title>
+<meta name="description" content="SAP Business One PWZ4 tablosu: Ödeme sihirbazının oluşturduğu ödemeler. 10 alanın Türkçe açıklaması ve tipi: IdEntry, PymNum, CardCode, CardName, PymMeth, GLAccCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PWZ4.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PWZ4", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PWZ4.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>PWZ4</code> tablosu</h1>
+<p>Ödeme sihirbazının oluşturduğu ödemeler. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>IdEntry</code></td><td>Çalıştırma numarası</td><td>int</td></tr>
+<tr><td><code>PymNum</code></td><td>Ödeme numarası</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>PymMeth</code></td><td>Ödeme yöntemi</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GLAccCode</code></td><td>Ana hesap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PymAmount</code></td><td>Ödeme tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PymAmntFC</code></td><td>Ödeme tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RctId</code></td><td>Oluşan ödeme veya tahsilatın iç numarası</td><td>int</td></tr>
+<tr><td><code>DocCurr</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>IdEntry</code></td><td><a href="OPWZ.html"><code>OPWZ</code></a></td><td>IdEntry = IdNumber</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#pwz4">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

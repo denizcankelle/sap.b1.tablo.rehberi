@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSC1 tablosu: Şirketin banka hesapları | SAP Business One</title>
+<meta name="description" content="SAP Business One DSC1 tablosu: Şirketin banka hesapları. 19 alanın Türkçe açıklaması ve tipi: AbsEntry, BankCode, Country, Account, AcctName, Branch.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/DSC1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "DSC1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/DSC1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>DSC1</code> tablosu</h1>
+<p>Şirketin banka hesapları. SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p class="not">Banka hesabının muhasebe hesabı <code>GLAccount</code> alanındadır. Banka bakiyesi bu hesabın <code>JDT1</code> satırlarından gelir.</p>
+<p>Birincil anahtar: <code>AbsEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>İç numara (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>BankCode</code></td><td>Banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>Country</code></td><td>Bankanın ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Account</code></td><td>Banka hesap numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AcctName</code></td><td>Hesap adı</td><td>nvarchar (250)</td></tr>
+<tr><td><code>Branch</code></td><td>Banka şubesi kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BranchName</code></td><td>Banka şubesi adı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>GLAccount</code></td><td>Bağlı ana hesap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GLIntriAct</code></td><td>Ara (geçici) ana hesap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IBAN</code></td><td>IBAN</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SwiftNum</code></td><td>SWIFT kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>NextCheck</code></td><td>Sonraki çek numarası</td><td>int</td></tr>
+<tr><td><code>MaxChkLine</code></td><td>Çekteki en fazla satır sayısı</td><td>smallint</td></tr>
+<tr><td><code>BankCollec</code></td><td>Tahsil hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BankDiscou</code></td><td>İskonto hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DscntLimit</code></td><td>İskonto limiti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>City</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Street</code></td><td>Sokak, cadde</td><td>nvarchar (100)</td></tr>
+<tr><td><code>LockChk</code></td><td>Çek yazdırma kilitli mi</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>GLAccount</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>GLAccount = AcctCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OBNH.html"><code>OBNH</code></a>, <a href="ODSC.html"><code>ODSC</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#dsc1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

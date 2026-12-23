@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODPA tablosu: Amortisman alanları (yasal, IFRS gibi ayrı değerleme görünümleri) | SAP Business One</title>
+<meta name="description" content="SAP Business One ODPA tablosu: Amortisman alanları (yasal, IFRS gibi ayrı değerleme görünümleri). 9 alanın Türkçe açıklaması ve tipi: Code, Descr, AreaType, MainArea, DrvdArea, DirectDpr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODPA.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODPA", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODPA.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m9">Duran Varlıklar</a></nav>
+<h1><code>ODPA</code> tablosu</h1>
+<p>Amortisman alanları (yasal, IFRS gibi ayrı değerleme görünümleri). SAP Business One veritabanında, Duran Varlıklar modülünde yer alır.</p>
+<p class="not">Aynı varlık her amortisman alanında ayrı değer ve ömür taşıyabilir. Rapor çekerken tek bir alan seçin, yoksa tutarlar katlanır.</p>
+<p>Birincil anahtar: <code>Code</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Amortisman alanı kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Descr</code></td><td>Açıklama</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AreaType</code></td><td>Alan türü</td><td>char (1)</td></tr>
+<tr><td><code>MainArea</code></td><td>Ana kayıt alanı mı</td><td>char (1)</td></tr>
+<tr><td><code>DrvdArea</code></td><td>Türetildiği alan</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DirectDpr</code></td><td>Doğrudan amortisman mı</td><td>char (1)</td></tr>
+<tr><td><code>RetMeth</code></td><td>Elden çıkarma yöntemi</td><td>char (1)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ITM7.html"><code>ITM7</code></a>, <a href="ITM8.html"><code>ITM8</code></a>, <a href="ODPV.html"><code>ODPV</code></a>, <a href="ODRN.html"><code>ODRN</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="ACQ1.html"><code>ACQ1</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="ACD1.html"><code>ACD1</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="FTR1.html"><code>FTR1</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="RTI1.html"><code>RTI1</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="MDP1.html"><code>MDP1</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="FIX1.html"><code>FIX1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/10-duran-varlik.md#odpa">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

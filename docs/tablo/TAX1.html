@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAX1 tablosu: Vergi hareketi satırları: matrah ve vergi | SAP Business One</title>
+<meta name="description" content="SAP Business One TAX1 tablosu: Vergi hareketi satırları: matrah ve vergi. 19 alanın Türkçe açıklaması ve tipi: AbsEntry, LineSeq, SrcLineNum, TaxCode, StaCode, VatPercent.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/TAX1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "TAX1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/TAX1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m10">Vergi, Stopaj ve İhtar</a></nav>
+<h1><code>TAX1</code> tablosu</h1>
+<p>Vergi hareketi satırları: matrah ve vergi. SAP Business One veritabanında, Vergi, Stopaj ve İhtar modülünde yer alır.</p>
+<p>Birincil anahtar: <code>AbsEntry, LineSeq *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>İç numara (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineSeq</code></td><td>Satır sırası</td><td>int</td></tr>
+<tr><td><code>SrcLineNum</code></td><td>Kaynak belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>TaxCode</code></td><td>KDV grubu veya vergi kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>StaCode</code></td><td>Vergi bileşeni kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPercent</code></td><td>Vergi oranı (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NdPercent</code></td><td>İndirilemeyen oran (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseSum</code></td><td>Matrah (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseSumFc</code></td><td>Matrah (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseSumSc</code></td><td>Matrah (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>Vergi tutarı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFc</code></td><td>Vergi tutarı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumSc</code></td><td>Vergi tutarı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DeductSum</code></td><td>İndirilebilen vergi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxAcct</code></td><td>Vergi hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CrditDebit</code></td><td>Borç mu, alacak mı</td><td>char (1)</td></tr>
+<tr><td><code>PostingTyp</code></td><td>Satış mı, satın alma mı</td><td>char (1)</td></tr>
+<tr><td><code>Isdeferred</code></td><td>Ertelenmiş vergi mi</td><td>char (1)</td></tr>
+<tr><td><code>ValueDate</code></td><td>Vergi tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td><a href="OTAX.html"><code>OTAX</code></a></td><td>AbsEntry = AbsEntry</td></tr>
+<tr><td><code>TaxAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>TaxAcct = AcctCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/11-vergi.md#tax1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

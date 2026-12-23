@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBIN tablosu: Depo raf yerleri | SAP Business One</title>
+<meta name="description" content="SAP Business One OBIN tablosu: Depo raf yerleri. 21 alanın Türkçe açıklaması ve tipi: AbsEntry, BinCode, WhsCode, SysBin, SL1Code, SL2Code.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBIN.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBIN", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBIN.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OBIN</code> tablosu</h1>
+<p>Depo raf yerleri. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p>Birincil anahtar: <code>AbsEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>İç numara (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>BinCode</code></td><td>Raf yeri kodu</td><td>nvarchar (228)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SysBin</code></td><td>Sistem rafı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>SL1Code</code></td><td>1. alt seviye kodu (koridor gibi)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SL2Code</code></td><td>2. alt seviye kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SL3Code</code></td><td>3. alt seviye kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SL4Code</code></td><td>4. alt seviye kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Descr</code></td><td>Açıklama</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BarCode</code></td><td>Barkod</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Attr1Val</code></td><td>1. özellik değeri</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Attr2Val</code></td><td>2. özellik değeri</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Disabled</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ReceiveBin</code></td><td>Mal kabul rafı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>NoAutoAllc</code></td><td>Otomatik dağılım dışı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ItmRtrictT</code></td><td>Kalem kısıtı türü</td><td>smallint</td></tr>
+<tr><td><code>RtrictType</code></td><td>İşlem kısıtı türü</td><td>smallint</td></tr>
+<tr><td><code>MinLevel</code></td><td>En düşük miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxLevel</code></td><td>En yüksek miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxWeight1</code></td><td>En yüksek ağırlık</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Deleted</code></td><td>Silinme işareti</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="QUT19.html"><code>QUT19</code></a>, <a href="RDR19.html"><code>RDR19</code></a>, <a href="DLN19.html"><code>DLN19</code></a>, <a href="RRR19.html"><code>RRR19</code></a>, <a href="RDN19.html"><code>RDN19</code></a>, <a href="DPI19.html"><code>DPI19</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="RIN19.html"><code>RIN19</code></a>, <a href="PRQ19.html"><code>PRQ19</code></a>, <a href="PQT19.html"><code>PQT19</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="PDN19.html"><code>PDN19</code></a>, <a href="PRR19.html"><code>PRR19</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="DPO19.html"><code>DPO19</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="ITW1.html"><code>ITW1</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OIBQ.html"><code>OIBQ</code></a>, <a href="OBBQ.html"><code>OBBQ</code></a>, <a href="OSBQ.html"><code>OSBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="PKL2.html"><code>PKL2</code></a>, <a href="IGN19.html"><code>IGN19</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="WTR19.html"><code>WTR19</code></a>, <a href="WTQ19.html"><code>WTQ19</code></a>, <a href="DRF19.html"><code>DRF19</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#obin">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

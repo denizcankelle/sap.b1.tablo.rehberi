@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWHT tablosu: Stopaj kodları | SAP Business One</title>
+<meta name="description" content="SAP Business One OWHT tablosu: Stopaj kodları. 15 alanın Türkçe açıklaması ve tipi: WTCode, WTName, Rate, EffecDate, Category, BaseType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWHT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OWHT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWHT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m10">Vergi, Stopaj ve İhtar</a></nav>
+<h1><code>OWHT</code> tablosu</h1>
+<p>Stopaj kodları. SAP Business One veritabanında, Vergi, Stopaj ve İhtar modülünde yer alır.</p>
+<p>Birincil anahtar: <code>WTCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>WTCode</code></td><td>Stopaj kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>WTName</code></td><td>Stopaj adı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Rate</code></td><td>Güncel oran (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EffecDate</code></td><td>Geçerlilik başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>Category</code></td><td>Uygulanma zamanı (I: Fatura, P: Ödeme)</td><td>char (1)</td></tr>
+<tr><td><code>BaseType</code></td><td>Matrah türü (N: Net, V: KDV, G: Brüt, U: Ölçü birimi)</td><td>char (1)</td></tr>
+<tr><td><code>PrctBsAmnt</code></td><td>Matrahın vergiye giren yüzdesi</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OffclCode</code></td><td>Resmî kod</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Account</code></td><td>Stopaj hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>MinTaxAmt</code></td><td>En düşük matrah</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Type</code></td><td>Stopaj türü (V: KDV stopajı, I: Gelir vergisi stopajı)</td><td>char (1)</td></tr>
+<tr><td><code>RoundType</code></td><td>Yuvarlama türü</td><td>char (1)</td></tr>
+<tr><td><code>WTCurrency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Inactive</code></td><td>Pasif mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Account</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>Account = AcctCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="JDT2.html"><code>JDT2</code></a>, <a href="CRD4.html"><code>CRD4</code></a>, <a href="QUT5.html"><code>QUT5</code></a>, <a href="RDR5.html"><code>RDR5</code></a>, <a href="DLN5.html"><code>DLN5</code></a>, <a href="RRR5.html"><code>RRR5</code></a>, <a href="RDN5.html"><code>RDN5</code></a>, <a href="DPI5.html"><code>DPI5</code></a>, <a href="INV5.html"><code>INV5</code></a>, <a href="RIN5.html"><code>RIN5</code></a>, <a href="PRQ5.html"><code>PRQ5</code></a>, <a href="PQT5.html"><code>PQT5</code></a>, <a href="POR5.html"><code>POR5</code></a>, <a href="PDN5.html"><code>PDN5</code></a>, <a href="PRR5.html"><code>PRR5</code></a>, <a href="RPD5.html"><code>RPD5</code></a>, <a href="DPO5.html"><code>DPO5</code></a>, <a href="PCH5.html"><code>PCH5</code></a>, <a href="RPC5.html"><code>RPC5</code></a>, <a href="IGN5.html"><code>IGN5</code></a>, <a href="IGE5.html"><code>IGE5</code></a>, <a href="WTR5.html"><code>WTR5</code></a>, <a href="WTQ5.html"><code>WTQ5</code></a>, <a href="RCT6.html"><code>RCT6</code></a>, <a href="VPM6.html"><code>VPM6</code></a>, <a href="WHT1.html"><code>WHT1</code></a>, <a href="DRF5.html"><code>DRF5</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/11-vergi.md#owht">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

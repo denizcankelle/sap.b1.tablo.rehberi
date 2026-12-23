@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITT tablosu: Reçete (ürün ağacı) başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One OITT tablosu: Reçete (ürün ağacı) başlığı. 13 alanın Türkçe açıklaması ve tipi: Code, Name, TreeType, Qauntity, ToWH, PriceList.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m8">Üretim ve MRP</a></nav>
+<h1><code>OITT</code> tablosu</h1>
+<p>Reçete (ürün ağacı) başlığı. SAP Business One veritabanında, Üretim ve MRP modülünde yer alır.</p>
+<p class="not">Reçetenin kodu ana kalemin kodudur. Başlıktaki miktar alanının adı <code>Qauntity</code> biçimindedir; yazım hatası SAP&#x27;nin kendi tablosundadır.</p>
+<p>Birincil anahtar: <code>Code</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Ana kalemin kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Name</code></td><td>Reçete adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>TreeType</code></td><td>Reçete türü (P: Üretim, S: Satış, A: Montaj, T: Şablon)</td><td>char (1)</td></tr>
+<tr><td><code>Qauntity</code></td><td>Reçetenin ana kalem miktarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToWH</code></td><td>Ürünün gireceği depo</td><td>nvarchar (8)</td></tr>
+<tr><td><code>PriceList</code></td><td>Fiyat listesi numarası</td><td>smallint</td></tr>
+<tr><td><code>PlAvgSize</code></td><td>Planlanan ortalama üretim miktarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>HideComp</code></td><td>Bileşenler belgede gizlensin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>Code = ItemCode</td></tr>
+<tr><td><code>ToWH</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>ToWH = WhsCode</td></tr>
+<tr><td><code>PriceList</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>PriceList = ListNum</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ITT1.html"><code>ITT1</code></a>, <a href="ITT2.html"><code>ITT2</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/09-uretim.md#oitt">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

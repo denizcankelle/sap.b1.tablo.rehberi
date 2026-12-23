@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OJDT tablosu: Muhasebe fişi başlığı (yevmiye kaydı) | SAP Business One</title>
+<meta name="description" content="SAP Business One OJDT tablosu: Muhasebe fişi başlığı (yevmiye kaydı). 39 alanın Türkçe açıklaması ve tipi: TransId, Number, Series, TransType, CreatedBy, BaseRef.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OJDT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OJDT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OJDT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m0">Finans ve Muhasebe</a></nav>
+<h1><code>OJDT</code> tablosu</h1>
+<p>Muhasebe fişi başlığı (yevmiye kaydı). SAP Business One veritabanında, Finans ve Muhasebe modülünde yer alır.</p>
+<p class="not">Bütün belgelerin muhasebe kaydı burada toplanır. Kaynak belge <code>TransType</code> ile türünden, <code>CreatedBy</code> ile iç numarasından bulunur.</p>
+<p class="not"><code>Number</code> ekrandaki fiş numarasıdır, <code>TransId</code> ise tabloları bağlayan iç numaradır.</p>
+<p>Birincil anahtar: <code>TransId</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>TransId</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>Number</code></td><td>Fiş numarası</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>İşlemin nesne türü (13: Müşteri faturası, 24: Tahsilat, 30: Elle girilen fiş gibi)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedBy</code></td><td>İşlemi oluşturan belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseRef</code></td><td>İşlemi oluşturan belgenin numarası</td><td>nvarchar (11)</td></tr>
+<tr><td><code>RefDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>DueDate</code></td><td>Vade tarihi</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Belge tarihi (belgenin üzerindeki tarih)</td><td>datetime</td></tr>
+<tr><td><code>VatDate</code></td><td>KDV tarihi</td><td>datetime</td></tr>
+<tr><td><code>Memo</code></td><td>Açıklama</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Referans 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref2</code></td><td>Referans 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref3</code></td><td>Referans 3</td><td>nvarchar (27)</td></tr>
+<tr><td><code>LocTotal</code></td><td>Fiş toplamı (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Fiş toplamı (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Fiş toplamı (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TransCurr</code></td><td>Fişin para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>TransRate</code></td><td>Fiş kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TransCode</code></td><td>İşlem kodu</td><td>nvarchar (4)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Indicator</code></td><td>Gösterge</td><td>nvarchar (2)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
+<tr><td><code>AdjTran</code></td><td>Düzeltme kaydı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>AutoStorno</code></td><td>Otomatik ters kayıt var mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>StornoDate</code></td><td>Ters kayıt tarihi</td><td>datetime</td></tr>
+<tr><td><code>StornoToTr</code></td><td>Bu fişin ters kaydını aldığı fişin iç numarası</td><td>int</td></tr>
+<tr><td><code>BatchNum</code></td><td>Fiş yığını numarası</td><td>int</td></tr>
+<tr><td><code>BtfStatus</code></td><td>Fişin yığın durumu (O: Taslak, C: Kaydedildi) *</td><td>char (1)</td></tr>
+<tr><td><code>AutoVAT</code></td><td>KDV otomatik mi hesaplansın (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>AutoWT</code></td><td>Stopaj otomatik mi hesaplansın (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>WTSum</code></td><td>Stopaj toplamı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Ek dosyaların kayıt numarası</td><td>int</td></tr>
+<tr><td><code>Creator</code></td><td>Fişi hazırlayan</td><td>nvarchar (155)</td></tr>
+<tr><td><code>Approver</code></td><td>Fişi onaylayan</td><td>nvarchar (155)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>UserSign</code></td><td>Kaydı oluşturan kullanıcının iç numarası</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>TransCurr</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>TransCurr = CurrCode</td></tr>
+<tr><td><code>TransCode</code></td><td><a href="OTRC.html"><code>OTRC</code></a></td><td>TransCode = TrnsCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>StornoToTr</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>StornoToTr = TransId</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="JDT2.html"><code>JDT2</code></a>, <a href="OITR.html"><code>OITR</code></a>, <a href="OMTH.html"><code>OMTH</code></a>, <a href="OCFT.html"><code>OCFT</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="OBOT.html"><code>OBOT</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="DRN1.html"><code>DRN1</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="OIPF.html"><code>OIPF</code></a>, <a href="ODRF.html"><code>ODRF</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#ojdt">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

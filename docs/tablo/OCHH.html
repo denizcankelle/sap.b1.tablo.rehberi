@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCHH tablosu: Alınan çeklerin kartı (çek portföyü) | SAP Business One</title>
+<meta name="description" content="SAP Business One OCHH tablosu: Alınan çeklerin kartı (çek portföyü). 25 alanın Türkçe açıklaması ve tipi: CheckKey, CheckNum, CheckDate, CheckSum, Currency, CardCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCHH.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCHH", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCHH.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>OCHH</code> tablosu</h1>
+<p>Alınan çeklerin kartı (çek portföyü). SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p class="not">Portföydeki çekler: <code>Canceled = &#x27;N&#x27; AND Deposited = &#x27;N&#x27;</code>. Ciro edilenleri ayırmak için <code>Converted</code> alanına da bakın.</p>
+<p>Birincil anahtar: <code>CheckKey</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>CheckKey</code></td><td>Çekin iç numarası</td><td>int</td></tr>
+<tr><td><code>CheckNum</code></td><td>Çek numarası</td><td>int</td></tr>
+<tr><td><code>CheckDate</code></td><td>Çek vadesi</td><td>datetime</td></tr>
+<tr><td><code>CheckSum</code></td><td>Çek tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>CardCode</code></td><td>Çeki veren müşteri</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Müşteri adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BankCode</code></td><td>Banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>Branch</code></td><td>Banka şubesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AcctNum</code></td><td>Hesap numarası</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BankCountr</code></td><td>Bankanın ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>RcptNum</code></td><td>Tahsilatın iç numarası</td><td>int</td></tr>
+<tr><td><code>RcptDate</code></td><td>Tahsilat tarihi</td><td>datetime</td></tr>
+<tr><td><code>RcptLineId</code></td><td>Tahsilattaki satır numarası</td><td>int</td></tr>
+<tr><td><code>Deposited</code></td><td>Yatırılma durumu (N: Yatırılmadı, C: Nakit çek olarak yatırıldı, S: Vadeli olarak yatırıldı) *</td><td>char (1)</td></tr>
+<tr><td><code>DpstAbs</code></td><td>Yatırma belgesinin iç numarası</td><td>int</td></tr>
+<tr><td><code>BankAcct</code></td><td>Çek hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Converted</code></td><td>Ciro edildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Vendor</code></td><td>Ciro edilen satıcı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Trnsfrable</code></td><td>Ciro edilebilir mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Canceled</code></td><td>İptal edildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>TransNum</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>OrigIssdBy</code></td><td>Çeki ilk düzenleyen</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Details</code></td><td>Ayrıntılar</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>RcptNum</code></td><td><a href="ORCT.html"><code>ORCT</code></a></td><td>RcptNum = DocEntry</td></tr>
+<tr><td><code>DpstAbs</code></td><td><a href="ODPS.html"><code>ODPS</code></a></td><td>DpstAbs = DeposId</td></tr>
+<tr><td><code>BankAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BankAcct = AcctCode</td></tr>
+<tr><td><code>Vendor</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>Vendor = CardCode</td></tr>
+<tr><td><code>TransNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransNum = TransId</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="RCT1.html"><code>RCT1</code></a>, <a href="DPS1.html"><code>DPS1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#ochh">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

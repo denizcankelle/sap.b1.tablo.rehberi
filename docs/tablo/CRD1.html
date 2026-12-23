@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRD1 tablosu: Muhatabın fatura ve teslimat adresleri | SAP Business One</title>
+<meta name="description" content="SAP Business One CRD1 tablosu: Muhatabın fatura ve teslimat adresleri. 20 alanın Türkçe açıklaması ve tipi: CardCode, Address, AdresType, LineNum, Street, StreetNo.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CRD1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CRD1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CRD1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m1">İş Ortakları</a></nav>
+<h1><code>CRD1</code> tablosu</h1>
+<p>Muhatabın fatura ve teslimat adresleri. SAP Business One veritabanında, İş Ortakları modülünde yer alır.</p>
+<p class="not">Varsayılan adres <code>OCRD.BillToDef</code> ve <code>ShipToDef</code> alanlarındaki koddur. Bağlarken <code>AdresType</code> koşulunu da yazın; aynı kod iki türde de olabilir.</p>
+<p>Birincil anahtar: <code>CardCode, Address, AdresType *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Address</code></td><td>Adres kodu (adresin adı)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AdresType</code></td><td>Adres türü (B: Fatura, S: Teslimat)</td><td>char (1)</td></tr>
+<tr><td><code>LineNum</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>Street</code></td><td>Sokak, cadde</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StreetNo</code></td><td>Kapı numarası</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Block</code></td><td>Mahalle</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Building</code></td><td>Bina bilgisi</td><td>ntext</td></tr>
+<tr><td><code>Address2</code></td><td>Adres satırı 2</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Address3</code></td><td>Adres satırı 3</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ZipCode</code></td><td>Posta kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>City</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>County</code></td><td>İlçe</td><td>nvarchar (100)</td></tr>
+<tr><td><code>State</code></td><td>İl veya eyalet kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Adrese özel vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>TaxOffice</code></td><td>Vergi dairesi</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Vergi kodu (vergi kodlu yerelleştirmelerde)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>AltCrdName</code></td><td>Adresteki farklı unvan</td><td>nvarchar (100)</td></tr>
+<tr><td><code>GlblLocNum</code></td><td>Küresel yer numarası (GLN)</td><td>nvarchar (50)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="CRD7.html"><code>CRD7</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/02-is-ortaklari.md#crd1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

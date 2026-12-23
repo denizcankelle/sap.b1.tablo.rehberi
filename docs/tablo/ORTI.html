@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORTI tablosu: Elden çıkarma: belge başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One ORTI tablosu: Elden çıkarma: belge başlığı. 28 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, PostDate, DocDate, AssetDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ORTI.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ORTI", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ORTI.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m9">Duran Varlıklar</a></nav>
+<h1><code>ORTI</code> tablosu</h1>
+<p>Elden çıkarma: belge başlığı. SAP Business One veritabanında, Duran Varlıklar modülünde yer alır.</p>
+<p class="not">Satış veya hurdaya ayırma ile kayıttan düşülen varlıklar.</p>
+<p>Birincil anahtar: <code>DocEntry *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>PostDate</code></td><td>Kayıt tarihi</td><td>datetime</td></tr>
+<tr><td><code>DocDate</code></td><td>Belge tarihi</td><td>datetime</td></tr>
+<tr><td><code>AssetDate</code></td><td>Duran varlık değer tarihi</td><td>datetime</td></tr>
+<tr><td><code>DocStatus</code></td><td>Belge durumu *</td><td>char (1)</td></tr>
+<tr><td><code>DocType</code></td><td>Belge türü</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Mali yıl (dönem kategorisi)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Mali dönemin iç numarası</td><td>int</td></tr>
+<tr><td><code>DprArea</code></td><td>Amortisman alanı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TransId</code></td><td>Muhasebe fişinin iç numarası</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>Kaynak belgenin nesne türü</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedBy</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>Currency</code></td><td>Para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Belge kuru</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Belge toplamı, vergi dahil (yerel para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Belge toplamı, vergi dahil (döviz)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalSy</code></td><td>Belge toplamı, vergi dahil (sistem para birimi)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CancelDate</code></td><td>İptal tarihi</td><td>datetime</td></tr>
+<tr><td><code>Reference</code></td><td>Referans</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Comments</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Muhasebe fişi açıklaması</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BPLId</code></td><td>Şube numarası (çok şubeli kurulumda)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Şube adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ObjType</code></td><td>Nesne türü kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Son değişiklik tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>DprArea</code></td><td><a href="ODPA.html"><code>ODPA</code></a></td><td>DprArea = Code</td></tr>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="RTI1.html"><code>RTI1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/10-duran-varlik.md#orti">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

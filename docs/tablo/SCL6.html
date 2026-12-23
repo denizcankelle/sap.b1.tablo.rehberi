@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCL6 tablosu: Servis çağrısının teknisyen planı | SAP Business One</title>
+<meta name="description" content="SAP Business One SCL6 tablosu: Servis çağrısının teknisyen planı. 22 alanın Türkçe açıklaması ve tipi: SrcvCallID, Line, Technician, HandledBy, StartDate, EndDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/SCL6.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "SCL6", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/SCL6.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m12">Servis</a></nav>
+<h1><code>SCL6</code> tablosu</h1>
+<p>Servis çağrısının teknisyen planı. SAP Business One veritabanında, Servis modülünde yer alır.</p>
+<p>Birincil anahtar: <code>SrcvCallID, Line *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>SrcvCallID</code></td><td>Çağrının iç numarası</td><td>int</td></tr>
+<tr><td><code>Line</code></td><td>Satır numarası</td><td>smallint</td></tr>
+<tr><td><code>Technician</code></td><td>Teknisyen (çalışan numarası)</td><td>int</td></tr>
+<tr><td><code>HandledBy</code></td><td>Üstlenen kullanıcı</td><td>smallint</td></tr>
+<tr><td><code>StartDate</code></td><td>Başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>EndDate</code></td><td>Bitiş tarihi</td><td>datetime</td></tr>
+<tr><td><code>StartTime</code></td><td>Başlangıç saati</td><td>int</td></tr>
+<tr><td><code>EndTime</code></td><td>Bitiş saati</td><td>int</td></tr>
+<tr><td><code>Duration</code></td><td>Planlanan süre</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DurType</code></td><td>Süre birimi</td><td>char (1)</td></tr>
+<tr><td><code>ActualDur</code></td><td>Gerçekleşen süre</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActDurType</code></td><td>Gerçekleşen sürenin birimi</td><td>char (1)</td></tr>
+<tr><td><code>Address</code></td><td>Adres</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Street</code></td><td>Sokak, cadde</td><td>nvarchar (100)</td></tr>
+<tr><td><code>City</code></td><td>Şehir</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ChkInDate</code></td><td>Yere varış tarihi</td><td>datetime</td></tr>
+<tr><td><code>ChkInTime</code></td><td>Yere varış saati</td><td>int</td></tr>
+<tr><td><code>ChkOutDate</code></td><td>Yerden ayrılış tarihi</td><td>datetime</td></tr>
+<tr><td><code>ChkOutTime</code></td><td>Yerden ayrılış saati</td><td>int</td></tr>
+<tr><td><code>Close</code></td><td>Kapandı mı</td><td>char (1)</td></tr>
+<tr><td><code>Remark</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>SrcvCallID</code></td><td><a href="OSCL.html"><code>OSCL</code></a></td><td>SrcvCallID = callID</td></tr>
+<tr><td><code>Technician</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>Technician = empID</td></tr>
+<tr><td><code>HandledBy</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>HandledBy = USERID</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/13-servis.md#scl6">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

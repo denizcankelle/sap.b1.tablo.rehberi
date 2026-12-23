@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUGP tablosu: Ölçü birimi grupları | SAP Business One</title>
+<meta name="description" content="SAP Business One OUGP tablosu: Ölçü birimi grupları. 5 alanın Türkçe açıklaması ve tipi: UgpEntry, UgpCode, UgpName, BaseUom, Locked.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OUGP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OUGP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OUGP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OUGP</code> tablosu</h1>
+<p>Ölçü birimi grupları. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p>Birincil anahtar: <code>UgpEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>UgpEntry</code></td><td>Ölçü birimi grubunun iç numarası</td><td>int</td></tr>
+<tr><td><code>UgpCode</code></td><td>Grup kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>UgpName</code></td><td>Grup adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BaseUom</code></td><td>Temel ölçü biriminin iç numarası</td><td>int</td></tr>
+<tr><td><code>Locked</code></td><td>Kilitli mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>BaseUom</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>BaseUom = UomEntry</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OITM.html"><code>OITM</code></a>, <a href="UGP1.html"><code>UGP1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#ougp">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

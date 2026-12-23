@@ -1,0 +1,12 @@
+{
+  "tur": "sap",
+  "program": "SAP Business One",
+  "ad": "SAP Business One Tablo Rehberi",
+  "site": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/",
+  "depo": "https://github.com/denizcankelle/sap.b1.tablo.rehberi",
+  "renk": [
+    "#5b3a9c",
+    "#c3a9f5"
+  ],
+  "uyari": "* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır."
+}

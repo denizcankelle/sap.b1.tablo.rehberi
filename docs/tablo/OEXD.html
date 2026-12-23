@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OEXD tablosu: Belgedeki ek masraf türleri (nakliye, ambalaj gibi) | SAP Business One</title>
+<meta name="description" content="SAP Business One OEXD tablosu: Belgedeki ek masraf türleri (nakliye, ambalaj gibi). 15 alanın Türkçe açıklaması ve tipi: ExpnsCode, ExpnsName, RevAcct, ExpnsAcct, TaxLiable, VatGroupI.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OEXD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OEXD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OEXD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m11">İthalat ve Gümrük Masrafları</a></nav>
+<h1><code>OEXD</code> tablosu</h1>
+<p>Belgedeki ek masraf türleri (nakliye, ambalaj gibi). SAP Business One veritabanında, İthalat ve Gümrük Masrafları modülünde yer alır.</p>
+<p class="not">Satış ve satın alma belgelerine eklenen masraf türleridir. Belgedeki tutarlar 2 ve 3 numaralı alt tablolardadır.</p>
+<p>Birincil anahtar: <code>ExpnsCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ExpnsCode</code></td><td>Masraf numarası</td><td>int</td></tr>
+<tr><td><code>ExpnsName</code></td><td>Masraf adı</td><td>nvarchar (20)</td></tr>
+<tr><td><code>RevAcct</code></td><td>Gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpnsAcct</code></td><td>Gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TaxLiable</code></td><td>Vergiye tabi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>VatGroupI</code></td><td>Hesaplanan KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatGroupO</code></td><td>İndirilecek KDV grubu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DistrbMthd</code></td><td>Satırlara dağıtım yöntemi</td><td>char (1)</td></tr>
+<tr><td><code>BaseMethod</code></td><td>Hedef belgeye aktarma yöntemi</td><td>char (1)</td></tr>
+<tr><td><code>Stock</code></td><td>Stok maliyetine eklensin mi</td><td>char (1)</td></tr>
+<tr><td><code>RevFixSum</code></td><td>Sabit gelir tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpFixSum</code></td><td>Sabit gider tutarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Stopaja tabi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>RevAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>RevAcct = AcctCode</td></tr>
+<tr><td><code>ExpnsAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>ExpnsAcct = AcctCode</td></tr>
+<tr><td><code>VatGroupI</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroupI = Code</td></tr>
+<tr><td><code>VatGroupO</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroupO = Code</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="QUT2.html"><code>QUT2</code></a>, <a href="QUT3.html"><code>QUT3</code></a>, <a href="QUT4.html"><code>QUT4</code></a>, <a href="RDR2.html"><code>RDR2</code></a>, <a href="RDR3.html"><code>RDR3</code></a>, <a href="RDR4.html"><code>RDR4</code></a>, <a href="DLN2.html"><code>DLN2</code></a>, <a href="DLN3.html"><code>DLN3</code></a>, <a href="DLN4.html"><code>DLN4</code></a>, <a href="RRR2.html"><code>RRR2</code></a>, <a href="RRR3.html"><code>RRR3</code></a>, <a href="RRR4.html"><code>RRR4</code></a>, <a href="RDN2.html"><code>RDN2</code></a>, <a href="RDN3.html"><code>RDN3</code></a>, <a href="RDN4.html"><code>RDN4</code></a>, <a href="DPI2.html"><code>DPI2</code></a>, <a href="DPI3.html"><code>DPI3</code></a>, <a href="DPI4.html"><code>DPI4</code></a>, <a href="INV2.html"><code>INV2</code></a>, <a href="INV3.html"><code>INV3</code></a>, <a href="INV4.html"><code>INV4</code></a>, <a href="RIN2.html"><code>RIN2</code></a>, <a href="RIN3.html"><code>RIN3</code></a>, <a href="RIN4.html"><code>RIN4</code></a>, <a href="PRQ2.html"><code>PRQ2</code></a>, <a href="PRQ3.html"><code>PRQ3</code></a>, <a href="PRQ4.html"><code>PRQ4</code></a>, <a href="PQT2.html"><code>PQT2</code></a>, <a href="PQT3.html"><code>PQT3</code></a>, <a href="PQT4.html"><code>PQT4</code></a>, <a href="POR2.html"><code>POR2</code></a>, <a href="POR3.html"><code>POR3</code></a>, <a href="POR4.html"><code>POR4</code></a>, <a href="PDN2.html"><code>PDN2</code></a>, <a href="PDN3.html"><code>PDN3</code></a>, <a href="PDN4.html"><code>PDN4</code></a>, <a href="PRR2.html"><code>PRR2</code></a>, <a href="PRR3.html"><code>PRR3</code></a>, <a href="PRR4.html"><code>PRR4</code></a>, <a href="RPD2.html"><code>RPD2</code></a>, <a href="RPD3.html"><code>RPD3</code></a>, <a href="RPD4.html"><code>RPD4</code></a>, <a href="DPO2.html"><code>DPO2</code></a>, <a href="DPO3.html"><code>DPO3</code></a>, <a href="DPO4.html"><code>DPO4</code></a>, <a href="PCH2.html"><code>PCH2</code></a>, <a href="PCH3.html"><code>PCH3</code></a>, <a href="PCH4.html"><code>PCH4</code></a>, <a href="RPC2.html"><code>RPC2</code></a>, <a href="RPC3.html"><code>RPC3</code></a>, <a href="RPC4.html"><code>RPC4</code></a>, <a href="IGN2.html"><code>IGN2</code></a>, <a href="IGN3.html"><code>IGN3</code></a>, <a href="IGN4.html"><code>IGN4</code></a>, <a href="IGE2.html"><code>IGE2</code></a>, <a href="IGE3.html"><code>IGE3</code></a>, <a href="IGE4.html"><code>IGE4</code></a>, <a href="WTR2.html"><code>WTR2</code></a>, <a href="WTR3.html"><code>WTR3</code></a>, <a href="WTR4.html"><code>WTR4</code></a>, <a href="WTQ2.html"><code>WTQ2</code></a>, <a href="WTQ3.html"><code>WTQ3</code></a>, <a href="WTQ4.html"><code>WTQ4</code></a>, <a href="DRF2.html"><code>DRF2</code></a>, <a href="DRF3.html"><code>DRF3</code></a>, <a href="DRF4.html"><code>DRF4</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/12-ithalat.md#oexd">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

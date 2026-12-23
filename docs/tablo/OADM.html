@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OADM tablosu: Şirket ayarları: ad, para birimi, ondalık sayıları | SAP Business One</title>
+<meta name="description" content="SAP Business One OADM tablosu: Şirket ayarları: ad, para birimi, ondalık sayıları. 22 alanın Türkçe açıklaması ve tipi: Code, CompnyName, CompnyAddr, Country, MainCurncy, SysCurrncy.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OADM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OADM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OADM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m16">Yönetim, Kullanıcı Alanları ve Onay</a></nav>
+<h1><code>OADM</code> tablosu</h1>
+<p>Şirket ayarları: ad, para birimi, ondalık sayıları. SAP Business One veritabanında, Yönetim, Kullanıcı Alanları ve Onay modülünde yer alır.</p>
+<p class="not">Tek satırlıdır.</p>
+<p>Birincil anahtar: <code>Code</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Kayıt kodu</td><td>int</td></tr>
+<tr><td><code>CompnyName</code></td><td>Şirket adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CompnyAddr</code></td><td>Şirket adresi</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Country</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MainCurncy</code></td><td>Yerel para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SysCurrncy</code></td><td>Sistem para birimi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DirectRate</code></td><td>Kurun yönü (doğrudan veya dolaylı)</td><td>char (1)</td></tr>
+<tr><td><code>TaxIdNum</code></td><td>Vergi numarası</td><td>nvarchar (32)</td></tr>
+<tr><td><code>RevOffice</code></td><td>Vergi dairesi</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SumDec</code></td><td>Tutarlardaki ondalık sayısı</td><td>smallint</td></tr>
+<tr><td><code>PriceDec</code></td><td>Fiyatlardaki ondalık sayısı</td><td>smallint</td></tr>
+<tr><td><code>QtyDec</code></td><td>Miktarlardaki ondalık sayısı</td><td>smallint</td></tr>
+<tr><td><code>RateDec</code></td><td>Kurlardaki ondalık sayısı</td><td>smallint</td></tr>
+<tr><td><code>PercentDec</code></td><td>Yüzdelerdeki ondalık sayısı</td><td>smallint</td></tr>
+<tr><td><code>DecSep</code></td><td>Ondalık ayırıcı</td><td>char (1)</td></tr>
+<tr><td><code>ThousSep</code></td><td>Binlik ayırıcı</td><td>char (1)</td></tr>
+<tr><td><code>DateFormat</code></td><td>Tarih biçimi</td><td>char (1)</td></tr>
+<tr><td><code>DfltWhs</code></td><td>Varsayılan depo</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DfltSlp</code></td><td>Varsayılan satış elemanı</td><td>smallint</td></tr>
+<tr><td><code>ContInvnt</code></td><td>Sürekli envanter kullanılıyor mu (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>MltpBrnchs</code></td><td>Çok şubeli çalışma açık mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>CurrPeriod</code></td><td>Geçerli dönem</td><td>nvarchar (10)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>MainCurncy</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>MainCurncy = CurrCode</td></tr>
+<tr><td><code>SysCurrncy</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>SysCurrncy = CurrCode</td></tr>
+<tr><td><code>DfltWhs</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>DfltWhs = WhsCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/17-yonetim.md#oadm">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

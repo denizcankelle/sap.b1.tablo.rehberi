@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITL tablosu: Seri/parti hareketleri başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One OITL tablosu: Seri/parti hareketleri başlığı. 25 alanın Türkçe açıklaması ve tipi: LogEntry, TransId, ItemCode, ItemName, ManagedBy, DocType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITL.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITL", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITL.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OITL</code> tablosu</h1>
+<p>Seri/parti hareketleri başlığı. SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p class="not">Bir belge satırındaki seri veya partileri bulmak için: <code>DocType</code>, <code>DocEntry</code> ve <code>DocLine</code> ile bu tabloyu, <code>LogEntry</code> ile <code>ITL1</code>&#x27;i, <code>MdAbsEntry</code> ile <code>OBTN</code> veya <code>OSRN</code>&#x27;yi bağlayın.</p>
+<p>Birincil anahtar: <code>LogEntry *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>LogEntry</code></td><td>Hareketin numarası</td><td>int</td></tr>
+<tr><td><code>TransId</code></td><td>Hareket grubu numarası</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Kalem adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ManagedBy</code></td><td>Takip türü (10000044: Parti, 10000045: Seri)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Belgenin nesne türü</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocLine</code></td><td>Belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>BaseType</code></td><td>Kaynak belgenin nesne türü; kaynak yoksa -1</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Kaynak belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Kaynak belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>ApplyType</code></td><td>Uygulanan belgenin nesne türü</td><td>int</td></tr>
+<tr><td><code>ApplyEntry</code></td><td>Uygulanan belgenin iç numarası</td><td>int</td></tr>
+<tr><td><code>ApplyLine</code></td><td>Uygulanan belgenin satır numarası</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Muhatap kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Muhatap adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DocQty</code></td><td>Belgedeki miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockQty</code></td><td>Stok miktarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DefinedQty</code></td><td>Tanımlanan miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockEff</code></td><td>Stok etkisi (1: Stoku etkiler) *</td><td>int</td></tr>
+<tr><td><code>LocType</code></td><td>Yer türü (64: Depo)</td><td>smallint</td></tr>
+<tr><td><code>LocCode</code></td><td>Yer (depo) kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>LocCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>LocCode = WhsCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ITL1.html"><code>ITL1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oitl">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

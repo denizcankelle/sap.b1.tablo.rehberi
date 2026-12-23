@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODRN tablosu: Amortisman çalıştırması başlığı | SAP Business One</title>
+<meta name="description" content="SAP Business One ODRN tablosu: Amortisman çalıştırması başlığı. 15 alanın Türkçe açıklaması ve tipi: DocEntry, DocNum, Series, DprArea, Status, Canceled.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODRN.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODRN", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODRN.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m9">Duran Varlıklar</a></nav>
+<h1><code>ODRN</code> tablosu</h1>
+<p>Amortisman çalıştırması başlığı. SAP Business One veritabanında, Duran Varlıklar modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DocEntry *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Belge numarası (ekranda görünen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numara serisi</td><td>int</td></tr>
+<tr><td><code>DprArea</code></td><td>Amortisman alanı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Status</code></td><td>Durum</td><td>char (1)</td></tr>
+<tr><td><code>Canceled</code></td><td>İptal edildi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>RefDate</code></td><td>Kayıt tarihi (muhasebe tarihi)</td><td>datetime</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Mali yıl (dönem kategorisi)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>PostPeriod</code></td><td>Kaydedilen alt dönem</td><td>int</td></tr>
+<tr><td><code>KeyDate</code></td><td>Hangi tarihe kadar hesaplandığı</td><td>datetime</td></tr>
+<tr><td><code>NumOfJEs</code></td><td>Oluşan fiş sayısı</td><td>int</td></tr>
+<tr><td><code>SumOfDpr</code></td><td>Toplam amortisman</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SumByPro</code></td><td>Projeye göre toplansın mı</td><td>char (1)</td></tr>
+<tr><td><code>SumByDistr</code></td><td>Dağıtım kuralına göre toplansın mı</td><td>char (1)</td></tr>
+<tr><td><code>Remarks</code></td><td>Açıklama</td><td>nvarchar (32)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>DprArea</code></td><td><a href="ODPA.html"><code>ODPA</code></a></td><td>DprArea = Code</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="DRN1.html"><code>DRN1</code></a>, <a href="DRN2.html"><code>DRN2</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/10-duran-varlik.md#odrn">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

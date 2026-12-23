@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OACP tablosu: Dönem kategorileri: mali yıl ve o yılın varsayılan hesapları | SAP Business One</title>
+<meta name="description" content="SAP Business One OACP tablosu: Dönem kategorileri: mali yıl ve o yılın varsayılan hesapları. 15 alanın Türkçe açıklaması ve tipi: AbsEntry, PeriodCat, PeriodName, FinancYear, Year, SubType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OACP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OACP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OACP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m0">Finans ve Muhasebe</a></nav>
+<h1><code>OACP</code> tablosu</h1>
+<p>Dönem kategorileri: mali yıl ve o yılın varsayılan hesapları. SAP Business One veritabanında, Finans ve Muhasebe modülünde yer alır.</p>
+<p class="not">Varsayılan hesaplar (gelir, gider, KDV, kur farkı gibi) <code>LinkAct_</code> alanlarında ve bu tablonun diğer hesap alanlarında tutulur.</p>
+<p>Birincil anahtar: <code>AbsEntry</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>İç numara (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Dönem kategorisi</td><td>nvarchar (10)</td></tr>
+<tr><td><code>PeriodName</code></td><td>Dönem adı</td><td>nvarchar (20)</td></tr>
+<tr><td><code>FinancYear</code></td><td>Mali yılın başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>Year</code></td><td>Mali yıl</td><td>smallint</td></tr>
+<tr><td><code>SubType</code></td><td>Alt dönem türü (Y: Yıl, Q: Çeyrek, M: Ay, D: Gün)</td><td>char (1)</td></tr>
+<tr><td><code>PeriodNum</code></td><td>Alt dönem sayısı</td><td>int</td></tr>
+<tr><td><code>F_RefDate</code></td><td>Kayıt tarihi başlangıcı</td><td>datetime</td></tr>
+<tr><td><code>T_RefDate</code></td><td>Kayıt tarihi bitişi</td><td>datetime</td></tr>
+<tr><td><code>DfltIncom</code></td><td>Varsayılan gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DfltExpn</code></td><td>Varsayılan gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>COGM_Act</code></td><td>Varsayılan satılan malın maliyeti hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DftStockOB</code></td><td>Varsayılan açılış stoku hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RturnngAct</code></td><td>Varsayılan satış iade hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PricDifAct</code></td><td>Varsayılan fiyat farkı hesabı</td><td>nvarchar (15)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DfltIncom</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DfltIncom = AcctCode</td></tr>
+<tr><td><code>DfltExpn</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DfltExpn = AcctCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OFPR.html"><code>OFPR</code></a>, <a href="ITM7.html"><code>ITM7</code></a>, <a href="ITM8.html"><code>ITM8</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/01-finans.md#oacp">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

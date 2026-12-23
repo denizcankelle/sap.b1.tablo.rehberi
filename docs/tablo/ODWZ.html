@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODWZ tablosu: İhtar sihirbazı çalıştırmaları: gecikmiş alacak mektupları | SAP Business One</title>
+<meta name="description" content="SAP Business One ODWZ tablosu: İhtar sihirbazı çalıştırmaları: gecikmiş alacak mektupları. 13 alanın Türkçe açıklaması ve tipi: WizardId, WizardName, CreateDate, Status, ToPayDate, DunLevel.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODWZ.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODWZ", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODWZ.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m10">Vergi, Stopaj ve İhtar</a></nav>
+<h1><code>ODWZ</code> tablosu</h1>
+<p>İhtar sihirbazı çalıştırmaları: gecikmiş alacak mektupları. SAP Business One veritabanında, Vergi, Stopaj ve İhtar modülünde yer alır.</p>
+<p class="not">İhtar koşulları <code>ODUT</code>, mektup metinleri <code>ODUN</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>WizardId</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>WizardId</code></td><td>Çalıştırma numarası</td><td>int</td></tr>
+<tr><td><code>WizardName</code></td><td>Çalıştırma adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Oluşturulma tarihi</td><td>datetime</td></tr>
+<tr><td><code>Status</code></td><td>Sihirbazın durumu</td><td>char (1)</td></tr>
+<tr><td><code>ToPayDate</code></td><td>Son ödeme tarihi</td><td>datetime</td></tr>
+<tr><td><code>DunLevel</code></td><td>İhtar seviyesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DunTerm</code></td><td>İhtar koşulu</td><td>nvarchar (25)</td></tr>
+<tr><td><code>FromDate</code></td><td>Başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>ToDate</code></td><td>Bitiş tarihi</td><td>datetime</td></tr>
+<tr><td><code>FrmDueDate</code></td><td>Vade başlangıcı süzgeci</td><td>datetime</td></tr>
+<tr><td><code>ToDueDate</code></td><td>Vade bitişi süzgeci</td><td>datetime</td></tr>
+<tr><td><code>ManualJEs</code></td><td>Elle girilen fişler dahil mi</td><td>char (1)</td></tr>
+<tr><td><code>Remarks</code></td><td>Açıklama</td><td>nvarchar (254)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DunTerm</code></td><td><a href="ODUT.html"><code>ODUT</code></a></td><td>DunTerm = TermCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="DWZ1.html"><code>DWZ1</code></a>, <a href="DWZ3.html"><code>DWZ3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/11-vergi.md#odwz">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

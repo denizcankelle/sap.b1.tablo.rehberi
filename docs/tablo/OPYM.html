@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPYM tablosu: Ödeme yöntemleri (toplu ödeme için) | SAP Business One</title>
+<meta name="description" content="SAP Business One OPYM tablosu: Ödeme yöntemleri (toplu ödeme için). 12 alanın Türkçe açıklaması ve tipi: PayMethCod, Descript, Type, BankTransf, Active, MinAmount.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OPYM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OPYM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OPYM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
+<h1><code>OPYM</code> tablosu</h1>
+<p>Ödeme yöntemleri (toplu ödeme için). SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p>Birincil anahtar: <code>PayMethCod</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>PayMethCod</code></td><td>Ödeme yöntemi kodu</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Descript</code></td><td>Açıklama</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Type</code></td><td>Yönü (I: Gelen, O: Giden) *</td><td>char (1)</td></tr>
+<tr><td><code>BankTransf</code></td><td>Ödeme aracı (çek, havale, senet)</td><td>char (1)</td></tr>
+<tr><td><code>Active</code></td><td>Etkin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>MinAmount</code></td><td>En düşük tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxAmount</code></td><td>En yüksek tutar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BnkDflt</code></td><td>Varsayılan banka kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BankCountr</code></td><td>Bankanın ülkesi</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DflAccount</code></td><td>Varsayılan banka hesabı</td><td>nvarchar (50)</td></tr>
+<tr><td><code>GLAccount</code></td><td>Ana hesap</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Format</code></td><td>Banka dosyası biçimi</td><td>nvarchar (11)</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>GLAccount</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>GLAccount = AcctCode</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="OOAT.html"><code>OOAT</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="PWZ3.html"><code>PWZ3</code></a>, <a href="ODRF.html"><code>ODRF</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#opym">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

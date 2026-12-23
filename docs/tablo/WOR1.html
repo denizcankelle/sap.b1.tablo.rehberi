@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WOR1 tablosu: Üretim emri bileşenleri ve kaynakları | SAP Business One</title>
+<meta name="description" content="SAP Business One WOR1 tablosu: Üretim emri bileşenleri ve kaynakları. 25 alanın Türkçe açıklaması ve tipi: DocEntry, LineNum, VisOrder, ItemType, ItemCode, ItemName.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/WOR1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "WOR1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/WOR1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m8">Üretim ve MRP</a></nav>
+<h1><code>WOR1</code> tablosu</h1>
+<p>Üretim emri bileşenleri ve kaynakları. SAP Business One veritabanında, Üretim ve MRP modülünde yer alır.</p>
+<p>Birincil anahtar: <code>DocEntry, LineNum *</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Belgenin iç numarası (kayıt anahtarı)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Satır numarası</td><td>int</td></tr>
+<tr><td><code>VisOrder</code></td><td>Satırın ekrandaki sırası</td><td>int</td></tr>
+<tr><td><code>ItemType</code></td><td>Satır türü (4: Kalem, 290: Kaynak, -18: Metin) *</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Bileşen veya kaynak kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Bileşen adı</td><td>nvarchar</td></tr>
+<tr><td><code>BaseQty</code></td><td>Bir birim ürün için miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PlannedQty</code></td><td>Planlanan miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IssuedQty</code></td><td>Çıkışı yapılan miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AdditQty</code></td><td>Ek miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IssueType</code></td><td>Çıkış yöntemi (M: Elle, B: Otomatik düşüm)</td><td>char (1)</td></tr>
+<tr><td><code>wareHouse</code></td><td>Depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>UomCode</code></td><td>Ölçü birimi kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>StageId</code></td><td>Rota aşaması</td><td>int</td></tr>
+<tr><td><code>StartDate</code></td><td>Başlangıç tarihi</td><td>datetime</td></tr>
+<tr><td><code>EndDate</code></td><td>Bitiş tarihi</td><td>datetime</td></tr>
+<tr><td><code>Status</code></td><td>Satır durumu</td><td>char (1)</td></tr>
+<tr><td><code>WipActCode</code></td><td>Yarı mamul hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CompTotal</code></td><td>Bileşenin toplam maliyeti</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Ayırma durumu</td><td>char (1)</td></tr>
+<tr><td><code>ReleaseQty</code></td><td>Ayırmaya verilen miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PickQty</code></td><td>Toplanan miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OcrCode</code></td><td>1. boyutun dağıtım kuralı (masraf merkezi)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Proje kodu</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LineText</code></td><td>Satır metni</td><td>ntext</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OWOR.html"><code>OWOR</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode, ItemType = 4</td></tr>
+<tr><td><code>wareHouse</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>wareHouse = WhsCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/09-uretim.md#wor1">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

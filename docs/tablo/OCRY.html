@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCRY tablosu: Ülkeler | SAP Business One</title>
+<meta name="description" content="SAP Business One OCRY tablosu: Ülkeler. 10 alanın Türkçe açıklaması ve tipi: Code, Name, AddrFormat, ReportCode, IsEC, TaxIdDigts.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRY.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCRY", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRY.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m1">İş Ortakları</a></nav>
+<h1><code>OCRY</code> tablosu</h1>
+<p>Ülkeler. SAP Business One veritabanında, İş Ortakları modülünde yer alır.</p>
+<p>Birincil anahtar: <code>Code</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Ülke kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Name</code></td><td>Ülke adı</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AddrFormat</code></td><td>Adres biçimi</td><td>smallint</td></tr>
+<tr><td><code>ReportCode</code></td><td>Rapor kodu</td><td>nvarchar (3)</td></tr>
+<tr><td><code>IsEC</code></td><td>AB üyesi mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>TaxIdDigts</code></td><td>Vergi numarası hane sayısı</td><td>smallint</td></tr>
+<tr><td><code>BnkCodDgts</code></td><td>Banka kodu hane sayısı</td><td>int</td></tr>
+<tr><td><code>ValIban</code></td><td>IBAN denetlensin mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>ISO2Code</code></td><td>ISO iki harfli kod</td><td>nvarchar</td></tr>
+<tr><td><code>ISO3Code</code></td><td>ISO üç harfli kod</td><td>nvarchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>AddrFormat</code></td><td><a href="OADF.html"><code>OADF</code></a></td><td>AddrFormat = Code</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="OCRD.html"><code>OCRD</code></a>, <a href="CRD1.html"><code>CRD1</code></a>, <a href="OCRB.html"><code>OCRB</code></a>, <a href="OCST.html"><code>OCST</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OLCT.html"><code>OLCT</code></a>, <a href="TGG1.html"><code>TGG1</code></a>, <a href="ODSC.html"><code>ODSC</code></a>, <a href="DSC1.html"><code>DSC1</code></a>, <a href="OCRC.html"><code>OCRC</code></a>, <a href="SCL6.html"><code>SCL6</code></a>, <a href="OADM.html"><code>OADM</code></a>, <a href="ADM1.html"><code>ADM1</code></a>, <a href="OBPL.html"><code>OBPL</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/02-is-ortaklari.md#ocry">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

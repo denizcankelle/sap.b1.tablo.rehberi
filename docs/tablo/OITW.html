@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITW tablosu: Kalemin depo bazında miktarları ve hesapları (depo bakiyesi) | SAP Business One</title>
+<meta name="description" content="SAP Business One OITW tablosu: Kalemin depo bazında miktarları ve hesapları (depo bakiyesi). 23 alanın Türkçe açıklaması ve tipi: ItemCode, WhsCode, OnHand, IsCommited, OnOrder, AvgPrice.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITW.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Tablo Rehberi", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITW", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITW.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m4">Stok ve Depo</a></nav>
+<h1><code>OITW</code> tablosu</h1>
+<p>Kalemin depo bazında miktarları ve hesapları (depo bakiyesi). SAP Business One veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p class="not">Her kalem için her depoda bir satır vardır; miktarı sıfır olanları ayrıca eleyin.</p>
+<p>Birincil anahtar: <code>ItemCode, WhsCode</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td>Kalem (stok) kodu</td><td>nvarchar (50)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Depo kodu</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OnHand</code></td><td>Eldeki miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsCommited</code></td><td>Ayrılan miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OnOrder</code></td><td>Beklenen miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AvgPrice</code></td><td>Depodaki birim maliyet</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockValue</code></td><td>Depodaki stok değeri</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MinStock</code></td><td>En düşük stok</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxStock</code></td><td>En yüksek stok</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MinOrder</code></td><td>En düşük sipariş miktarı</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Counted</code></td><td>Sayılan miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WasCounted</code></td><td>Sayıldı mı (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>Consig</code></td><td>Konsinye miktar</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Locked</code></td><td>Kalem bu depoda kilitli mi (Y: Evet, N: Hayır)</td><td>char (1)</td></tr>
+<tr><td><code>BalInvntAc</code></td><td>Stok hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SaleCostAc</code></td><td>Satılan malın maliyeti hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TransferAc</code></td><td>Dağıtım hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevenuesAc</code></td><td>Gelir hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VarianceAc</code></td><td>Sapma hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PriceDifAc</code></td><td>Fiyat farkı hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReturnAc</code></td><td>Satış iade hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpensesAc</code></td><td>Gider hesabı</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DftBinAbs</code></td><td>Varsayılan raf yerinin iç numarası</td><td>int</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+<tr><td><code>BalInvntAc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalInvntAc = AcctCode</td></tr>
+<tr><td><code>DftBinAbs</code></td><td><a href="OBIN.html"><code>OBIN</code></a></td><td>DftBinAbs = AbsEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/05-stok.md#oitw">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* açık kaynaklarda doğrulanamadı, - tipi bilinmiyor; kendi sisteminizde kontrol edin. Alanların tamamı değil, öne çıkanlar listelenir. SAP'nin resmî dokümanı değildir. SAP ve SAP Business One, SAP SE'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>
