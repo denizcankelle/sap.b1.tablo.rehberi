@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSPP table: Special prices for business partners | SAP Business One</title>
+<meta name="description" content="SAP Business One table OSPP: Special prices for business partners. Descriptions and types of its 10 fields: ItemCode, CardCode, ListNum, Price, Currency, Discount.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSPP.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OSPP.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSPP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OSPP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSPP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m6">Pricing, Discounts and Campaigns</a></nav>
+<h1><code>OSPP</code> table</h1>
+<p>Special prices for business partners. Part of the Pricing, Discounts and Campaigns module in the SAP Business One database.</p>
+<p class="not">If <code>CardCode</code> is <code>*1</code>, <code>*2</code> and so on, the record belongs not to a business partner but to the price list with that number (period and volume discounts).</p>
+<p>Primary key: <code>ItemCode, CardCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code, or <code>*</code> and the price list number</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ListNum</code></td><td>Price list number</td><td>smallint</td></tr>
+<tr><td><code>Price</code></td><td>Special price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Discount</code></td><td>Discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AutoUpdt</code></td><td>Update together with the list? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Valid</code></td><td>Valid? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>ValidTo</code></td><td>End of validity</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>ListNum</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>ListNum = ListNum</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ASPP.html"><code>ASPP</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/07-fiyat.md#ospp">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OSPP.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

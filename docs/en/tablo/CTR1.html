@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTR1 table: Items covered by the service contract | SAP Business One</title>
+<meta name="description" content="SAP Business One table CTR1: Items covered by the service contract. Descriptions and types of its 12 fields: ContractID, Line, ItemCode, ItemName, ItemGroup, ItmGrpName.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CTR1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CTR1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CTR1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CTR1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CTR1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m12">Service</a></nav>
+<h1><code>CTR1</code> table</h1>
+<p>Items covered by the service contract. Part of the Service module in the SAP Business One database.</p>
+<p>Primary key: <code>ContractID, Line *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ContractID</code></td><td>Contract number</td><td>int</td></tr>
+<tr><td><code>Line</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Item name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ItemGroup</code></td><td>Item group</td><td>smallint</td></tr>
+<tr><td><code>ItmGrpName</code></td><td>Item group name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ManufSN</code></td><td>Manufacturer serial number</td><td>nvarchar (36)</td></tr>
+<tr><td><code>InternalSN</code></td><td>Serial number</td><td>nvarchar (36)</td></tr>
+<tr><td><code>InsID</code></td><td>Equipment card number</td><td>int</td></tr>
+<tr><td><code>StartDate</code></td><td>Start date</td><td>datetime</td></tr>
+<tr><td><code>EndDate</code></td><td>End date</td><td>datetime</td></tr>
+<tr><td><code>TermDate</code></td><td>Termination date</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ContractID</code></td><td><a href="OCTR.html"><code>OCTR</code></a></td><td>ContractID = ContractID</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>ItemGroup</code></td><td><a href="OITB.html"><code>OITB</code></a></td><td>ItemGroup = ItmsGrpCod</td></tr>
+<tr><td><code>InsID</code></td><td><a href="OINS.html"><code>OINS</code></a></td><td>InsID = insID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ACT1.html"><code>ACT1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/13-servis.md#ctr1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/CTR1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

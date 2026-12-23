@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBGT table: Annual budget per account | SAP Business One</title>
+<meta name="description" content="SAP Business One table OBGT: Annual budget per account. Descriptions and types of its 13 fields: AbsId, Instance, AcctCode, BgdCode, FinancYear, FatherCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBGT.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBGT.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBGT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBGT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBGT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OBGT</code> table</h1>
+<p>Annual budget per account. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p>Primary key: <code>AbsId</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsId</code></td><td>Internal number of the budget record</td><td>int</td></tr>
+<tr><td><code>Instance</code></td><td>Budget scenario</td><td>int</td></tr>
+<tr><td><code>AcctCode</code></td><td>G/L account code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BgdCode</code></td><td>Budget distribution method</td><td>int</td></tr>
+<tr><td><code>FinancYear</code></td><td>Start of the fiscal year</td><td>datetime</td></tr>
+<tr><td><code>FatherCode</code></td><td>Parent account code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FthrPrcnt</code></td><td>Share in the parent account (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebLTotal</code></td><td>Annual debit budget (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredLTotal</code></td><td>Annual credit budget (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebSTotal</code></td><td>Annual debit budget (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredSTotal</code></td><td>Annual credit budget (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebRLTotal</code></td><td>Actual debit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CrdRLTotal</code></td><td>Actual credit (local currency)</td><td>numeric (19,6)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Instance</code></td><td><a href="OBGS.html"><code>OBGS</code></a></td><td>Instance = AbsId</td></tr>
+<tr><td><code>AcctCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AcctCode = AcctCode</td></tr>
+<tr><td><code>BgdCode</code></td><td><a href="OBGD.html"><code>OBGD</code></a></td><td>BgdCode = BgdCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="BGT1.html"><code>BGT1</code></a>, <a href="BGT2.html"><code>BGT2</code></a>, <a href="BGT3.html"><code>BGT3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#obgt">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OBGT.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

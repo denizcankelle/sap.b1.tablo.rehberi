@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITT1 table: BOM components | SAP Business One</title>
+<meta name="description" content="SAP Business One table ITT1: BOM components. Descriptions and types of its 20 fields: Father, ChildNum, VisOrder, Type, Code, ItemName.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ITT1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ITT1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ITT1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ITT1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ITT1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
+<h1><code>ITT1</code> table</h1>
+<p>BOM components. Part of the Production and MRP module in the SAP Business One database.</p>
+<p class="not">Requirement per unit: <code>ITT1.Quantity / OITT.Qauntity</code>.</p>
+<p>Primary key: <code>Father, ChildNum *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Father</code></td><td>Parent item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ChildNum</code></td><td>Number of the component line</td><td>int</td></tr>
+<tr><td><code>VisOrder</code></td><td>Order of the line on screen</td><td>int</td></tr>
+<tr><td><code>Type</code></td><td>Component type (4: Item, 290: Resource, -18: Text) *</td><td>int</td></tr>
+<tr><td><code>Code</code></td><td>Component code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Component name</td><td>nvarchar</td></tr>
+<tr><td><code>Quantity</code></td><td>Component quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AddQuantit</code></td><td>Additional quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Uom</code></td><td>Unit of measure</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Warehouse</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>IssueMthd</code></td><td>Issue method (M: Manual, B: Backflush)</td><td>char (1)</td></tr>
+<tr><td><code>Price</code></td><td>Unit price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>PriceList</code></td><td>Price list number</td><td>smallint</td></tr>
+<tr><td><code>WipActCode</code></td><td>WIP account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StageId</code></td><td>Route stage</td><td>int</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LineText</code></td><td>Line text</td><td>ntext</td></tr>
+<tr><td><code>Comment</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Father</code></td><td><a href="OITT.html"><code>OITT</code></a></td><td>Father = Code</td></tr>
+<tr><td><code>Code</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>Code = ItemCode, Type = 4</td></tr>
+<tr><td><code>Warehouse</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>Warehouse = WhsCode</td></tr>
+<tr><td><code>PriceList</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>PriceList = ListNum</td></tr>
+<tr><td><code>WipActCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>WipActCode = AcctCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ATT1.html"><code>ATT1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#itt1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ITT1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPM2 table: Documents cleared by the outgoing payment | SAP Business One</title>
+<meta name="description" content="SAP Business One table VPM2: Documents cleared by the outgoing payment. Descriptions and types of its 14 fields: DocNum, InvoiceId, DocEntry, InvType, DocLine, InstId.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/VPM2.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/VPM2.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/VPM2.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "VPM2", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/VPM2.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m7">Banking, Cash, Checks and Bills of Exchange</a></nav>
+<h1><code>VPM2</code> table</h1>
+<p>Documents cleared by the outgoing payment. Part of the Banking, Cash, Checks and Bills of Exchange module in the SAP Business One database.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td>Internal number of the outgoing payment (<code>OVPM.DocEntry</code>)</td><td>int</td></tr>
+<tr><td><code>InvoiceId</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the cleared document</td><td>int</td></tr>
+<tr><td><code>InvType</code></td><td>Object type of the cleared document (such as 18: A/P invoice, 19: A/P credit memo, 204: Down payment invoice, 30: Journal entry)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocLine</code></td><td>Line number of the cleared journal entry</td><td>int</td></tr>
+<tr><td><code>InstId</code></td><td>Installment number</td><td>smallint</td></tr>
+<tr><td><code>SumApplied</code></td><td>Cleared amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AppliedFC</code></td><td>Cleared amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AppliedSys</code></td><td>Cleared amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>vatApplied</code></td><td>Cleared VAT</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Dcount</code></td><td>Cash discount rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DcntSum</code></td><td>Cash discount amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WtAppld</code></td><td>Applied withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTransId</code></td><td>Journal entry of the cleared document</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td><a href="OVPM.html"><code>OVPM</code></a></td><td>DocNum = DocEntry</td></tr>
+<tr><td><code>DocEntry</code></td><td><a href="OPCH.html"><code>OPCH</code></a></td><td>DocEntry = DocEntry, InvType = 18</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/08-banka.md#vpm2">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/VPM2.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

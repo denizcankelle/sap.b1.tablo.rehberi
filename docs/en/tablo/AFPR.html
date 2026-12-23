@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFPR table: History of OFPR: posting periods | SAP Business One</title>
+<meta name="description" content="SAP Business One table AFPR: History of OFPR: posting periods. Descriptions and types of its 13 fields: AbsEntry, LogInstanc, Code, Name, Category, SubNum.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/AFPR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/AFPR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/AFPR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "AFPR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/AFPR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m19">History (Change Logs)</a></nav>
+<h1><code>AFPR</code> table</h1>
+<p>History of OFPR: posting periods. Part of the History (Change Logs) module in the SAP Business One database.</p>
+<p class="not">When a record changes, its previous version is written here. The fields are the same as in <code>OFPR</code>; only the main ones are listed here.</p>
+<p>Primary key: <code>AbsEntry, LogInstanc *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change order; increases with every change to the record</td><td>int</td></tr>
+<tr><td><code>Code</code></td><td>Period code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Name</code></td><td>Period name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Category</code></td><td>Period category (fiscal year definition)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>SubNum</code></td><td>Order of the subperiod within the year</td><td>int</td></tr>
+<tr><td><code>F_RefDate</code></td><td>Posting date from</td><td>datetime</td></tr>
+<tr><td><code>T_RefDate</code></td><td>Posting date to</td><td>datetime</td></tr>
+<tr><td><code>F_DueDate</code></td><td>Allowed due date from</td><td>datetime</td></tr>
+<tr><td><code>T_DueDate</code></td><td>Allowed due date to</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who made the change</td><td>smallint</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Change date</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>AbsEntry = AbsEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/20-gecmis.md#afpr">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/AFPR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

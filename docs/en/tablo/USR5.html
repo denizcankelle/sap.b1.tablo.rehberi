@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USR5 table: User login records | SAP Business One</title>
+<meta name="description" content="SAP Business One table USR5: User login records. Descriptions and types of its 10 fields: UserCode, Action, ActionBy, Date, Time, ClientIP.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/USR5.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/USR5.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/USR5.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "USR5", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/USR5.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>USR5</code> table</h1>
+<p>User login records. Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>UserCode</code></td><td>User code</td><td>nvarchar (25)</td></tr>
+<tr><td><code>Action</code></td><td>Action performed (such as login or logout)</td><td>char (1)</td></tr>
+<tr><td><code>ActionBy</code></td><td>User who performed the action</td><td>nvarchar (25)</td></tr>
+<tr><td><code>Date</code></td><td>Date</td><td>datetime</td></tr>
+<tr><td><code>Time</code></td><td>Time</td><td>int</td></tr>
+<tr><td><code>ClientIP</code></td><td>IP address of the computer</td><td>nvarchar (200)</td></tr>
+<tr><td><code>ClientName</code></td><td>Computer name</td><td>nvarchar (32)</td></tr>
+<tr><td><code>ProcName</code></td><td>Program used to log in</td><td>nvarchar (80)</td></tr>
+<tr><td><code>ReasonDesc</code></td><td>Reason description</td><td>nvarchar (250)</td></tr>
+<tr><td><code>LogoutTime</code></td><td>Logout time</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>UserCode</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserCode = USER_CODE</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#usr5">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/USR5.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

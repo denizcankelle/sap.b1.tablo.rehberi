@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATC1 table: Attachments | SAP Business One</title>
+<meta name="description" content="SAP Business One table ATC1: Attachments. Descriptions and types of its 9 fields: AbsEntry, Line, FileName, FileExt, srcPath, trgtPath.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ATC1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ATC1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ATC1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ATC1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ATC1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>ATC1</code> table</h1>
+<p>Attachments. Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p>Primary key: <code>AbsEntry, Line *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Attachment record number</td><td>int</td></tr>
+<tr><td><code>Line</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>FileName</code></td><td>File name (without extension)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>FileExt</code></td><td>File extension</td><td>nvarchar (8)</td></tr>
+<tr><td><code>srcPath</code></td><td>Source folder</td><td>ntext</td></tr>
+<tr><td><code>trgtPath</code></td><td>Target folder</td><td>ntext</td></tr>
+<tr><td><code>Date</code></td><td>Date added</td><td>datetime</td></tr>
+<tr><td><code>UsrID</code></td><td>User who added it</td><td>int</td></tr>
+<tr><td><code>FreeText</code></td><td>Free text</td><td>nvarchar (100)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AbsEntry = AbsEntry</td></tr>
+<tr><td><code>UsrID</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UsrID = USERID</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#atc1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ATC1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

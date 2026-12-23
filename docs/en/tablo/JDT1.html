@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JDT1 table: Journal entry lines | SAP Business One</title>
+<meta name="description" content="SAP Business One table JDT1: Journal entry lines. Descriptions and types of its 136 fields: TransId, Line_ID, Account, ShortName, ContraAct, Debit.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/JDT1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/JDT1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/JDT1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "JDT1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/JDT1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>JDT1</code> table</h1>
+<p>Journal entry lines. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">Account balances, the trial balance and business partner statements come from this table.</p>
+<p class="not"><code>ShortName</code> holds the business partner code on business partner lines and the G/L account code on other lines. <code>Account</code> is always the G/L account (the control account for a business partner).</p>
+<p>Primary key: <code>TransId, Line_ID</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>TransId</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>Line_ID</code></td><td>Line number (starts at 0)</td><td>int</td></tr>
+<tr><td><code>Account</code></td><td>G/L account; the control account on a business partner line</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ShortName</code></td><td>Business partner code; the G/L account code if it is not a business partner line</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ContraAct</code></td><td>Offset account or business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Debit</code></td><td>Debit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Credit</code></td><td>Credit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FCDebit</code></td><td>Debit (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FCCredit</code></td><td>Credit (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FCCurrency</code></td><td>Foreign currency of the line</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SYSDeb</code></td><td>Debit (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SYSCred</code></td><td>Credit (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalDueDeb</code></td><td>Uncleared debit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalDueCred</code></td><td>Uncleared credit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalFcDeb</code></td><td>Uncleared debit (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalFcCred</code></td><td>Uncleared credit (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalScDeb</code></td><td>Uncleared debit (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalScCred</code></td><td>Uncleared credit (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebCred</code></td><td>Side of the line (D: Debit, C: Credit)</td><td>char (1)</td></tr>
+<tr><td><code>RefDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DueDate</code></td><td>Due date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>LineMemo</code></td><td>Line remarks</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (200)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (200)</td></tr>
+<tr><td><code>Ref3Line</code></td><td>Line reference 3</td><td>nvarchar (27)</td></tr>
+<tr><td><code>TransType</code></td><td>Object type of the transaction (such as 13: A/R invoice, 24: Incoming payment, 30: Manual journal entry)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedBy</code></td><td>Internal number of the document that created the transaction</td><td>int</td></tr>
+<tr><td><code>BaseRef</code></td><td>Number of the document that created the transaction</td><td>nvarchar (11)</td></tr>
+<tr><td><code>SourceID</code></td><td>Internal number of the source record</td><td>int</td></tr>
+<tr><td><code>SourceLine</code></td><td>Source line number; the installment number for a document with installments</td><td>smallint</td></tr>
+<tr><td><code>IntrnMatch</code></td><td>Internal reconciliation (clearing) number</td><td>int</td></tr>
+<tr><td><code>ExtrMatch</code></td><td>External reconciliation number (matching with the bank statement)</td><td>int</td></tr>
+<tr><td><code>MthDate</code></td><td>Date of the last reconciliation</td><td>datetime</td></tr>
+<tr><td><code>ProfitCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>Distribution rule of dimension 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>Distribution rule of dimension 3</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>Distribution rule of dimension 4</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>Distribution rule of dimension 5</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>VatGroup</code></td><td>Tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>BaseSum</code></td><td>VAT base amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatRate</code></td><td>VAT rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatAmount</code></td><td>VAT amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatLine</code></td><td>VAT line? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>AdjTran</code></td><td>Adjustment entry? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Closed</code></td><td>Closed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BatchNum</code></td><td>Journal voucher number</td><td>int</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>DunnLevel</code></td><td>Dunning level</td><td>int</td></tr>
+<tr><td><code>PayBlock</code></td><td>Payment blocked? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>Ref2Date</code></td><td>Reference date</td><td>datetime</td></tr>
+<tr><td><code>TransCode</code></td><td>Transaction code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>SystemRate</code></td><td>System currency exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToMthSum</code></td><td>Total selected for reconciliation</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RelTransId</code></td><td>Internal number of the related journal entry</td><td>int</td></tr>
+<tr><td><code>RelLineID</code></td><td>Line number of the related journal entry</td><td>int</td></tr>
+<tr><td><code>RelType</code></td><td>Relation type</td><td>char (1)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>Indicator</code></td><td>Indicator</td><td>nvarchar (2)</td></tr>
+<tr><td><code>RevSource</code></td><td>Revaluation source</td><td>char (1)</td></tr>
+<tr><td><code>VatDate</code></td><td>VAT date</td><td>datetime</td></tr>
+<tr><td><code>PaymentRef</code></td><td>Payment reference number</td><td>nvarchar (27)</td></tr>
+<tr><td><code>SYSBaseSum</code></td><td>VAT base amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MultMatch</code></td><td>Multiple business partner reconciliation number</td><td>int</td></tr>
+<tr><td><code>SYSVatSum</code></td><td>VAT amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossValue</code></td><td>Gross amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CheckAbs</code></td><td>Internal number of the check record</td><td>int</td></tr>
+<tr><td><code>LineType</code></td><td>Line type</td><td>int</td></tr>
+<tr><td><code>SequenceNr</code></td><td>Assigned sequence number</td><td>int</td></tr>
+<tr><td><code>StornoAcc</code></td><td>Reversal account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IsNet</code></td><td>Net amount entered?</td><td>char (1)</td></tr>
+<tr><td><code>DunWizBlck</code></td><td>Blocked in the dunning wizard?</td><td>char (1)</td></tr>
+<tr><td><code>DunDate</code></td><td>Date of the last dunning letter</td><td>datetime</td></tr>
+<tr><td><code>TaxType</code></td><td>Tax type</td><td>smallint</td></tr>
+<tr><td><code>TaxPostAcc</code></td><td>Tax account type (N: None, R: Sales tax, P: Purchase tax)</td><td>char (1)</td></tr>
+<tr><td><code>StaCode</code></td><td>Tax jurisdiction code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>StaType</code></td><td>Tax jurisdiction type</td><td>int</td></tr>
+<tr><td><code>TaxCode</code></td><td>Tax code (in localizations that use tax codes)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>GrossValFc</code></td><td>Gross amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LvlUpdDate</code></td><td>Date on which the dunning level changed</td><td>datetime</td></tr>
+<tr><td><code>MIEntry</code></td><td>Monthly invoice that includes the payment</td><td>int</td></tr>
+<tr><td><code>MIVEntry</code></td><td>Internal number of the vendor&#x27;s monthly invoice</td><td>int</td></tr>
+<tr><td><code>ClsInTP</code></td><td>Closed in the tax payment wizard?</td><td>int</td></tr>
+<tr><td><code>CenVatCom</code></td><td>CENVAT component (India)</td><td>int</td></tr>
+<tr><td><code>MatType</code></td><td>Material type (Brazil)</td><td>int</td></tr>
+<tr><td><code>PstngType</code></td><td>Entry type</td><td>int</td></tr>
+<tr><td><code>ValidFrom2</code></td><td>Start of validity of the dimension 2 distribution rule</td><td>datetime</td></tr>
+<tr><td><code>ValidFrom3</code></td><td>Start of validity of the dimension 3 distribution rule</td><td>datetime</td></tr>
+<tr><td><code>ValidFrom4</code></td><td>Start of validity of the dimension 4 distribution rule</td><td>datetime</td></tr>
+<tr><td><code>ValidFrom5</code></td><td>Start of validity of the dimension 5 distribution rule</td><td>datetime</td></tr>
+<tr><td><code>Location</code></td><td>Location</td><td>int</td></tr>
+<tr><td><code>WTaxCode</code></td><td>Withholding tax code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>EquVatRate</code></td><td>Equalization tax rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSum</code></td><td>Equalization tax total (Spain)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SYSEquSum</code></td><td>Equalization tax amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalVat</code></td><td>Total tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SYSTVat</code></td><td>Total tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>WTLine</code></td><td>Withholding tax line?</td><td>char (1)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Applied withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedS</code></td><td>Applied withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedF</code></td><td>Applied withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSum</code></td><td>Withholding tax amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Withholding tax amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumSC</code></td><td>Withholding tax amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PayBlckRef</code></td><td>Internal number of the payment block reason</td><td>int</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>InterimTyp</code></td><td>Interim account type</td><td>int</td></tr>
+<tr><td><code>DprId</code></td><td>Number of the down payment request</td><td>int</td></tr>
+<tr><td><code>MatchRef</code></td><td>Reconciliation reference</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Ordered</code></td><td>Included in a payment order? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CUP</code></td><td>Unique project code (Italy)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>Tender contract code (Italy)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Branch name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VatRegNum</code></td><td>VAT registration number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>SLEDGERF</code></td><td>Subledger flag</td><td>char (1)</td></tr>
+<tr><td><code>InitRef2</code></td><td>Initial reference 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>InitRef3Ln</code></td><td>Initial line reference 3</td><td>nvarchar (27)</td></tr>
+<tr><td><code>ExpUUID</code></td><td>Unique ID of the expense document</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ExpOPType</code></td><td>Expense operation type</td><td>char (1)</td></tr>
+<tr><td><code>ExTransId</code></td><td>Internal number of the exposed journal entry</td><td>int</td></tr>
+<tr><td><code>DocArr</code></td><td>Section of the document that the record comes from</td><td>smallint</td></tr>
+<tr><td><code>DocLine</code></td><td>Internal number of the source line</td><td>int</td></tr>
+<tr><td><code>MYFtype</code></td><td>MYF report type (Greece)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Document type</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocSubType</code></td><td>Document subtype</td><td>nvarchar (2)</td></tr>
+<tr><td><code>RmrkTmpt</code></td><td>Remarks template</td><td>int</td></tr>
+<tr><td><code>CemCode</code></td><td>Cost element code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>EBVatExCau</code></td><td>VAT exemption reason (electronic books)</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>Account</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>Account = AcctCode</td></tr>
+<tr><td><code>ShortName</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>ShortName = CardCode</td></tr>
+<tr><td><code>ProfitCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>ProfitCode = OcrCode</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ITR1.html"><code>ITR1</code></a>, <a href="AJD1.html"><code>AJD1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#jdt1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/JDT1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

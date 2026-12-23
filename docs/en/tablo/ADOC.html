@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADOC table: Document history: previous versions of all document types | SAP Business One</title>
+<meta name="description" content="SAP Business One table ADOC: Document history: previous versions of all document types. Descriptions and types of its 21 fields: DocEntry, ObjType, LogInstanc, DocNum, DocType, CANCELED.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ADOC.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ADOC.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ADOC.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ADOC", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ADOC.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m19">History (Change Logs)</a></nav>
+<h1><code>ADOC</code> table</h1>
+<p>Document history: previous versions of all document types. Part of the History (Change Logs) module in the SAP Business One database.</p>
+<p class="not">All document types are in this table; separate them by <code>ObjType</code>. The fields are the same as in <code>OINV</code>.</p>
+<p>Primary key: <code>DocEntry, ObjType, LogInstanc *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type of the document (such as 13: Invoice, 17: Sales order)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change order; increases with every change to the record</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Document type (I: Item, S: Service)</td><td>char (1)</td></tr>
+<tr><td><code>CANCELED</code></td><td>Cancellation status (N: Valid, Y: Canceled document, C: Cancellation document)</td><td>char (1)</td></tr>
+<tr><td><code>DocStatus</code></td><td>Document status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DocDueDate</code></td><td>Due date</td><td>datetime</td></tr>
+<tr><td><code>CardCode</code></td><td>Customer code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Customer name (at the time of the document)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Customer reference number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Document total including tax (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Document total including tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>VAT amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Document discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SlpCode</code></td><td>Sales employee code</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who made the change</td><td>smallint</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Change date</td><td>datetime</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Time of the change (number in HHMMSS format)</td><td>int</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/20-gecmis.md#adoc">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ADOC.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

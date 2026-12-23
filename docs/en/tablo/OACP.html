@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OACP table: Period categories: the fiscal year and its default accounts | SAP Business One</title>
+<meta name="description" content="SAP Business One table OACP: Period categories: the fiscal year and its default accounts. Descriptions and types of its 15 fields: AbsEntry, PeriodCat, PeriodName, FinancYear, Year, SubType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OACP.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OACP.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OACP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OACP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OACP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OACP</code> table</h1>
+<p>Period categories: the fiscal year and its default accounts. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">Default accounts (such as revenue, expense, VAT and exchange rate difference) are kept in the <code>LinkAct_</code> fields and the other account fields of this table.</p>
+<p>Primary key: <code>AbsEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Period category</td><td>nvarchar (10)</td></tr>
+<tr><td><code>PeriodName</code></td><td>Period name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>FinancYear</code></td><td>Start date of the fiscal year</td><td>datetime</td></tr>
+<tr><td><code>Year</code></td><td>Fiscal year</td><td>smallint</td></tr>
+<tr><td><code>SubType</code></td><td>Subperiod type (Y: Year, Q: Quarter, M: Month, D: Day)</td><td>char (1)</td></tr>
+<tr><td><code>PeriodNum</code></td><td>Number of subperiods</td><td>int</td></tr>
+<tr><td><code>F_RefDate</code></td><td>Posting date from</td><td>datetime</td></tr>
+<tr><td><code>T_RefDate</code></td><td>Posting date to</td><td>datetime</td></tr>
+<tr><td><code>DfltIncom</code></td><td>Default revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DfltExpn</code></td><td>Default expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>COGM_Act</code></td><td>Default cost of goods sold account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DftStockOB</code></td><td>Default opening stock account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RturnngAct</code></td><td>Default sales return account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PricDifAct</code></td><td>Default price difference account</td><td>nvarchar (15)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DfltIncom</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DfltIncom = AcctCode</td></tr>
+<tr><td><code>DfltExpn</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DfltExpn = AcctCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OFPR.html"><code>OFPR</code></a>, <a href="CPA1.html"><code>CPA1</code></a>, <a href="ITM7.html"><code>ITM7</code></a>, <a href="ITM8.html"><code>ITM8</code></a>, <a href="AACP.html"><code>AACP</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#oacp">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OACP.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

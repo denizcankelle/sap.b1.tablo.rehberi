@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORCJ table: Resource capacity transactions | SAP Business One</title>
+<meta name="description" content="SAP Business One table ORCJ: Resource capacity transactions. Descriptions and types of its 10 fields: Id, ResCode, WhsCode, CapDate, CapType, Capacity.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORCJ.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ORCJ.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORCJ.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ORCJ", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORCJ.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
+<h1><code>ORCJ</code> table</h1>
+<p>Resource capacity transactions. Part of the Production and MRP module in the SAP Business One database.</p>
+<p>Primary key: <code>Id *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Id</code></td><td>Internal number of the transaction</td><td>int</td></tr>
+<tr><td><code>ResCode</code></td><td>Resource code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CapDate</code></td><td>Capacity date</td><td>datetime</td></tr>
+<tr><td><code>CapType</code></td><td>Capacity type (such as internal, ordered, committed or consumed)</td><td>char (1)</td></tr>
+<tr><td><code>Capacity</code></td><td>Capacity quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SrcObjType</code></td><td>Object type of the source document</td><td>int</td></tr>
+<tr><td><code>SrcAbsEnt</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>SrcLine</code></td><td>Line number of the base document</td><td>int</td></tr>
+<tr><td><code>Memo</code></td><td>Remarks or description</td><td>ntext</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ResCode</code></td><td><a href="ORSC.html"><code>ORSC</code></a></td><td>ResCode = ResCode</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#orcj">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ORCJ.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

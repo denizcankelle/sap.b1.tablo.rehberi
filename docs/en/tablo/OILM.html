@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OILM table: Inventory log: document and business partner data of the transaction | SAP Business One</title>
+<meta name="description" content="SAP Business One table OILM: Inventory log: document and business partner data of the transaction. Descriptions and types of its 29 fields: MessageID, DocEntry, TransType, DocLineNum, ItemCode, Dscription.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OILM.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OILM.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OILM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OILM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OILM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OILM</code> table</h1>
+<p>Inventory log: document and business partner data of the transaction. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p>Primary key: <code>MessageID *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>MessageID</code></td><td>Number of the log record</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>Object type of the transaction (such as 13: A/R invoice, 24: Incoming payment, 30: Manual journal entry)</td><td>int</td></tr>
+<tr><td><code>DocLineNum</code></td><td>Line number of the document</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Dscription</code></td><td>Item or service description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Quantity</code></td><td>Quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EffectQty</code></td><td>Quantity affecting stock</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LocType</code></td><td>Location type (64: Warehouse)</td><td>smallint</td></tr>
+<tr><td><code>LocCode</code></td><td>Location (warehouse) code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>TotalLC</code></td><td>Total (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFC</code></td><td>Total (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Price</code></td><td>Unit price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BPCardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Business partner name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>BaseType</code></td><td>Object type of the base document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>BaseAbsEnt</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Line number of the base document</td><td>int</td></tr>
+<tr><td><code>ActionType</code></td><td>Transaction type (such as receipt, issue or revaluation)</td><td>int</td></tr>
+<tr><td><code>AccumType</code></td><td>Accumulation type</td><td>int</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Journal entry remarks</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>PrjCode</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SlpCode</code></td><td>Sales employee code</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>LocCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>LocCode = WhsCode</td></tr>
+<tr><td><code>BPCardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>BPCardCode = CardCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>PrjCode</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>PrjCode = PrjCode</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OIVL.html"><code>OIVL</code></a>, <a href="ILM1.html"><code>ILM1</code></a>, <a href="OBTL.html"><code>OBTL</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oilm">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OILM.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

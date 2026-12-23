@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRD1 table: Bill-to and ship-to addresses of the business partner | SAP Business One</title>
+<meta name="description" content="SAP Business One table CRD1: Bill-to and ship-to addresses of the business partner. Descriptions and types of its 36 fields: CardCode, Address, AdresType, LineNum, Street, StreetNo.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CRD1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CRD1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CRD1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CRD1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CRD1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m1">Business Partners</a></nav>
+<h1><code>CRD1</code> table</h1>
+<p>Bill-to and ship-to addresses of the business partner. Part of the Business Partners module in the SAP Business One database.</p>
+<p class="not">The default address is the code in <code>OCRD.BillToDef</code> and <code>ShipToDef</code>. Add the <code>AdresType</code> condition to the join; the same code can exist in both types.</p>
+<p>Primary key: <code>CardCode, Address, AdresType *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Address</code></td><td>Address code (name of the address)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AdresType</code></td><td>Address type (B: Bill-to, S: Ship-to)</td><td>char (1)</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>Street</code></td><td>Street</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StreetNo</code></td><td>Street number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Block</code></td><td>Block (neighborhood)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Building</code></td><td>Building</td><td>ntext</td></tr>
+<tr><td><code>Address2</code></td><td>Address line 2</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Address3</code></td><td>Address line 3</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ZipCode</code></td><td>Postal code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>City</code></td><td>City</td><td>nvarchar (100)</td></tr>
+<tr><td><code>County</code></td><td>County</td><td>nvarchar (100)</td></tr>
+<tr><td><code>State</code></td><td>State or province code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Country</code></td><td>Country code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Address-specific tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>TaxOffice</code></td><td>Tax office</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Tax code (in localizations that use tax codes)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>AltCrdName</code></td><td>Different company name at the address</td><td>nvarchar (100)</td></tr>
+<tr><td><code>GlblLocNum</code></td><td>Global location number (GLN)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>AddrType</code></td><td>Address type (such as street or avenue)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AltTaxId</code></td><td>Other tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Ntnlty</code></td><td>Nationality</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DIOTNat</code></td><td>DIOT nationality (Mexico)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>GSTRegnNo</code></td><td>Goods and services tax number (India)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GSTType</code></td><td>Goods and services tax registration type (India)</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Encryption initialization vector (technical)</td><td>nvarchar</td></tr>
+<tr><td><code>VatResDate</code></td><td>Date of the VAT exemption decision</td><td>datetime</td></tr>
+<tr><td><code>VatResCode</code></td><td>VAT exemption reason code</td><td>int</td></tr>
+<tr><td><code>VatResName</code></td><td>Authority that granted the VAT exemption</td><td>nvarchar</td></tr>
+<tr><td><code>VatResAddr</code></td><td>Address of the authority that granted the VAT exemption</td><td>nvarchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="CRD7.html"><code>CRD7</code></a>, <a href="ACR1.html"><code>ACR1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/02-is-ortaklari.md#crd1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/CRD1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

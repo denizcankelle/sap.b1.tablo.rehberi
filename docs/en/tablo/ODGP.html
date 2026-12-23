@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODGP table: Parameter sets of the document generation wizard | SAP Business One</title>
+<meta name="description" content="SAP Business One table ODGP: Parameter sets of the document generation wizard. Descriptions and types of its 10 fields: AbsEntry, SetName, SetDesc, Target, PostDate, TaxDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODGP.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODGP.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODGP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODGP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODGP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>ODGP</code> table</h1>
+<p>Parameter sets of the document generation wizard. Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p class="not">Saved settings of the wizard that creates deliveries or invoices in bulk from orders.</p>
+<p>Primary key: <code>AbsEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>SetName</code></td><td>Set name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SetDesc</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Target</code></td><td>Object type of the document to be created</td><td>nvarchar (20)</td></tr>
+<tr><td><code>PostDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>CreatDraft</code></td><td>Create as a draft?</td><td>char (1)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>ModifyDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#odgp">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ODGP.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

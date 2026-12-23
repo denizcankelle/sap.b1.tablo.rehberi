@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITB table: Item groups | SAP Business One</title>
+<meta name="description" content="SAP Business One table OITB: Item groups. Descriptions and types of its 82 fields: ItmsGrpCod, ItmsGrpNam, InvntSys, BalInvntAc, SaleCostAc, TransferAc.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITB.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITB.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITB.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITB", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITB.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OITB</code> table</h1>
+<p>Item groups. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p>Primary key: <code>ItmsGrpCod</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ItmsGrpCod</code></td><td>Item group number</td><td>smallint</td></tr>
+<tr><td><code>ItmsGrpNam</code></td><td>Item group name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>InvntSys</code></td><td>Default valuation method</td><td>char (1)</td></tr>
+<tr><td><code>BalInvntAc</code></td><td>Inventory account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SaleCostAc</code></td><td>Cost of goods sold account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TransferAc</code></td><td>Allocation account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevenuesAc</code></td><td>Revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpensesAc</code></td><td>Expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReturnAc</code></td><td>Sales return account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PriceDifAc</code></td><td>Price difference account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PlaningSys</code></td><td>Planning method (M: MRP, N: None)</td><td>char (1)</td></tr>
+<tr><td><code>PrcrmntMtd</code></td><td>Procurement method (B: Buy, M: Make)</td><td>char (1)</td></tr>
+<tr><td><code>LeadTime</code></td><td>Lead time (days)</td><td>int</td></tr>
+<tr><td><code>MinOrdrQty</code></td><td>Minimum order quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CycleCode</code></td><td>Counting cycle</td><td>smallint</td></tr>
+<tr><td><code>Locked</code></td><td>Locked? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>VarianceAc</code></td><td>Variance account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DecreasAc</code></td><td>Inventory offset account for decreases</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IncreasAc</code></td><td>Inventory offset account for increases</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EURevenuAc</code></td><td>EU revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EUExpensAc</code></td><td>EU expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrRevenuAc</code></td><td>Foreign revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrExpensAc</code></td><td>Foreign expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExmptIncom</code></td><td>Tax-exempt revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Alert</code></td><td>Send an alert?</td><td>char (1)</td></tr>
+<tr><td><code>ExchangeAc</code></td><td>Exchange rate difference account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BalanceAcc</code></td><td>Goods clearing (exchange) account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchaseAc</code></td><td>Purchase account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PAReturnAc</code></td><td>Purchase return account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchOfsAc</code></td><td>Purchase offset account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ShpdGdsAct</code></td><td>Shipped goods account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VatRevAct</code></td><td>VAT in revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DecresGlAc</code></td><td>G/L account for inventory decreases</td><td>nvarchar (15)</td></tr>
+<tr><td><code>IncresGlAc</code></td><td>G/L account for inventory increases</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OrdrIntrvl</code></td><td>Order interval</td><td>smallint</td></tr>
+<tr><td><code>OrdrMulti</code></td><td>Order multiple</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StokRvlAct</code></td><td>Inventory inflation adjustment account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StkOffsAct</code></td><td>Inventory inflation offset account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipAcct</code></td><td>WIP (production) account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipVarAcct</code></td><td>WIP variance account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CostRvlAct</code></td><td>Cost inflation adjustment account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CstOffsAct</code></td><td>Cost inflation offset account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpClrAct</code></td><td>Expense clearing account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpOfstAct</code></td><td>Expense offset account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Object</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>logInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>createDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>userSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>updateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>ARCMAct</code></td><td>Sales credit memo account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMFrnAct</code></td><td>Sales credit memo account (foreign)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMEUAct</code></td><td>Sales credit memo account (EU)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ARCMExpAct</code></td><td>Tax-exempt credit memo account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMAct</code></td><td>Purchase credit memo account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMFrnAct</code></td><td>Purchase credit memo account (foreign)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APCMEUAct</code></td><td>Purchase credit memo account (EU)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevRetAct</code></td><td>Sales return revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ItemClass</code></td><td>Service or material</td><td>char (1)</td></tr>
+<tr><td><code>OSvcCode</code></td><td>Outgoing service code (Brazil)</td><td>int</td></tr>
+<tr><td><code>ISvcCode</code></td><td>Incoming service code (Brazil)</td><td>int</td></tr>
+<tr><td><code>ServiceGrp</code></td><td>Service group (Brazil)</td><td>int</td></tr>
+<tr><td><code>NCMCode</code></td><td>Goods classification code (Brazil, NCM)</td><td>int</td></tr>
+<tr><td><code>MatType</code></td><td>Material type (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MatGrp</code></td><td>Material group (Brazil)</td><td>int</td></tr>
+<tr><td><code>ProductSrc</code></td><td>Product source (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>NegStckAct</code></td><td>Negative inventory adjustment account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StkInTnAct</code></td><td>Stock in transit account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurBalAct</code></td><td>Purchase balance account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WhICenAct</code></td><td>Incoming CENVAT account (India)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WhOCenAct</code></td><td>Outgoing CENVAT account (India)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipOffset</code></td><td>WIP offset profit and loss account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StockOffst</code></td><td>Inventory offset profit and loss account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UgpEntry</code></td><td>Internal number of the unit of measure group</td><td>int</td></tr>
+<tr><td><code>IUoMEntry</code></td><td>Internal number of the default inventory unit of measure</td><td>int</td></tr>
+<tr><td><code>ToleranDay</code></td><td>Tolerance days</td><td>int</td></tr>
+<tr><td><code>RuleCode</code></td><td>Validation rule code</td><td>nvarchar (2)</td></tr>
+<tr><td><code>CompoWH</code></td><td>Warehouse from which production components are taken</td><td>char (1)</td></tr>
+<tr><td><code>FreeChrgSA</code></td><td>Free-of-charge sales account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FreeChrgPU</code></td><td>Free-of-charge purchase account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RawMtrl</code></td><td>Raw material group?</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>BalInvntAc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalInvntAc = AcctCode</td></tr>
+<tr><td><code>CycleCode</code></td><td><a href="OCYC.html"><code>OCYC</code></a></td><td>CycleCode = Code</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>UgpEntry</code></td><td><a href="OUGP.html"><code>OUGP</code></a></td><td>UgpEntry = UgpEntry</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OGAR.html"><code>OGAR</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OIGW.html"><code>OIGW</code></a>, <a href="OAT1.html"><code>OAT1</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="CTR1.html"><code>CTR1</code></a>, <a href="AITB.html"><code>AITB</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oitb">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OITB.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

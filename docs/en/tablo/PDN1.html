@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDN1 table: Goods receipt PO: item and service lines | SAP Business One</title>
+<meta name="description" content="SAP Business One table PDN1: Goods receipt PO: item and service lines. Descriptions and types of its 291 fields: DocEntry, LineNum, VisOrder, LineStatus, ItemCode, Dscription.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PDN1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PDN1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PDN1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PDN1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PDN1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
+<h1><code>PDN1</code> table</h1>
+<p>Goods receipt PO: item and service lines. Part of the Purchasing module in the SAP Business One database.</p>
+<p class="not"><code>LineTotal</code> is the amount excluding VAT, after the line discount and before the document discount.</p>
+<p>Primary key: <code>DocEntry, LineNum</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number (starts at 0; deleted lines leave gaps)</td><td>int</td></tr>
+<tr><td><code>VisOrder</code></td><td>Order of the line on screen</td><td>int</td></tr>
+<tr><td><code>LineStatus</code></td><td>Line status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Dscription</code></td><td>Item or service description</td><td>nvarchar (200)</td></tr>
+<tr><td><code>SubCatNum</code></td><td>Catalog number of the business partner</td><td>nvarchar (50)</td></tr>
+<tr><td><code>CodeBars</code></td><td>Bar code</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Quantity</code></td><td>Quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenQty</code></td><td>Open quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DelivrdQty</code></td><td>Delivered quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InvQty</code></td><td>Quantity in the inventory unit of measure</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenInvQty</code></td><td>Open quantity in the inventory unit of measure</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UomEntry</code></td><td>Internal number of the unit of measure</td><td>int</td></tr>
+<tr><td><code>UomCode</code></td><td>Unit of measure code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>unitMsr</code></td><td>Unit of measure name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumPerMsr</code></td><td>Number of inventory units in the unit of measure</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceBefDi</code></td><td>Unit price before discount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Line discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Price</code></td><td>Unit price (after line discount)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceAfVAT</code></td><td>Unit price including VAT</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Line currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Rate</code></td><td>Exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineTotal</code></td><td>Line total excluding VAT (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Line total excluding VAT (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalSumSy</code></td><td>Line total excluding VAT (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenSum</code></td><td>Open amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenSumFC</code></td><td>Open amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatGroup</code></td><td>Tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>VAT rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>VAT amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>VAT amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Tax code (in localizations that use tax codes)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WtLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>GTotal</code></td><td>Line total including tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>FromWhsCod</code></td><td>Source warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>ShipDate</code></td><td>Line delivery date</td><td>datetime</td></tr>
+<tr><td><code>ActDelDate</code></td><td>Actual delivery date</td><td>datetime</td></tr>
+<tr><td><code>SlpCode</code></td><td>Sales employee code</td><td>int</td></tr>
+<tr><td><code>Commission</code></td><td>Commission rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AcctCode</code></td><td>Revenue or expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CogsAcct</code></td><td>Cost of goods sold account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>Distribution rule of dimension 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>Distribution rule of dimension 3</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>Distribution rule of dimension 4</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>Distribution rule of dimension 5</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CogsOcrCod</code></td><td>Distribution rule of the cost posting (dimension 1)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BaseType</code></td><td>Object type of the base document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Line number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseRef</code></td><td>Number of the source document</td><td>nvarchar (16)</td></tr>
+<tr><td><code>TargetType</code></td><td>Object type of the target document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>TrgetEntry</code></td><td>Internal number of the target document</td><td>int</td></tr>
+<tr><td><code>BaseCard</code></td><td>Business partner of the base document</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TreeType</code></td><td>BOM line type (N: Not a BOM, S: Sales, I: Sales BOM component, P: Production, A: Assembly)</td><td>char (1)</td></tr>
+<tr><td><code>StockPrice</code></td><td>Inventory cost (per unit)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockValue</code></td><td>Inventory value</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossBuyPr</code></td><td>Cost price used for the gross profit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrssProfit</code></td><td>Gross profit of the line</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NoInvtryMv</code></td><td>Suppress the inventory posting? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DropShip</code></td><td>Drop shipment? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BackOrdr</code></td><td>Keep the remainder on backorder after a partial delivery? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Picking status</td><td>char (1)</td></tr>
+<tr><td><code>PickIdNo</code></td><td>Pick list number</td><td>int</td></tr>
+<tr><td><code>FreeTxt</code></td><td>Free text</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Text</code></td><td>Line text</td><td>ntext</td></tr>
+<tr><td><code>LineVendor</code></td><td>Vendor on the line</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Blanket agreement number</td><td>int</td></tr>
+<tr><td><code>AgrLnNum</code></td><td>Line number of the blanket agreement</td><td>int</td></tr>
+<tr><td><code>SerialNum</code></td><td>Serial number (text)</td><td>nvarchar (17)</td></tr>
+<tr><td><code>CountryOrg</code></td><td>Country of origin</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Weight1</code></td><td>Weight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Volume</code></td><td>Volume</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>VendorNum</code></td><td>Manufacturer catalog number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TaxStatus</code></td><td>Taxable? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Flags</code></td><td>Document flags (technical)</td><td>int</td></tr>
+<tr><td><code>OpenCreQty</code></td><td>Quantity open for a credit memo</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UseBaseUn</code></td><td>Inventory unit of measure used? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>OpenSumSys</code></td><td>Open amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InvntSttus</code></td><td>Warehouse status of the line (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>Height1</code></td><td>Height 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Hght1Unit</code></td><td>Unit of height 1</td><td>smallint</td></tr>
+<tr><td><code>Height2</code></td><td>Height 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Hght2Unit</code></td><td>Unit of height 2</td><td>smallint</td></tr>
+<tr><td><code>Width1</code></td><td>Width 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Wdth1Unit</code></td><td>Unit of width 1</td><td>smallint</td></tr>
+<tr><td><code>Width2</code></td><td>Width 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Wdth2Unit</code></td><td>Unit of width 2</td><td>smallint</td></tr>
+<tr><td><code>Length1</code></td><td>Length 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Len1Unit</code></td><td>Unit of length 1</td><td>smallint</td></tr>
+<tr><td><code>length2</code></td><td>Length 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Len2Unit</code></td><td>Unit of length 2</td><td>smallint</td></tr>
+<tr><td><code>VolUnit</code></td><td>Volume unit</td><td>smallint</td></tr>
+<tr><td><code>Wght1Unit</code></td><td>Unit of weight 1</td><td>smallint</td></tr>
+<tr><td><code>Weight2</code></td><td>Weight 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Wght2Unit</code></td><td>Unit of weight 2</td><td>smallint</td></tr>
+<tr><td><code>Factor1</code></td><td>Quantity factor 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Factor2</code></td><td>Quantity factor 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Factor3</code></td><td>Quantity factor 3</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Factor4</code></td><td>Quantity factor 4</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PackQty</code></td><td>Number of packages</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UpdInvntry</code></td><td>Inventory update type</td><td>char (1)</td></tr>
+<tr><td><code>BaseDocNum</code></td><td>Number of the source document</td><td>int</td></tr>
+<tr><td><code>BaseAtCard</code></td><td>Business partner reference in the base document</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SWW</code></td><td>Additional identifier</td><td>nvarchar (16)</td></tr>
+<tr><td><code>VatSumSy</code></td><td>VAT amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>BlockNum</code></td><td>Block number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ImportLog</code></td><td>Import entry</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DedVatSum</code></td><td>Deductible tax amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DedVatSumF</code></td><td>Deductible tax amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DedVatSumS</code></td><td>Deductible tax amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsAqcuistn</code></td><td>Intra-EU acquisition?</td><td>char (1)</td></tr>
+<tr><td><code>DistribSum</code></td><td>Freight distributed to the line</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DstrbSumFC</code></td><td>Freight distributed to the line (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DstrbSumSC</code></td><td>Freight distributed to the line (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrssProfSC</code></td><td>Gross profit of the line (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrssProfFC</code></td><td>Gross profit of the line (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>INMPrice</code></td><td>Sales price of the item in the stock ledger</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PoTrgNum</code></td><td>Number of the purchase order created</td><td>int</td></tr>
+<tr><td><code>PoTrgEntry</code></td><td>Internal number of the purchase order created</td><td>nvarchar (11)</td></tr>
+<tr><td><code>PoLineNum</code></td><td>Line number of the purchase order created</td><td>int</td></tr>
+<tr><td><code>Address</code></td><td>Address</td><td>nvarchar (254)</td></tr>
+<tr><td><code>TaxType</code></td><td>Tax type</td><td>char (1)</td></tr>
+<tr><td><code>OrigItem</code></td><td>Original item replaced by an alternative</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PickOty</code></td><td>Picked quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TrnsCode</code></td><td>Shipping type</td><td>smallint</td></tr>
+<tr><td><code>VatAppld</code></td><td>VAT carried to the target document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatAppldFC</code></td><td>VAT carried to the target document (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatAppldSC</code></td><td>VAT carried to the target document (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseQty</code></td><td>Quantity in the base document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseOpnQty</code></td><td>Open quantity in the base document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatDscntPr</code></td><td>VAT discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DeferrTax</code></td><td>Deferred tax?</td><td>char (1)</td></tr>
+<tr><td><code>EquVatPer</code></td><td>Equalization tax rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSum</code></td><td>Equalization tax total (Spain)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSumF</code></td><td>Equalization tax total (Spain) (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSumS</code></td><td>Equalization tax total (Spain) (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineVat</code></td><td>Net VAT of the line</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineVatlF</code></td><td>Net VAT of the line (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineVatS</code></td><td>Net VAT of the line (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CEECFlag</code></td><td>Block the target correction document?</td><td>char (1)</td></tr>
+<tr><td><code>ToStock</code></td><td>Part of the correction posted to stock</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToDiff</code></td><td>Part of the correction posted to the difference account</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExciseAmt</code></td><td>Excise duty amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxPerUnit</code></td><td>Tax per unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotInclTax</code></td><td>Total including tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckDstSum</code></td><td>Freight distributed to stock</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReleasQtty</code></td><td>Quantity released for picking</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineType</code></td><td>Line type</td><td>char (1)</td></tr>
+<tr><td><code>TranType</code></td><td>Transaction type</td><td>char (1)</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Employee number of the document owner</td><td>int</td></tr>
+<tr><td><code>ConsumeFCT</code></td><td>Consume the sales forecast?</td><td>char (1)</td></tr>
+<tr><td><code>LstByDsSum</code></td><td>Freight distributed in the last purchase</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckINMPr</code></td><td>Inventory price in the stock ledger</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LstBINMPr</code></td><td>Last purchase price in the stock ledger</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckDstFc</code></td><td>Freight distributed to stock (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckDstSc</code></td><td>Freight distributed to stock (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LstByDsFc</code></td><td>Freight distributed in the last purchase (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LstByDsSc</code></td><td>Freight distributed in the last purchase (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockSum</code></td><td>Inventory amount of the line</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockSumFc</code></td><td>Inventory amount of the line (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockSumSc</code></td><td>Inventory amount of the line (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckSumApp</code></td><td>Inventory amount carried to the target document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckAppFc</code></td><td>Inventory amount carried to the target document (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckAppSc</code></td><td>Inventory amount carried to the target document (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ShipToCode</code></td><td>Ship-to address code of the line</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ShipToDesc</code></td><td>Ship-to address of the line</td><td>nvarchar (254)</td></tr>
+<tr><td><code>StckAppD</code></td><td>Distributed freight carried to the target document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckAppDFC</code></td><td>Distributed freight carried to the target document (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StckAppDSC</code></td><td>Distributed freight carried to the target document (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BasePrice</code></td><td>Price from which the total is calculated</td><td>char (1)</td></tr>
+<tr><td><code>GTotalFC</code></td><td>Line total including tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GTotalSC</code></td><td>Line total including tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DistribExp</code></td><td>Distribute freight to this line?</td><td>char (1)</td></tr>
+<tr><td><code>DescOW</code></td><td>Description changed manually?</td><td>char (1)</td></tr>
+<tr><td><code>DetailsOW</code></td><td>Details changed manually?</td><td>char (1)</td></tr>
+<tr><td><code>GrossBase</code></td><td>Price list used to calculate the gross profit</td><td>smallint</td></tr>
+<tr><td><code>VatWoDpm</code></td><td>VAT before the down payment is drawn</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatWoDpmFc</code></td><td>VAT before the down payment is drawn (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatWoDpmSc</code></td><td>VAT before the down payment is drawn (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CFOPCode</code></td><td>Fiscal operation code (Brazil, CFOP)</td><td>nvarchar (6)</td></tr>
+<tr><td><code>CSTCode</code></td><td>ICMS tax status code (Brazil)</td><td>nvarchar (6)</td></tr>
+<tr><td><code>Usage</code></td><td>Usage code (Brazil)</td><td>int</td></tr>
+<tr><td><code>TaxOnly</code></td><td>Tax-only line?</td><td>char (1)</td></tr>
+<tr><td><code>WtCalced</code></td><td>Withholding tax calculated?</td><td>char (1)</td></tr>
+<tr><td><code>QtyToShip</code></td><td>Quantity to be shipped</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OrderedQty</code></td><td>Ordered quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CiOppLineN</code></td><td>Number of the matching line in the correction invoice</td><td>int</td></tr>
+<tr><td><code>ChgAsmBoMW</code></td><td>Change the warehouse of the assembly components?</td><td>char (1)</td></tr>
+<tr><td><code>TaxDistSum</code></td><td>Distributed tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxDistSFC</code></td><td>Distributed tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxDistSSC</code></td><td>Distributed tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PostTax</code></td><td>Post the tax in the price to stock?</td><td>char (1)</td></tr>
+<tr><td><code>Excisable</code></td><td>Subject to excise duty? (India)</td><td>char (1)</td></tr>
+<tr><td><code>AssblValue</code></td><td>Assessable value (India)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RG23APart1</code></td><td>RG23A part 1 number (India)</td><td>int</td></tr>
+<tr><td><code>RG23APart2</code></td><td>RG23A part 2 number (India)</td><td>int</td></tr>
+<tr><td><code>RG23CPart1</code></td><td>RG23C part 1 number (India)</td><td>int</td></tr>
+<tr><td><code>RG23CPart2</code></td><td>RG23C part 2 number (India)</td><td>int</td></tr>
+<tr><td><code>CogsOcrCo2</code></td><td>Distribution rule of the cost posting (dimension 2)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CogsOcrCo3</code></td><td>Distribution rule of the cost posting (dimension 3)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CogsOcrCo4</code></td><td>Distribution rule of the cost posting (dimension 4)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CogsOcrCo5</code></td><td>Distribution rule of the cost posting (dimension 5)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>LnExcised</code></td><td>Excise duty of the line processed? (India)</td><td>char (1)</td></tr>
+<tr><td><code>LocCode</code></td><td>Location code</td><td>int</td></tr>
+<tr><td><code>GPTtlBasPr</code></td><td>Total cost used for the gross profit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>unitMsr2</code></td><td>Sales or purchasing unit when the inventory unit is used</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumPerMsr2</code></td><td>Quantity in the unit when the inventory unit is used</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SpecPrice</code></td><td>Source of the price</td><td>char (1)</td></tr>
+<tr><td><code>CSTfIPI</code></td><td>IPI tax status code (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>CSTfPIS</code></td><td>PIS tax status code (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>CSTfCOFINS</code></td><td>COFINS tax status code (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ExLineNo</code></td><td>External line number</td><td>nvarchar (10)</td></tr>
+<tr><td><code>isSrvCall</code></td><td>Created from a service call? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PQTReqQty</code></td><td>Quantity requested in the purchase quotation</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PQTReqDate</code></td><td>Date requested in the purchase quotation</td><td>datetime</td></tr>
+<tr><td><code>PcDocType</code></td><td>Type of the purchase confirmation document</td><td>int</td></tr>
+<tr><td><code>PcQuantity</code></td><td>Quantity in the purchase confirmation</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LinManClsd</code></td><td>Line closed manually? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>VatGrpSrc</code></td><td>Where the tax group comes from</td><td>char (1)</td></tr>
+<tr><td><code>ActBaseEnt</code></td><td>Internal number of the actual base document</td><td>int</td></tr>
+<tr><td><code>ActBaseLn</code></td><td>Line number of the actual base document</td><td>int</td></tr>
+<tr><td><code>ActBaseNum</code></td><td>Number of the actual base document</td><td>int</td></tr>
+<tr><td><code>OpenRtnQty</code></td><td>Quantity open for return</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredOrigin</code></td><td>Credit origin (Brazil)</td><td>char (1)</td></tr>
+<tr><td><code>Surpluses</code></td><td>Surplus quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DefBreak</code></td><td>Defective and broken quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Shortages</code></td><td>Shortage quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UomEntry2</code></td><td>Internal number of the unit when the inventory unit is used</td><td>int</td></tr>
+<tr><td><code>UomCode2</code></td><td>Unit code when the inventory unit is used</td><td>nvarchar (20)</td></tr>
+<tr><td><code>NeedQty</code></td><td>Take the item quantity into account?</td><td>char (1)</td></tr>
+<tr><td><code>PartRetire</code></td><td>Is the fixed asset partially retired?</td><td>char (1)</td></tr>
+<tr><td><code>RetireQty</code></td><td>Retired quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RetireAPC</code></td><td>Retired asset cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RetirAPCFC</code></td><td>Retired asset cost (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RetirAPCSC</code></td><td>Retired asset cost (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EnSetCost</code></td><td>Can the return cost be entered manually?</td><td>char (1)</td></tr>
+<tr><td><code>RetCost</code></td><td>Cost to be used in the return</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Incoterms</code></td><td>Terms of delivery (Incoterms)</td><td>int</td></tr>
+<tr><td><code>TransMod</code></td><td>Mode of transport</td><td>int</td></tr>
+<tr><td><code>DistribIS</code></td><td>Distribute the Intrastat charge? (EU)</td><td>char (1)</td></tr>
+<tr><td><code>ISDistrb</code></td><td>Distributed Intrastat charge (EU)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ISDistrbFC</code></td><td>Distributed Intrastat charge (EU) (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ISDistrbSC</code></td><td>Distributed Intrastat charge (EU) (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsByPrdct</code></td><td>By-product? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ItemType</code></td><td>Type of the record on the line (item or resource)</td><td>int</td></tr>
+<tr><td><code>PriceEdit</code></td><td>Price changed manually? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PrntLnNum</code></td><td>Number of the parent line</td><td>int</td></tr>
+<tr><td><code>LinePoPrss</code></td><td>Create a purchase order for the line?</td><td>char (1)</td></tr>
+<tr><td><code>FreeChrgBP</code></td><td>Free-of-charge line?</td><td>char (1)</td></tr>
+<tr><td><code>TaxRelev</code></td><td>Include the line in the tax report?</td><td>char (1)</td></tr>
+<tr><td><code>LegalText</code></td><td>Legal text</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ThirdParty</code></td><td>Third-party goods?</td><td>char (1)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>InvQtyOnly</code></td><td>Only the inventory unit quantity changed?</td><td>char (1)</td></tr>
+<tr><td><code>UnencReasn</code></td><td>ICMS exemption reason (Brazil)</td><td>int</td></tr>
+<tr><td><code>ShipFromCo</code></td><td>Ship-from address code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ShipFromDe</code></td><td>Ship-from address</td><td>nvarchar (254)</td></tr>
+<tr><td><code>FisrtBin</code></td><td>First bin location</td><td>nvarchar (228)</td></tr>
+<tr><td><code>AllocBinC</code></td><td>Number of bin locations allocated</td><td>nvarchar (11)</td></tr>
+<tr><td><code>ExpType</code></td><td>Expense type</td><td>nvarchar (4)</td></tr>
+<tr><td><code>ExpUUID</code></td><td>Unique ID of the expense document</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ExpOpType</code></td><td>Expense operation type</td><td>char (1)</td></tr>
+<tr><td><code>DIOTNat</code></td><td>DIOT nationality (Mexico)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MYFtype</code></td><td>MYF report type (Greece)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>GPBefDisc</code></td><td>Price including VAT before discount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReturnRsn</code></td><td>Return reason</td><td>smallint</td></tr>
+<tr><td><code>ReturnAct</code></td><td>Action to take on the return</td><td>smallint</td></tr>
+<tr><td><code>StgSeqNum</code></td><td>Order of the production stage</td><td>int</td></tr>
+<tr><td><code>StgEntry</code></td><td>Internal number of the production stage</td><td>int</td></tr>
+<tr><td><code>StgDesc</code></td><td>Description of the production stage</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ItmTaxType</code></td><td>Tax class of the item (India)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>SacEntry</code></td><td>Internal number of the service accounting code (India)</td><td>int</td></tr>
+<tr><td><code>NCMCode</code></td><td>Goods classification code (Brazil, NCM)</td><td>int</td></tr>
+<tr><td><code>HsnEntry</code></td><td>Internal number of the goods classification code (India)</td><td>int</td></tr>
+<tr><td><code>OriBAbsEnt</code></td><td>Internal number of the original base document</td><td>int</td></tr>
+<tr><td><code>OriBLinNum</code></td><td>Line number of the original base document</td><td>int</td></tr>
+<tr><td><code>OriBDocTyp</code></td><td>Object type of the original base document</td><td>int</td></tr>
+<tr><td><code>IsPrscGood</code></td><td>Prescribed goods?</td><td>char (1)</td></tr>
+<tr><td><code>IsCstmAct</code></td><td>Does the buyer calculate the tax?</td><td>char (1)</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Encryption initialization vector (technical)</td><td>nvarchar</td></tr>
+<tr><td><code>IndEscala</code></td><td>Production scale indicator (Brazil)</td><td>char</td></tr>
+<tr><td><code>CNJPMan</code></td><td>Tax number of the manufacturer (Brazil)</td><td>nvarchar</td></tr>
+<tr><td><code>ListNum</code></td><td>Price list number</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OPDN.html"><code>OPDN</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>UomEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>UomEntry = UomEntry</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+<tr><td><code>FromWhsCod</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>FromWhsCod = WhsCode</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>AcctCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AcctCode = AcctCode</td></tr>
+<tr><td><code>CogsAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CogsAcct = AcctCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>CogsOcrCod</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>CogsOcrCod = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>BaseCard</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>BaseCard = CardCode</td></tr>
+<tr><td><code>LineVendor</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>LineVendor = CardCode</td></tr>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>ListNum</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>ListNum = ListNum</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#pdn1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/PDN1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

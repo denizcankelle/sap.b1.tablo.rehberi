@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSTA table: Tax components (tax jurisdictions) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OSTA: Tax components (tax jurisdictions). Descriptions and types of its 12 fields: Code, Type, Name, Rate, EfctDate, SalesTax.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSTA.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OSTA.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSTA.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OSTA", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSTA.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m10">Tax, Withholding and Dunning</a></nav>
+<h1><code>OSTA</code> table</h1>
+<p>Tax components (tax jurisdictions). Part of the Tax, Withholding and Dunning module in the SAP Business One database.</p>
+<p>Primary key: <code>Code, Type</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Tax jurisdiction code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Type</code></td><td>Tax jurisdiction type</td><td>int</td></tr>
+<tr><td><code>Name</code></td><td>Name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Rate</code></td><td>Percentage (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EfctDate</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>SalesTax</code></td><td>Sales tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurchTax</code></td><td>Purchase tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UseTax</code></td><td>Use tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>deferrAcct</code></td><td>Deferred tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>NonDdctPrc</code></td><td>Non-deductible rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NonDdctAct</code></td><td>Non-deductible tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TaxInPrice</code></td><td>Included in the price?</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Type</code></td><td><a href="OSTT.html"><code>OSTT</code></a></td><td>Type = AbsId</td></tr>
+<tr><td><code>SalesTax</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>SalesTax = AcctCode</td></tr>
+<tr><td><code>PurchTax</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>PurchTax = AcctCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="STC1.html"><code>STC1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/11-vergi.md#osta">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OSTA.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

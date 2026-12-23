@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITM8 table: Beginning-of-year values of the fixed asset: cost and accumulated depreciation | SAP Business One</title>
+<meta name="description" content="SAP Business One table ITM8: Beginning-of-year values of the fixed asset: cost and accumulated depreciation. Descriptions and types of its 13 fields: ItemCode, PeriodCat, DprArea, APC, APCHist, Quantity.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ITM8.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ITM8.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ITM8.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ITM8", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ITM8.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m9">Fixed Assets</a></nav>
+<h1><code>ITM8</code> table</h1>
+<p>Beginning-of-year values of the fixed asset: cost and accumulated depreciation. Part of the Fixed Assets module in the SAP Business One database.</p>
+<p class="not">Transactions during the year are in <code>FIX1</code>; you need both for the current net book value.</p>
+<p>Primary key: <code>ItemCode, PeriodCat, DprArea *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td>Fixed asset code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Fiscal year (period category)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>DprArea</code></td><td>Depreciation area</td><td>nvarchar (15)</td></tr>
+<tr><td><code>APC</code></td><td>Acquisition and production cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>APCHist</code></td><td>Historical acquisition and production cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Quantity</code></td><td>Asset quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OrDpAcc</code></td><td>Accumulated ordinary depreciation</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UnDpAcc</code></td><td>Accumulated unplanned depreciation</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SpDpKey1</code></td><td>Special depreciation key 1</td><td>nvarchar (2)</td></tr>
+<tr><td><code>SpDpAcc1</code></td><td>Accumulated special depreciation 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SalvageVal</code></td><td>Salvage value</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WriteUpAcc</code></td><td>Accumulated write-up</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AppreAcc</code></td><td>Accumulated appreciation</td><td>numeric (19,6)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>PeriodCat</code></td><td><a href="OACP.html"><code>OACP</code></a></td><td>PeriodCat = PeriodCat</td></tr>
+<tr><td><code>DprArea</code></td><td><a href="ODPA.html"><code>ODPA</code></a></td><td>DprArea = Code</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="AIT8.html"><code>AIT8</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/10-duran-varlik.md#itm8">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ITM8.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

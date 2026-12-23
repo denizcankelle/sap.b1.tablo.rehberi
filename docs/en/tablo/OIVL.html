@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OIVL table: Inventory valuation transactions | SAP Business One</title>
+<meta name="description" content="SAP Business One table OIVL: Inventory valuation transactions. Descriptions and types of its 26 fields: TransSeq, TransType, CreatedBy, BASE_REF, DocLineNum, SubLineNum.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OIVL.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIVL.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OIVL.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OIVL", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OIVL.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OIVL</code> table</h1>
+<p>Inventory valuation transactions. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p class="not">A document line can have one or more rows (for example FIFO layers). Details are in <code>IVL1</code>.</p>
+<p>Primary key: <code>TransSeq *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>TransSeq</code></td><td>Transaction sequence number</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>Object type of the transaction (such as 13: A/R invoice, 24: Incoming payment, 30: Manual journal entry)</td><td>int</td></tr>
+<tr><td><code>CreatedBy</code></td><td>Internal number of the document that created the transaction</td><td>int</td></tr>
+<tr><td><code>BASE_REF</code></td><td>Number of the document that created the transaction</td><td>nvarchar (11)</td></tr>
+<tr><td><code>DocLineNum</code></td><td>Line number of the document</td><td>int</td></tr>
+<tr><td><code>SubLineNum</code></td><td>Subline number</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>InQty</code></td><td>Quantity received</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OutQty</code></td><td>Quantity issued</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Price</code></td><td>Unit price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Rate</code></td><td>Exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SumStock</code></td><td>Total inventory value of the transaction *</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenStock</code></td><td>Open inventory value *</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CostMethod</code></td><td>Valuation method</td><td>char (1)</td></tr>
+<tr><td><code>LocType</code></td><td>Location type (64: Warehouse)</td><td>int</td></tr>
+<tr><td><code>LocCode</code></td><td>Location (warehouse) code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>InvntAct</code></td><td>Inventory account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CostAct</code></td><td>Cost account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PriceDiff</code></td><td>Price difference</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Expenses</code></td><td>Additional expense amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MessageID</code></td><td>Inventory log number</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>CreateTime</code></td><td>Creation time</td><td>smallint</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>LocCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>LocCode = WhsCode</td></tr>
+<tr><td><code>InvntAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>InvntAct = AcctCode</td></tr>
+<tr><td><code>MessageID</code></td><td><a href="OILM.html"><code>OILM</code></a></td><td>MessageID = MessageID</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="IVL1.html"><code>IVL1</code></a>, <a href="OIVK.html"><code>OIVK</code></a>, <a href="MRV2.html"><code>MRV2</code></a>, <a href="IVL2.html"><code>IVL2</code></a>, <a href="WOR3.html"><code>WOR3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oivl">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OIVL.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPMG table: Project records (project management module) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OPMG: Project records (project management module). Descriptions and types of its 23 fields: AbsEntry, DocNum, Series, NAME, TYP, STATUS.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OPMG.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OPMG.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OPMG.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OPMG", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OPMG.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m15">Project Management</a></nav>
+<h1><code>OPMG</code> table</h1>
+<p>Project records (project management module). Part of the Project Management module in the SAP Business One database.</p>
+<p class="not">The <code>Project</code> field on the document line links not to this table but to the financial project table (<code>OPRJ</code>). The <code>FIPROJECT</code> field connects the two.</p>
+<p>Primary key: <code>AbsEntry *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Project number</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>NAME</code></td><td>Project name</td><td>nvarchar (254)</td></tr>
+<tr><td><code>TYP</code></td><td>Project type (E: External, I: Internal) *</td><td>char (1)</td></tr>
+<tr><td><code>STATUS</code></td><td>Status</td><td>char (1)</td></tr>
+<tr><td><code>CARDCODE</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CARDNAME</code></td><td>Business partner name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CONTACT</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>EMPLOYEE</code></td><td>Sales employee code</td><td>int</td></tr>
+<tr><td><code>OWNER</code></td><td>Owner</td><td>int</td></tr>
+<tr><td><code>START</code></td><td>Start date</td><td>datetime</td></tr>
+<tr><td><code>DUEDATE</code></td><td>Due date for completion</td><td>datetime</td></tr>
+<tr><td><code>CLOSING</code></td><td>Closing date</td><td>datetime</td></tr>
+<tr><td><code>FINISHED</code></td><td>Completion rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FIPROJECT</code></td><td>Financial project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>WithPhases</code></td><td>With subprojects?</td><td>char (1)</td></tr>
+<tr><td><code>RISK</code></td><td>Risk level</td><td>char (1)</td></tr>
+<tr><td><code>TERRITORY</code></td><td>Territory</td><td>int</td></tr>
+<tr><td><code>BPLid</code></td><td>Branch number</td><td>int</td></tr>
+<tr><td><code>Free_Text</code></td><td>Free text</td><td>ntext</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>CARDCODE</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CARDCODE = CardCode</td></tr>
+<tr><td><code>EMPLOYEE</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>EMPLOYEE = SlpCode</td></tr>
+<tr><td><code>OWNER</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OWNER = empID</td></tr>
+<tr><td><code>FIPROJECT</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>FIPROJECT = PrjCode</td></tr>
+<tr><td><code>BPLid</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLid = BPLId</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="PMG1.html"><code>PMG1</code></a>, <a href="PMG4.html"><code>PMG4</code></a>, <a href="PMG8.html"><code>PMG8</code></a>, <a href="OPHA.html"><code>OPHA</code></a>, <a href="OTSH.html"><code>OTSH</code></a>, <a href="PMG2.html"><code>PMG2</code></a>, <a href="PMG3.html"><code>PMG3</code></a>, <a href="PMG5.html"><code>PMG5</code></a>, <a href="PMG6.html"><code>PMG6</code></a>, <a href="PMG7.html"><code>PMG7</code></a>, <a href="APMG.html"><code>APMG</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/16-proje.md#opmg">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OPMG.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

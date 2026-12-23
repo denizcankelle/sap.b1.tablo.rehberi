@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OAT1 table: Blanket agreement lines | SAP Business One</title>
+<meta name="description" content="SAP Business One table OAT1: Blanket agreement lines. Descriptions and types of its 19 fields: AgrNo, AgrLineNum, ItemCode, ItemName, ItemGroup, PlanQty.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OAT1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OAT1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OAT1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OAT1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OAT1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m6">Pricing, Discounts and Campaigns</a></nav>
+<h1><code>OAT1</code> table</h1>
+<p>Blanket agreement lines. Part of the Pricing, Discounts and Campaigns module in the SAP Business One database.</p>
+<p>Primary key: <code>AgrNo, AgrLineNum *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AgrNo</code></td><td>Internal number of the agreement</td><td>int</td></tr>
+<tr><td><code>AgrLineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Item name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ItemGroup</code></td><td>Item group number</td><td>smallint</td></tr>
+<tr><td><code>PlanQty</code></td><td>Planned quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UnitPrice</code></td><td>Unit price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>PlanAmtLC</code></td><td>Planned amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PlanAmtFC</code></td><td>Planned amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CumQty</code></td><td>Cumulative quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CumAmntLC</code></td><td>Cumulative amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CumAmntFC</code></td><td>Cumulative amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UndlvQty</code></td><td>Undelivered quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Discount</code></td><td>Discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UomEntry</code></td><td>Internal number of the unit of measure</td><td>int</td></tr>
+<tr><td><code>LineStatus</code></td><td>Line status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>WrrtyEnd</code></td><td>Warranty end</td><td>datetime</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>ItemGroup</code></td><td><a href="OITB.html"><code>OITB</code></a></td><td>ItemGroup = ItmsGrpCod</td></tr>
+<tr><td><code>UomEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>UomEntry = UomEntry</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="AOA1.html"><code>AOA1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/07-fiyat.md#oat1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OAT1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

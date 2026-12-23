@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODTP table: Depreciation types: method, rate and period rules | SAP Business One</title>
+<meta name="description" content="SAP Business One table ODTP: Depreciation types: method, rate and period rules. Descriptions and types of its 18 fields: Code, Descr, DprMeth, ValidFrom, ValidTo, sCalcMeth.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODTP.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODTP.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODTP.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODTP", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODTP.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m9">Fixed Assets</a></nav>
+<h1><code>ODTP</code> table</h1>
+<p>Depreciation types: method, rate and period rules. Part of the Fixed Assets module in the SAP Business One database.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Depreciation type code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Descr</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DprMeth</code></td><td>Depreciation method</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>ValidTo</code></td><td>End of validity</td><td>datetime</td></tr>
+<tr><td><code>sCalcMeth</code></td><td>Calculation method for straight-line depreciation</td><td>nvarchar (3)</td></tr>
+<tr><td><code>sPercent</code></td><td>Straight-line depreciation rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>dPercent</code></td><td>Declining balance rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>dFactor</code></td><td>Declining balance factor</td><td>numeric (19,6)</td></tr>
+<tr><td><code>dAltDprTyp</code></td><td>Depreciation type it switches to automatically</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DprTo</code></td><td>Lowest value that can be reached</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InclSalv</code></td><td>Include the salvage value?</td><td>char (1)</td></tr>
+<tr><td><code>SalvPerc</code></td><td>Salvage value rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PerAcq</code></td><td>Period rule on acquisition</td><td>nvarchar (2)</td></tr>
+<tr><td><code>PerRet</code></td><td>Period rule on retirement</td><td>nvarchar (2)</td></tr>
+<tr><td><code>PoolID</code></td><td>Depreciation type pool</td><td>nvarchar (2)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>PoolID</code></td><td><a href="ODPP.html"><code>ODPP</code></a></td><td>PoolID = Code</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="DTP1.html"><code>DTP1</code></a>, <a href="ITM7.html"><code>ITM7</code></a>, <a href="ACS1.html"><code>ACS1</code></a>, <a href="FAC1.html"><code>FAC1</code></a>, <a href="ADTP.html"><code>ADTP</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/10-duran-varlik.md#odtp">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ODTP.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

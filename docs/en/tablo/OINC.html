@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OINC table: Inventory counting document header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OINC: Inventory counting document header. Descriptions and types of its 17 fields: DocEntry, DocNum, Series, CountDate, Time, CountType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OINC.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINC.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OINC.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OINC", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OINC.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OINC</code> table</h1>
+<p>Inventory counting document header. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p class="not">The counting document does not change the stock. The difference is posted with the <code>OIQR</code> document created from the counting.</p>
+<p>Primary key: <code>DocEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>CountDate</code></td><td>Count date</td><td>datetime</td></tr>
+<tr><td><code>Time</code></td><td>Count time</td><td>int</td></tr>
+<tr><td><code>CountType</code></td><td>Counting type (single or multiple counters)</td><td>char (1)</td></tr>
+<tr><td><code>Taker1Type</code></td><td>Type of counter 1 (user or employee)</td><td>int</td></tr>
+<tr><td><code>Taker1Id</code></td><td>Number of counter 1</td><td>int</td></tr>
+<tr><td><code>Taker2Type</code></td><td>Type of counter 2</td><td>int</td></tr>
+<tr><td><code>Taker2Id</code></td><td>Number of counter 2</td><td>int</td></tr>
+<tr><td><code>Status</code></td><td>Document status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>Remarks</code></td><td>Remarks or description</td><td>ntext</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OIBQ.html"><code>OIBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="INC2.html"><code>INC2</code></a>, <a href="INC3.html"><code>INC3</code></a>, <a href="INC4.html"><code>INC4</code></a>, <a href="INC8.html"><code>INC8</code></a>, <a href="INC5.html"><code>INC5</code></a>, <a href="INC9.html"><code>INC9</code></a>, <a href="INC6.html"><code>INC6</code></a>, <a href="INC10.html"><code>INC10</code></a>, <a href="INC7.html"><code>INC7</code></a>, <a href="INC11.html"><code>INC11</code></a>, <a href="INC12.html"><code>INC12</code></a>, <a href="AINC.html"><code>AINC</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oinc">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OINC.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

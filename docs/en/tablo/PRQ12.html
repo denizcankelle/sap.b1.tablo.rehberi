@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRQ12 table: Purchase request: tax extension and structured address data | SAP Business One</title>
+<meta name="description" content="SAP Business One table PRQ12: Purchase request: tax extension and structured address data. Descriptions and types of its 26 fields: DocEntry, StreetS, BlockS, BuildingS, CityS, ZipCodeS.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PRQ12.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PRQ12.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PRQ12.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PRQ12", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PRQ12.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
+<h1><code>PRQ12</code> table</h1>
+<p>Purchase request: tax extension and structured address data. Part of the Purchasing module in the SAP Business One database.</p>
+<p class="not">The address in the header is a single text; use this table for reports by city, county or postal code. Fields ending in <code>S</code> belong to the ship-to address, those ending in <code>B</code> to the bill-to address.</p>
+<p>Primary key: <code>DocEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>StreetS</code></td><td>Ship-to address: street</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BlockS</code></td><td>Ship-to address: block (neighborhood)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BuildingS</code></td><td>Ship-to address: building</td><td>ntext</td></tr>
+<tr><td><code>CityS</code></td><td>Ship-to address: city</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ZipCodeS</code></td><td>Ship-to address: postal code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CountyS</code></td><td>Ship-to address: county</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StateS</code></td><td>Ship-to address: state or province</td><td>nvarchar (3)</td></tr>
+<tr><td><code>CountryS</code></td><td>Ship-to address: country</td><td>nvarchar (3)</td></tr>
+<tr><td><code>StreetB</code></td><td>Bill-to address: street</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BlockB</code></td><td>Bill-to address: block (neighborhood)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BuildingB</code></td><td>Bill-to address: building</td><td>ntext</td></tr>
+<tr><td><code>CityB</code></td><td>Bill-to address: city</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ZipCodeB</code></td><td>Bill-to address: postal code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CountyB</code></td><td>Bill-to address: county</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StateB</code></td><td>Bill-to address: state or province</td><td>nvarchar (3)</td></tr>
+<tr><td><code>CountryB</code></td><td>Bill-to address: country</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Incoterms</code></td><td>Terms of delivery (Incoterms)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Carrier</code></td><td>Carrier</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Vehicle</code></td><td>Vehicle</td><td>nvarchar (10)</td></tr>
+<tr><td><code>NetWeight</code></td><td>Net weight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrsWeight</code></td><td>Gross weight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PackDesc</code></td><td>Package description</td><td>nvarchar (10)</td></tr>
+<tr><td><code>TaxId0</code></td><td>Country-specific tax ID 0</td><td>nvarchar (100)</td></tr>
+<tr><td><code>TaxId1</code></td><td>Country-specific tax ID 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ObjectType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OPRQ.html"><code>OPRQ</code></a></td><td>DocEntry = DocEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#prq12">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/PRQ12.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

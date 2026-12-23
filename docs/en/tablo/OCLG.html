@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCLG table: Activities: calls, meetings, tasks and notes | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCLG: Activities: calls, meetings, tasks and notes. Descriptions and types of its 34 fields: ClgCode, CardCode, CntctCode, Action, CntctType, CntctSbjct.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCLG.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCLG.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCLG.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCLG", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCLG.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m13">Opportunities and Activities (CRM)</a></nav>
+<h1><code>OCLG</code> table</h1>
+<p>Activities: calls, meetings, tasks and notes. Part of the Opportunities and Activities (CRM) module in the SAP Business One database.</p>
+<p>Primary key: <code>ClgCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ClgCode</code></td><td>Activity number</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CntctCode</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>Action</code></td><td>Activity kind (C: Phone call, M: Meeting, T: Task, E: Note, P: Campaign, N: Other)</td><td>char (1)</td></tr>
+<tr><td><code>CntctType</code></td><td>Activity type</td><td>smallint</td></tr>
+<tr><td><code>CntctSbjct</code></td><td>Activity subject</td><td>smallint</td></tr>
+<tr><td><code>Details</code></td><td>Short description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Notes</code></td><td>Notes</td><td>ntext</td></tr>
+<tr><td><code>Recontact</code></td><td>Activity date (start)</td><td>datetime</td></tr>
+<tr><td><code>BeginTime</code></td><td>Start time</td><td>int</td></tr>
+<tr><td><code>endDate</code></td><td>End date</td><td>datetime</td></tr>
+<tr><td><code>ENDTime</code></td><td>End time</td><td>int</td></tr>
+<tr><td><code>Duration</code></td><td>Duration</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DurType</code></td><td>Duration unit</td><td>char (1)</td></tr>
+<tr><td><code>Priority</code></td><td>Priority (0: Low, 1: Normal, 2: High)</td><td>char (1)</td></tr>
+<tr><td><code>status</code></td><td>Task status</td><td>int</td></tr>
+<tr><td><code>Closed</code></td><td>Closed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CloseDate</code></td><td>Closing date</td><td>datetime</td></tr>
+<tr><td><code>inactive</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>AttendUser</code></td><td>Assigned user</td><td>smallint</td></tr>
+<tr><td><code>SlpCode</code></td><td>Sales employee code</td><td>int</td></tr>
+<tr><td><code>CntctDate</code></td><td>Date on which the record was opened</td><td>datetime</td></tr>
+<tr><td><code>Reminder</code></td><td>Reminder set?</td><td>char (1)</td></tr>
+<tr><td><code>RemDate</code></td><td>Reminder date</td><td>datetime</td></tr>
+<tr><td><code>RemTime</code></td><td>Reminder time</td><td>smallint</td></tr>
+<tr><td><code>DocType</code></td><td>Object type of the linked document</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocNum</code></td><td>Number of the linked document</td><td>nvarchar (50)</td></tr>
+<tr><td><code>parentType</code></td><td>Object type of the parent record</td><td>nvarchar (20)</td></tr>
+<tr><td><code>parentId</code></td><td>Internal number of the parent record</td><td>int</td></tr>
+<tr><td><code>prevActvty</code></td><td>Previous activity</td><td>int</td></tr>
+<tr><td><code>OprId</code></td><td>Opportunity number</td><td>int</td></tr>
+<tr><td><code>OprLine</code></td><td>Opportunity line number</td><td>smallint</td></tr>
+<tr><td><code>Location</code></td><td>Meeting location</td><td>smallint</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>CntctType</code></td><td><a href="OCLT.html"><code>OCLT</code></a></td><td>CntctType = Code</td></tr>
+<tr><td><code>CntctSbjct</code></td><td><a href="OCLS.html"><code>OCLS</code></a></td><td>CntctSbjct = Code</td></tr>
+<tr><td><code>status</code></td><td><a href="OCLA.html"><code>OCLA</code></a></td><td>status = statusID</td></tr>
+<tr><td><code>AttendUser</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>AttendUser = USERID</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>prevActvty</code></td><td><a href="OCLG.html"><code>OCLG</code></a></td><td>prevActvty = ClgCode</td></tr>
+<tr><td><code>OprId</code></td><td><a href="OOPR.html"><code>OOPR</code></a></td><td>OprId = OpprId</td></tr>
+<tr><td><code>Location</code></td><td><a href="OCLO.html"><code>OCLO</code></a></td><td>Location = Code</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="SCL5.html"><code>SCL5</code></a>, <a href="CLG1.html"><code>CLG1</code></a>, <a href="PMG6.html"><code>PMG6</code></a>, <a href="PHA6.html"><code>PHA6</code></a>, <a href="ACLG.html"><code>ACLG</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/14-crm.md#oclg">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCLG.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF2 table: Documents to be cleared by the payment draft | SAP Business One</title>
+<meta name="description" content="SAP Business One table PDF2: Documents to be cleared by the payment draft. Descriptions and types of its 6 fields: DocNum, InvoiceId, DocEntry, InvType, SumApplied, InstId.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PDF2.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/PDF2.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PDF2.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "PDF2", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/PDF2.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m7">Banking, Cash, Checks and Bills of Exchange</a></nav>
+<h1><code>PDF2</code> table</h1>
+<p>Documents to be cleared by the payment draft. Part of the Banking, Cash, Checks and Bills of Exchange module in the SAP Business One database.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td>Internal number of the draft (<code>OPDF.DocEntry</code>)</td><td>int</td></tr>
+<tr><td><code>InvoiceId</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document to be cleared</td><td>int</td></tr>
+<tr><td><code>InvType</code></td><td>Object type of the document to be cleared</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SumApplied</code></td><td>Amount to be cleared</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InstId</code></td><td>Installment number</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocNum</code></td><td><a href="OPDF.html"><code>OPDF</code></a></td><td>DocNum = DocEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/08-banka.md#pdf2">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/PDF2.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OMSN table: MRP scenarios | SAP Business One</title>
+<meta name="description" content="SAP Business One table OMSN: MRP scenarios. Descriptions and types of its 16 fields: AbsEntry, MsnCode, Descr, StartDate, EndDate, GrpPeriods.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OMSN.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OMSN.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OMSN.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OMSN", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OMSN.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
+<h1><code>OMSN</code> table</h1>
+<p>MRP scenarios. Part of the Production and MRP module in the SAP Business One database.</p>
+<p>Primary key: <code>AbsEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>MsnCode</code></td><td>Scenario code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>Descr</code></td><td>Scenario name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StartDate</code></td><td>Planning start</td><td>datetime</td></tr>
+<tr><td><code>EndDate</code></td><td>Planning end</td><td>datetime</td></tr>
+<tr><td><code>GrpPeriods</code></td><td>Planning period (day, week, month)</td><td>char (1)</td></tr>
+<tr><td><code>PeriodsLen</code></td><td>Period length</td><td>int</td></tr>
+<tr><td><code>MaxLdTime</code></td><td>Longest lead time</td><td>int</td></tr>
+<tr><td><code>ExistStock</code></td><td>Include existing stock? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PurchOrder</code></td><td>Include purchase orders? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>SalesOrder</code></td><td>Include sales orders? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>WorkOrder</code></td><td>Include production orders? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>MinStckLvl</code></td><td>Include the minimum inventory level? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>FCTAbs</code></td><td>Internal number of the forecast</td><td>int</td></tr>
+<tr><td><code>Simulation</code></td><td>Simulation? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>LastExecDa</code></td><td>Date of the last run</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>FCTAbs</code></td><td><a href="OFCT.html"><code>OFCT</code></a></td><td>FCTAbs = AbsID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="MSN1.html"><code>MSN1</code></a>, <a href="MSN2.html"><code>MSN2</code></a>, <a href="MSN3.html"><code>MSN3</code></a>, <a href="MSN4.html"><code>MSN4</code></a>, <a href="MSN5.html"><code>MSN5</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#omsn">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OMSN.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

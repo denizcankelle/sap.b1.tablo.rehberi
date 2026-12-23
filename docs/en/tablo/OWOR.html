@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWOR table: Production order header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OWOR: Production order header. Descriptions and types of its 60 fields: DocEntry, DocNum, Series, ItemCode, ProdName, Type.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OWOR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWOR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OWOR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OWOR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OWOR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
+<h1><code>OWOR</code> table</h1>
+<p>Production order header. Part of the Production and MRP module in the SAP Business One database.</p>
+<p class="not">Issues for production are made with <code>OIGE</code>/<code>IGE1</code> and receipts from production with <code>OIGN</code>/<code>IGN1</code>; in both, <code>BaseType = 202</code> and <code>BaseEntry</code> is the internal number of the production order.</p>
+<p>Primary key: <code>DocEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Code of the item produced</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ProdName</code></td><td>Name of the item produced</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Type</code></td><td>Order type (S: Standard, P: Special, D: Disassembly)</td><td>char (1)</td></tr>
+<tr><td><code>Status</code></td><td>Status (P: Planned, R: Released, L: Closed, C: Canceled)</td><td>char (1)</td></tr>
+<tr><td><code>PlannedQty</code></td><td>Planned quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CmpltQty</code></td><td>Completed quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RjctQty</code></td><td>Rejected quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PostDate</code></td><td>Order date</td><td>datetime</td></tr>
+<tr><td><code>StartDate</code></td><td>Start date</td><td>datetime</td></tr>
+<tr><td><code>DueDate</code></td><td>End (due) date</td><td>datetime</td></tr>
+<tr><td><code>RlsDate</code></td><td>Release date</td><td>datetime</td></tr>
+<tr><td><code>CloseDate</code></td><td>Closing date</td><td>datetime</td></tr>
+<tr><td><code>Warehouse</code></td><td>Warehouse that receives the product</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Uom</code></td><td>Unit of measure</td><td>nvarchar (100)</td></tr>
+<tr><td><code>UomEntry</code></td><td>Internal number of the unit of measure</td><td>int</td></tr>
+<tr><td><code>OriginType</code></td><td>Origin of the order (M: Manual, R: MRP, S: Sales order, U: Upgrade, P: Production order)</td><td>char (1)</td></tr>
+<tr><td><code>OriginAbs</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>OriginNum</code></td><td>Number of the source document</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Customer code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Priority</code></td><td>Priority</td><td>smallint</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Comments</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Journal entry remarks</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TransId</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>PickRmrk</code></td><td>Picking remarks</td><td>nvarchar (254)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>LineDirty</code></td><td>Lines changed?</td><td>int</td></tr>
+<tr><td><code>Printed</code></td><td>Printed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PIndicator</code></td><td>Period indicator</td><td>nvarchar (10)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>Distribution rule of dimension 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>Distribution rule of dimension 3</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>Distribution rule of dimension 4</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>Distribution rule of dimension 5</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SeqCode</code></td><td>Fiscal sequence code (Brazil)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Fiscal serial number (Brazil)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Fiscal series string (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Fiscal subseries string (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>SupplCode</code></td><td>Supplementary code</td><td>nvarchar (254)</td></tr>
+<tr><td><code>SysCloseDt</code></td><td>Date closed by the system</td><td>datetime</td></tr>
+<tr><td><code>SysCloseTm</code></td><td>Time closed by the system</td><td>smallint</td></tr>
+<tr><td><code>CloseVerNm</code></td><td>Program version that closed it</td><td>nvarchar (11)</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>RouDatCalc</code></td><td>Method of calculating the route dates</td><td>char (1)</td></tr>
+<tr><td><code>UpdAlloc</code></td><td>Update the resource allocation?</td><td>char (1)</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Time of the last change (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>VersionNum</code></td><td>Program version that created the record</td><td>nvarchar (11)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>SAPPassprt</code></td><td>Technical tracing data (SAP Passport)</td><td>ntext</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+<tr><td><code>Attachment</code></td><td>Attachment path</td><td>ntext</td></tr>
+<tr><td><code>ReopOriDoc</code></td><td>Should the return reopen the source order?</td><td>char</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>Warehouse</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>Warehouse = WhsCode</td></tr>
+<tr><td><code>UomEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>UomEntry = UomEntry</td></tr>
+<tr><td><code>OriginAbs</code></td><td><a href="ORDR.html"><code>ORDR</code></a></td><td>OriginAbs = DocEntry, OriginType = &#x27;S&#x27;</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="WOR1.html"><code>WOR1</code></a>, <a href="WOR2.html"><code>WOR2</code></a>, <a href="WOR4.html"><code>WOR4</code></a>, <a href="WOR5.html"><code>WOR5</code></a>, <a href="WOR3.html"><code>WOR3</code></a>, <a href="PMG7.html"><code>PMG7</code></a>, <a href="PHA7.html"><code>PHA7</code></a>, <a href="AWOR.html"><code>AWOR</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#owor">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OWOR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

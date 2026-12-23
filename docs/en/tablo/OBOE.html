@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBOE table: Bills of exchange and promissory notes (received and issued) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OBOE: Bills of exchange and promissory notes (received and issued). Descriptions and types of its 23 fields: BoeKey, BoeNum, BoeType, BoeStatus, DueDate, PmntDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBOE.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBOE.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBOE.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBOE", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBOE.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m7">Banking, Cash, Checks and Bills of Exchange</a></nav>
+<h1><code>OBOE</code> table</h1>
+<p>Bills of exchange and promissory notes (received and issued). Part of the Banking, Cash, Checks and Bills of Exchange module in the SAP Business One database.</p>
+<p>Primary key: <code>BoeKey</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>BoeKey</code></td><td>Internal number of the bill of exchange</td><td>int</td></tr>
+<tr><td><code>BoeNum</code></td><td>Bill of exchange number</td><td>int</td></tr>
+<tr><td><code>BoeType</code></td><td>Direction (I: Incoming, O: Outgoing)</td><td>char (1)</td></tr>
+<tr><td><code>BoeStatus</code></td><td>Status (G: Generated, S: Sent, D: Deposited, P: Paid, C: Canceled, L: Closed, F: Failed, V: Given to a vendor)</td><td>char (1)</td></tr>
+<tr><td><code>DueDate</code></td><td>Due date of the bill of exchange</td><td>datetime</td></tr>
+<tr><td><code>PmntDate</code></td><td>Date of the payment document</td><td>datetime</td></tr>
+<tr><td><code>PmntNum</code></td><td>Internal number of the payment document</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Business partner name</td><td>nvarchar (200)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BoeSum</code></td><td>Bill of exchange amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeSumFC</code></td><td>Bill of exchange amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeSumSC</code></td><td>Bill of exchange amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeAcct</code></td><td>Bill of exchange account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PayMethCod</code></td><td>Payment method code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BPBankCod</code></td><td>Bank code of the business partner</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BPBankAct</code></td><td>Bank account of the business partner</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DepositNum</code></td><td>Internal number of the deposit</td><td>int</td></tr>
+<tr><td><code>DepositTyp</code></td><td>Deposit type (C: For collection, D: Discounted)</td><td>char (1)</td></tr>
+<tr><td><code>TransNum</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>RefNum</code></td><td>Reference number</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Comments</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Printed</code></td><td>Printed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>BoeAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BoeAcct = AcctCode</td></tr>
+<tr><td><code>PayMethCod</code></td><td><a href="OPYM.html"><code>OPYM</code></a></td><td>PayMethCod = PayMethCod</td></tr>
+<tr><td><code>DepositNum</code></td><td><a href="ODPS.html"><code>ODPS</code></a></td><td>DepositNum = DeposId</td></tr>
+<tr><td><code>TransNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransNum = TransId</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ORCT.html"><code>ORCT</code></a>, <a href="BOT1.html"><code>BOT1</code></a>, <a href="BOE1.html"><code>BOE1</code></a>, <a href="ABOE.html"><code>ABOE</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/08-banka.md#oboe">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OBOE.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

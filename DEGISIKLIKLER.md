@@ -2,6 +2,10 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.2.0 (2026-12-23)
+
+- İngilizce sürüm eklendi: tablo ve alan açıklamaları, rehber sayfaları, SQL Server ve HANA için 19 rapor ve arama sayfası
+
 ## 1.1.0 (2026-12-23)
 
 - 466 yeni tablo (toplam 1.198): değişiklik geçmişi, stok sayımının sayan ve seri/parti ayrıntıları, sayım ve açılış stoku taslakları, raf hareketleri, düzeltme faturaları, kur farkı değerlemesi, dönem kapanışı, elle dağıtım kuralı, ödeme sihirbazı ve banka ekstresi alt tabloları, vergi raporları, ihtar, duran varlık parametreleri, onay vekilleri, uyarı ve mesaj alıcıları, kişisel veri ve arşivleme kayıtları

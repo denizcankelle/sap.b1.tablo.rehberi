@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORPD table: Goods return headers | SAP Business One</title>
+<meta name="description" content="SAP Business One table ORPD: Goods return headers. Descriptions and types of its 95 fields: DocEntry, DocNum, DocType, CANCELED, DocStatus, InvntSttus.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORPD.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ORPD.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORPD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ORPD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORPD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
+<h1><code>ORPD</code> table</h1>
+<p>Goods return headers. Part of the Purchasing module in the SAP Business One database.</p>
+<p class="not">The list of all fields is in <code>OINV</code>; document headers share the same structure.</p>
+<p>Primary key: <code>DocEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Document type (I: Item, S: Service)</td><td>char (1)</td></tr>
+<tr><td><code>CANCELED</code></td><td>Cancellation status (N: Valid, Y: Canceled document, C: Cancellation document)</td><td>char (1)</td></tr>
+<tr><td><code>DocStatus</code></td><td>Document status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>InvntSttus</code></td><td>Warehouse status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>Handwrtten</code></td><td>Numbered manually? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Printed</code></td><td>Print status (N: Original, Y: Copy, A: Amended)</td><td>char (1)</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type (21)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocSubType</code></td><td>Document subtype (such as --: No subtype, DN: Debit memo, IE: Tax-exempt invoice, RI: Reserve invoice)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DocDueDate</code></td><td>Due date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>CardCode</code></td><td>Vendor code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Vendor name (at the time of the document)</td><td>nvarchar (200)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Vendor reference number</td><td>nvarchar (200)</td></tr>
+<tr><td><code>CntctCode</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Employee number of the document owner</td><td>int</td></tr>
+<tr><td><code>SlpCode</code></td><td>Buyer code</td><td>int</td></tr>
+<tr><td><code>Address</code></td><td>Bill-to address (text)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Address2</code></td><td>Ship-to address (text)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ShipToCode</code></td><td>Ship-to address code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PayToCode</code></td><td>Bill-to address code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TrnspCode</code></td><td>Shipping type</td><td>smallint</td></tr>
+<tr><td><code>GroupNum</code></td><td>Payment terms</td><td>smallint</td></tr>
+<tr><td><code>PeyMethod</code></td><td>Payment method</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Installmnt</code></td><td>Number of installments</td><td>smallint</td></tr>
+<tr><td><code>DocCur</code></td><td>Document currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Document exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysRate</code></td><td>System currency exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CurSource</code></td><td>Displayed currency (L: Local, S: System, C: Business partner)</td><td>char (1)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Document discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSum</code></td><td>Document discount amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSumFC</code></td><td>Document discount amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPercent</code></td><td>VAT rate of the document (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>VAT amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFC</code></td><td>VAT amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumSy</code></td><td>VAT amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpns</code></td><td>Freight total</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpFC</code></td><td>Freight total (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSum</code></td><td>Withholding tax amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Withholding tax amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDif</code></td><td>Rounding difference</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Rounding</code></td><td>Rounding applied? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Document total including tax (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Document total including tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalSy</code></td><td>Document total including tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidToDate</code></td><td>Amount paid or cleared to date</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidFC</code></td><td>Amount paid to date (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSys</code></td><td>Amount paid to date (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrosProfit</code></td><td>Gross profit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAmnt</code></td><td>Down payment amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmPrcnt</code></td><td>Down payment percentage (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppl</code></td><td>Down payment amount applied to the document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comments</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Journal entry remarks</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>TransId</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>ReceiptNum</code></td><td>Number of the payment posted together with the document</td><td>int</td></tr>
+<tr><td><code>CtlAccount</code></td><td>Control account of the business partner</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Indicator</code></td><td>Indicator</td><td>nvarchar (2)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>PIndicator</code></td><td>Period indicator</td><td>nvarchar (10)</td></tr>
+<tr><td><code>Confirmed</code></td><td>Approved? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>WddStatus</code></td><td>Approval process status (-: No approval, W: Pending, Y: Approved, N: Rejected, P: Document generated, A: Generated by the approver, C: Canceled)</td><td>char (1)</td></tr>
+<tr><td><code>draftKey</code></td><td>Internal number of the source draft</td><td>int</td></tr>
+<tr><td><code>isIns</code></td><td>Reserve invoice (without goods issue)? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>UpdInvnt</code></td><td>Warehouse update type</td><td>char (1)</td></tr>
+<tr><td><code>PartSupply</code></td><td>Partial delivery allowed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Picking status</td><td>char (1)</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Branch name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Tax number of the branch</td><td>nvarchar (32)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Blanket agreement number</td><td>int</td></tr>
+<tr><td><code>ReqDate</code></td><td>Required date</td><td>datetime</td></tr>
+<tr><td><code>CancelDate</code></td><td>Cancellation date</td><td>datetime</td></tr>
+<tr><td><code>FromDate</code></td><td>Period start</td><td>datetime</td></tr>
+<tr><td><code>ToDate</code></td><td>Period end</td><td>datetime</td></tr>
+<tr><td><code>LangCode</code></td><td>Document language</td><td>int</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+<tr><td><code>FolioPref</code></td><td>Folio prefix</td><td>nvarchar (4)</td></tr>
+<tr><td><code>FolioNum</code></td><td>Folio number</td><td>int</td></tr>
+<tr><td><code>EDocNum</code></td><td>Electronic document number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EDocStatus</code></td><td>Electronic document status</td><td>char (1)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Time of the last change (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>DocTime</code></td><td>Entry time (number in HHMM format)</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>TrnspCode</code></td><td><a href="OSHP.html"><code>OSHP</code></a></td><td>TrnspCode = TrnspCode</td></tr>
+<tr><td><code>GroupNum</code></td><td><a href="OCTG.html"><code>OCTG</code></a></td><td>GroupNum = GroupNum</td></tr>
+<tr><td><code>PeyMethod</code></td><td><a href="OPYM.html"><code>OPYM</code></a></td><td>PeyMethod = PayMethCod</td></tr>
+<tr><td><code>DocCur</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>DocCur = CurrCode</td></tr>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>CtlAccount</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CtlAccount = AcctCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>Indicator</code></td><td><a href="OIDC.html"><code>OIDC</code></a></td><td>Indicator = Code</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>draftKey</code></td><td><a href="ODRF.html"><code>ODRF</code></a></td><td>draftKey = DocEntry</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD2.html"><code>RPD2</code></a>, <a href="RPD3.html"><code>RPD3</code></a>, <a href="RPD4.html"><code>RPD4</code></a>, <a href="RPD5.html"><code>RPD5</code></a>, <a href="RPD6.html"><code>RPD6</code></a>, <a href="RPD7.html"><code>RPD7</code></a>, <a href="RPD8.html"><code>RPD8</code></a>, <a href="RPD9.html"><code>RPD9</code></a>, <a href="RPD10.html"><code>RPD10</code></a>, <a href="RPD11.html"><code>RPD11</code></a>, <a href="RPD12.html"><code>RPD12</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="RPD21.html"><code>RPD21</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#orpd">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ORPD.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

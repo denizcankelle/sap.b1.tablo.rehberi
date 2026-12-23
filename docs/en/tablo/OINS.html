@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OINS table: Customer equipment cards (serialized products sold) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OINS: Customer equipment cards (serialized products sold). Descriptions and types of its 30 fields: insID, status, customer, custmrName, contactCod, directCsmr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OINS.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OINS.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OINS.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OINS", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OINS.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m12">Service</a></nav>
+<h1><code>OINS</code> table</h1>
+<p>Customer equipment cards (serialized products sold). Part of the Service module in the SAP Business One database.</p>
+<p>Primary key: <code>insID</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>insID</code></td><td>Equipment card number</td><td>int</td></tr>
+<tr><td><code>status</code></td><td>Status (A: Active, R: Returned, T: Terminated, L: Loaned, I: In repair)</td><td>char (1)</td></tr>
+<tr><td><code>customer</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>custmrName</code></td><td>Business partner name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>contactCod</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>directCsmr</code></td><td>Business partner who bought the product directly</td><td>nvarchar (15)</td></tr>
+<tr><td><code>itemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>itemName</code></td><td>Item name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>itemGroup</code></td><td>Item group</td><td>smallint</td></tr>
+<tr><td><code>manufSN</code></td><td>Manufacturer serial number</td><td>nvarchar (36)</td></tr>
+<tr><td><code>internalSN</code></td><td>Serial number</td><td>nvarchar (36)</td></tr>
+<tr><td><code>wrrntyStrt</code></td><td>Warranty start</td><td>datetime</td></tr>
+<tr><td><code>wrrntyEnd</code></td><td>Warranty end</td><td>datetime</td></tr>
+<tr><td><code>delivery</code></td><td>Internal number of the delivery</td><td>int</td></tr>
+<tr><td><code>deliveryNo</code></td><td>Delivery number</td><td>int</td></tr>
+<tr><td><code>dlvryDate</code></td><td>Delivery date</td><td>datetime</td></tr>
+<tr><td><code>invoice</code></td><td>Internal number of the invoice</td><td>int</td></tr>
+<tr><td><code>invoiceNum</code></td><td>Invoice number</td><td>int</td></tr>
+<tr><td><code>contract</code></td><td>Service contract number</td><td>int</td></tr>
+<tr><td><code>cntrctStrt</code></td><td>Contract start</td><td>datetime</td></tr>
+<tr><td><code>cntrctEnd</code></td><td>Contract end</td><td>datetime</td></tr>
+<tr><td><code>replcIns</code></td><td>Old card replaced by this card</td><td>int</td></tr>
+<tr><td><code>repByIns</code></td><td>New card that replaces this card</td><td>int</td></tr>
+<tr><td><code>technician</code></td><td>Default technician</td><td>int</td></tr>
+<tr><td><code>territory</code></td><td>Territory</td><td>int</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>nvarchar (100)</td></tr>
+<tr><td><code>country</code></td><td>Country code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>instLction</code></td><td>Installation location</td><td>nvarchar (254)</td></tr>
+<tr><td><code>createDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>updateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>customer</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>customer = CardCode</td></tr>
+<tr><td><code>itemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>itemCode = ItemCode</td></tr>
+<tr><td><code>delivery</code></td><td><a href="ODLN.html"><code>ODLN</code></a></td><td>delivery = DocEntry</td></tr>
+<tr><td><code>invoice</code></td><td><a href="OINV.html"><code>OINV</code></a></td><td>invoice = DocEntry</td></tr>
+<tr><td><code>replcIns</code></td><td><a href="OINS.html"><code>OINS</code></a></td><td>replcIns = insID</td></tr>
+<tr><td><code>technician</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>technician = empID</td></tr>
+<tr><td><code>territory</code></td><td><a href="OTER.html"><code>OTER</code></a></td><td>territory = territryID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OSCL.html"><code>OSCL</code></a>, <a href="CTR1.html"><code>CTR1</code></a>, <a href="INS1.html"><code>INS1</code></a>, <a href="AINS.html"><code>AINS</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/13-servis.md#oins">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OINS.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

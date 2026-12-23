@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OIPF table: Landed costs header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OIPF: Landed costs header. Descriptions and types of its 34 fields: DocEntry, DocNum, Series, DocDate, DocDueDate, TaxDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OIPF.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OIPF.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OIPF.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OIPF", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OIPF.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m11">Imports and Landed Costs</a></nav>
+<h1><code>OIPF</code> table</h1>
+<p>Landed costs header. Part of the Imports and Landed Costs module in the SAP Business One database.</p>
+<p class="not">Distributes costs such as freight, customs and insurance to the cost of goods receipts.</p>
+<p>Primary key: <code>DocEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DocDueDate</code></td><td>Due date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>CardCode</code></td><td>Vendor code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SuppName</code></td><td>Vendor name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AgentCode</code></td><td>Broker (customs broker) code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AgentName</code></td><td>Agent name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AgentNum</code></td><td>File number</td><td>nvarchar (16)</td></tr>
+<tr><td><code>DocStatus</code></td><td>Document status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>Canceled</code></td><td>Canceled? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>OpenForLaC</code></td><td>Open for further cost distribution?</td><td>char (1)</td></tr>
+<tr><td><code>DocCur</code></td><td>Document currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Document exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpCustom</code></td><td>Projected customs duty</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActCustom</code></td><td>Actual customs duty</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExCustomFC</code></td><td>Projected customs duty (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>incCustom</code></td><td>Add customs duty to the cost?</td><td>char (1)</td></tr>
+<tr><td><code>CostSum</code></td><td>Total costs (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CostSumFC</code></td><td>Total costs (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BeforeVat</code></td><td>Total before tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Document total including tax (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Document total including tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BillOfLad</code></td><td>Bill of lading number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>JdtNum</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Descr</code></td><td>Remarks or description</td><td>nvarchar (250)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>AgentCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>AgentCode = CardCode</td></tr>
+<tr><td><code>DocCur</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>DocCur = CurrCode</td></tr>
+<tr><td><code>JdtNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>JdtNum = TransId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="IPF1.html"><code>IPF1</code></a>, <a href="IPF2.html"><code>IPF2</code></a>, <a href="IPF3.html"><code>IPF3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/12-ithalat.md#oipf">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OIPF.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORTI table: Retirement: document header | SAP Business One</title>
+<meta name="description" content="SAP Business One table ORTI: Retirement: document header. Descriptions and types of its 28 fields: DocEntry, DocNum, Series, PostDate, DocDate, AssetDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORTI.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ORTI.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORTI.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ORTI", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ORTI.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m9">Fixed Assets</a></nav>
+<h1><code>ORTI</code> table</h1>
+<p>Retirement: document header. Part of the Fixed Assets module in the SAP Business One database.</p>
+<p class="not">Assets written off by sale or scrapping.</p>
+<p>Primary key: <code>DocEntry *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>PostDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DocDate</code></td><td>Document date</td><td>datetime</td></tr>
+<tr><td><code>AssetDate</code></td><td>Fixed asset value date</td><td>datetime</td></tr>
+<tr><td><code>DocStatus</code></td><td>Document status *</td><td>char (1)</td></tr>
+<tr><td><code>DocType</code></td><td>Document type</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Fiscal year (period category)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>DprArea</code></td><td>Depreciation area</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TransId</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>Object type of the source document</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedBy</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Document exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Document total including tax (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Document total including tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalSy</code></td><td>Document total including tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CancelDate</code></td><td>Cancellation date</td><td>datetime</td></tr>
+<tr><td><code>Reference</code></td><td>Reference</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Comments</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Journal entry remarks</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Branch name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>DprArea</code></td><td><a href="ODPA.html"><code>ODPA</code></a></td><td>DprArea = Code</td></tr>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="RTI1.html"><code>RTI1</code></a>, <a href="RTI2.html"><code>RTI2</code></a>, <a href="RTI3.html"><code>RTI3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/10-duran-varlik.md#orti">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ORTI.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCRY table: Countries | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCRY: Countries. Descriptions and types of its 10 fields: Code, Name, AddrFormat, ReportCode, IsEC, TaxIdDigts.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRY.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRY.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRY.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCRY", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRY.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m1">Business Partners</a></nav>
+<h1><code>OCRY</code> table</h1>
+<p>Countries. Part of the Business Partners module in the SAP Business One database.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Country code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Name</code></td><td>Country name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AddrFormat</code></td><td>Address format</td><td>smallint</td></tr>
+<tr><td><code>ReportCode</code></td><td>Report code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>IsEC</code></td><td>EU member? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>TaxIdDigts</code></td><td>Number of digits in the tax number</td><td>smallint</td></tr>
+<tr><td><code>BnkCodDgts</code></td><td>Number of digits in the bank code</td><td>int</td></tr>
+<tr><td><code>ValIban</code></td><td>Validate the IBAN? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ISO2Code</code></td><td>ISO two-letter code</td><td>nvarchar</td></tr>
+<tr><td><code>ISO3Code</code></td><td>ISO three-letter code</td><td>nvarchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>AddrFormat</code></td><td><a href="OADF.html"><code>OADF</code></a></td><td>AddrFormat = Code</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OCRD.html"><code>OCRD</code></a>, <a href="CRD1.html"><code>CRD1</code></a>, <a href="OCRB.html"><code>OCRB</code></a>, <a href="OCST.html"><code>OCST</code></a>, <a href="OCNT.html"><code>OCNT</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OLCT.html"><code>OLCT</code></a>, <a href="TGG1.html"><code>TGG1</code></a>, <a href="ODSC.html"><code>ODSC</code></a>, <a href="DSC1.html"><code>DSC1</code></a>, <a href="OCRC.html"><code>OCRC</code></a>, <a href="OPWB.html"><code>OPWB</code></a>, <a href="SCL6.html"><code>SCL6</code></a>, <a href="OADM.html"><code>OADM</code></a>, <a href="ADM1.html"><code>ADM1</code></a>, <a href="OBPL.html"><code>OBPL</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/02-is-ortaklari.md#ocry">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCRY.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

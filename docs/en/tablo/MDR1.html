@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MDR1 table: Cost centers of a manual distribution rule | SAP Business One</title>
+<meta name="description" content="SAP Business One table MDR1: Cost centers of a manual distribution rule. Descriptions and types of its 6 fields: OcrCode, PrcCode, PrcAmount, OcrTotal, ValidFrom, ValidTo.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/MDR1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/MDR1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/MDR1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "MDR1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/MDR1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>MDR1</code> table</h1>
+<p>Cost centers of a manual distribution rule. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p>Primary key: <code>OcrCode, PrcCode, ValidFrom *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>OcrCode</code></td><td>Distribution rule code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>PrcCode</code></td><td>Cost center code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>PrcAmount</code></td><td>Share of the cost center</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OcrTotal</code></td><td>Distribution total</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>ValidTo</code></td><td>End of validity</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>OcrCode</code></td><td><a href="OMDR.html"><code>OMDR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>PrcCode</code></td><td><a href="OPRC.html"><code>OPRC</code></a></td><td>PrcCode = PrcCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="AMDR1.html"><code>AMDR1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#mdr1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/MDR1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

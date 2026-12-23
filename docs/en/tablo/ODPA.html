@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODPA table: Depreciation areas (separate valuation views such as statutory and IFRS) | SAP Business One</title>
+<meta name="description" content="SAP Business One table ODPA: Depreciation areas (separate valuation views such as statutory and IFRS). Descriptions and types of its 9 fields: Code, Descr, AreaType, MainArea, DrvdArea, DirectDpr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODPA.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ODPA.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODPA.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ODPA", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ODPA.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m9">Fixed Assets</a></nav>
+<h1><code>ODPA</code> table</h1>
+<p>Depreciation areas (separate valuation views such as statutory and IFRS). Part of the Fixed Assets module in the SAP Business One database.</p>
+<p class="not">The same asset can have a different value and useful life in each depreciation area. Select a single area in reports, otherwise the amounts are multiplied.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Depreciation area code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Descr</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AreaType</code></td><td>Type of the field or area</td><td>char (1)</td></tr>
+<tr><td><code>MainArea</code></td><td>Main posting area?</td><td>char (1)</td></tr>
+<tr><td><code>DrvdArea</code></td><td>Area it is derived from</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DirectDpr</code></td><td>Direct depreciation?</td><td>char (1)</td></tr>
+<tr><td><code>RetMeth</code></td><td>Retirement method</td><td>char (1)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ITM7.html"><code>ITM7</code></a>, <a href="ITM8.html"><code>ITM8</code></a>, <a href="ODPV.html"><code>ODPV</code></a>, <a href="ODRN.html"><code>ODRN</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="ACQ1.html"><code>ACQ1</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="ACD1.html"><code>ACD1</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="FTR1.html"><code>FTR1</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="RTI1.html"><code>RTI1</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="MDP1.html"><code>MDP1</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="FIX1.html"><code>FIX1</code></a>, <a href="ACS1.html"><code>ACS1</code></a>, <a href="ITM11.html"><code>ITM11</code></a>, <a href="FAC1.html"><code>FAC1</code></a>, <a href="ACQ2.html"><code>ACQ2</code></a>, <a href="ACQ3.html"><code>ACQ3</code></a>, <a href="ACD2.html"><code>ACD2</code></a>, <a href="ACD3.html"><code>ACD3</code></a>, <a href="FTR2.html"><code>FTR2</code></a>, <a href="FTR3.html"><code>FTR3</code></a>, <a href="RTI2.html"><code>RTI2</code></a>, <a href="RTI3.html"><code>RTI3</code></a>, <a href="MDP2.html"><code>MDP2</code></a>, <a href="MDP3.html"><code>MDP3</code></a>, <a href="ADPA.html"><code>ADPA</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/10-duran-varlik.md#odpa">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ODPA.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

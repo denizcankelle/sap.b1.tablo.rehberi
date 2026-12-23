@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCPR table: Contact persons | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCPR: Contact persons. Descriptions and types of its 44 fields: CntctCode, CardCode, Name, Title, FirstName, MiddleName.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCPR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCPR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCPR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCPR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCPR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m1">Business Partners</a></nav>
+<h1><code>OCPR</code> table</h1>
+<p>Contact persons. Part of the Business Partners module in the SAP Business One database.</p>
+<p>Primary key: <code>CntctCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>CntctCode</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Name</code></td><td>Contact person code (short name)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Title</code></td><td>Title</td><td>nvarchar (10)</td></tr>
+<tr><td><code>FirstName</code></td><td>Name</td><td>nvarchar (50)</td></tr>
+<tr><td><code>MiddleName</code></td><td>Middle name</td><td>nvarchar (50)</td></tr>
+<tr><td><code>LastName</code></td><td>Last name</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Position</code></td><td>Position</td><td>nvarchar (90)</td></tr>
+<tr><td><code>Address</code></td><td>Address</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Tel1</code></td><td>Phone 1</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Tel2</code></td><td>Phone 2</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Cellolar</code></td><td>Mobile phone</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Fax</code></td><td>Fax</td><td>nvarchar (20)</td></tr>
+<tr><td><code>E_MailL</code></td><td>Email</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BirthDate</code></td><td>Date of birth</td><td>datetime</td></tr>
+<tr><td><code>Gender</code></td><td>Gender</td><td>char (1)</td></tr>
+<tr><td><code>Profession</code></td><td>Profession</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EmlGrpCode</code></td><td>Email group</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BlockComm</code></td><td>Marketing communication blocked?</td><td>char (1)</td></tr>
+<tr><td><code>Active</code></td><td>Active? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Notes1</code></td><td>Note 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Notes2</code></td><td>Note 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Pager</code></td><td>Pager</td><td>nvarchar (30)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>Password</code></td><td>Business partner password (old web module)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BirthPlace</code></td><td>Place of birth</td><td>nvarchar (100)</td></tr>
+<tr><td><code>updateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>updateTime</code></td><td>Time of the last change</td><td>int</td></tr>
+<tr><td><code>BirthCity</code></td><td>City of birth</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BirthState</code></td><td>State or province of birth</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ResidCity</code></td><td>City of residence</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ResidCntry</code></td><td>Country of residence</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ResidState</code></td><td>State or province of residence</td><td>nvarchar (3)</td></tr>
+<tr><td><code>NFeRcpn</code></td><td>Recipient of the electronic invoice? (Brazil)</td><td>char (1)</td></tr>
+<tr><td><code>FiscalCode</code></td><td>Personal tax code</td><td>nvarchar (16)</td></tr>
+<tr><td><code>NaturalPer</code></td><td>Natural person?</td><td>char (1)</td></tr>
+<tr><td><code>DPPStatus</code></td><td>Personal data protection status (N: None, D: Erased)</td><td>char (1)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Encryption initialization vector (technical)</td><td>nvarchar</td></tr>
+<tr><td><code>Frgncntry</code></td><td>Foreign country</td><td>nvarchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>EmlGrpCode</code></td><td><a href="OEGP.html"><code>OEGP</code></a></td><td>EmlGrpCode = EmlGrpCode</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="CPRC.html"><code>CPRC</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OCSI.html"><code>OCSI</code></a>, <a href="OCSV.html"><code>OCSV</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OCPI.html"><code>OCPI</code></a>, <a href="OCPV.html"><code>OCPV</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="CPN1.html"><code>CPN1</code></a>, <a href="OOAT.html"><code>OOAT</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="OCTR.html"><code>OCTR</code></a>, <a href="OOPR.html"><code>OOPR</code></a>, <a href="OPR1.html"><code>OPR1</code></a>, <a href="OCLG.html"><code>OCLG</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="ACPR.html"><code>ACPR</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/02-is-ortaklari.md#ocpr">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCPR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

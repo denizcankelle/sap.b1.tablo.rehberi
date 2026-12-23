@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWTD table: Withholding tax definitions (date-based rate structure) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OWTD: Withholding tax definitions (date-based rate structure). Descriptions and types of its 12 fields: AbsEntry, WTCode, WTName, Rate, EffecDate, Category.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OWTD.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OWTD.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OWTD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OWTD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OWTD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m10">Tax, Withholding and Dunning</a></nav>
+<h1><code>OWTD</code> table</h1>
+<p>Withholding tax definitions (date-based rate structure). Part of the Tax, Withholding and Dunning module in the SAP Business One database.</p>
+<p class="not">Used instead of <code>OWHT</code> in some localizations.</p>
+<p>Primary key: <code>AbsEntry *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>WTCode</code></td><td>Withholding tax code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>WTName</code></td><td>Withholding tax name</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Rate</code></td><td>Percentage (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EffecDate</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>Category</code></td><td>When it is applied (I: Invoice, P: Payment)</td><td>char (1)</td></tr>
+<tr><td><code>BaseType</code></td><td>Base type (N: Net, V: VAT, G: Gross)</td><td>char (1)</td></tr>
+<tr><td><code>BaseMin</code></td><td>Minimum taxable amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PrctBsAmnt</code></td><td>Percentage of the base amount that is taxed</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OffclCode</code></td><td>Official code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Account</code></td><td>Withholding tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Inactive</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>WTCode</code></td><td><a href="OWHT.html"><code>OWHT</code></a></td><td>WTCode = WTCode</td></tr>
+<tr><td><code>Account</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>Account = AcctCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="WTD1.html"><code>WTD1</code></a>, <a href="AWTD.html"><code>AWTD</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/11-vergi.md#owtd">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OWTD.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

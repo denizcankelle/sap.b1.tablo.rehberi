@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITL table: Serial/batch transactions header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OITL: Serial/batch transactions header. Descriptions and types of its 25 fields: LogEntry, TransId, ItemCode, ItemName, ManagedBy, DocType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITL.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITL.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITL.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITL", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITL.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OITL</code> table</h1>
+<p>Serial/batch transactions header. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p class="not">To find the serials or batches of a document line, join this table by <code>DocType</code>, <code>DocEntry</code> and <code>DocLine</code>, <code>ITL1</code> by <code>LogEntry</code>, and <code>OBTN</code> or <code>OSRN</code> by <code>MdAbsEntry</code>.</p>
+<p>Primary key: <code>LogEntry *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>LogEntry</code></td><td>Number of the transaction</td><td>int</td></tr>
+<tr><td><code>TransId</code></td><td>Transaction group number</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Item name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ManagedBy</code></td><td>Tracking type (10000044: Batch, 10000045: Serial)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Object type of the document</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocLine</code></td><td>Line number of the document</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>BaseType</code></td><td>Object type of the base document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Line number of the base document</td><td>int</td></tr>
+<tr><td><code>ApplyType</code></td><td>Object type of the applied document</td><td>int</td></tr>
+<tr><td><code>ApplyEntry</code></td><td>Internal number of the applied document</td><td>int</td></tr>
+<tr><td><code>ApplyLine</code></td><td>Line number of the applied document</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Business partner name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DocQty</code></td><td>Quantity in the document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockQty</code></td><td>Inventory quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DefinedQty</code></td><td>Defined quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockEff</code></td><td>Inventory effect (1: Affects stock) *</td><td>int</td></tr>
+<tr><td><code>LocType</code></td><td>Location type (64: Warehouse)</td><td>smallint</td></tr>
+<tr><td><code>LocCode</code></td><td>Location (warehouse) code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>LocCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>LocCode = WhsCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ITL1.html"><code>ITL1</code></a>, <a href="OBTL.html"><code>OBTL</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oitl">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OITL.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>
