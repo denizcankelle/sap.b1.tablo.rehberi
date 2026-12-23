@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOCR table: Distribution rules | SAP Business One</title>
+<meta name="description" content="SAP Business One table OOCR: Distribution rules. Descriptions and types of its 8 fields: OcrCode, OcrName, OcrTotal, Direct, DimCode, IsFixedAmt.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OOCR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OOCR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OOCR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OOCR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OOCR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OOCR</code> table</h1>
+<p>Distribution rules. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">The <code>OcrCode</code> fields in documents link to this table. Every cost center has a direct rule with the same code; use <code>OCR1</code> to get to the cost center.</p>
+<p>Primary key: <code>OcrCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>OcrCode</code></td><td>Distribution rule code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrName</code></td><td>Distribution rule name</td><td>nvarchar (30)</td></tr>
+<tr><td><code>OcrTotal</code></td><td>Distribution total</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Direct</code></td><td>Direct cost center rule? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DimCode</code></td><td>Dimension number (1-5)</td><td>smallint</td></tr>
+<tr><td><code>IsFixedAmt</code></td><td>Distributed by fixed amount? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Active</code></td><td>Active? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Locked</code></td><td>Locked? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DimCode</code></td><td><a href="ODIM.html"><code>ODIM</code></a></td><td>DimCode = DimCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="OCR1.html"><code>OCR1</code></a>, <a href="BGT2.html"><code>BGT2</code></a>, <a href="BGT3.html"><code>BGT3</code></a>, <a href="RCR1.html"><code>RCR1</code></a>, <a href="TRT1.html"><code>TRT1</code></a>, <a href="OCFL.html"><code>OCFL</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT2.html"><code>QUT2</code></a>, <a href="QUT3.html"><code>QUT3</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR2.html"><code>RDR2</code></a>, <a href="RDR3.html"><code>RDR3</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN2.html"><code>DLN2</code></a>, <a href="DLN3.html"><code>DLN3</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR2.html"><code>RRR2</code></a>, <a href="RRR3.html"><code>RRR3</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN2.html"><code>RDN2</code></a>, <a href="RDN3.html"><code>RDN3</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI2.html"><code>DPI2</code></a>, <a href="DPI3.html"><code>DPI3</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV2.html"><code>INV2</code></a>, <a href="INV3.html"><code>INV3</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN2.html"><code>RIN2</code></a>, <a href="RIN3.html"><code>RIN3</code></a>, <a href="CSI1.html"><code>CSI1</code></a>, <a href="CSV1.html"><code>CSV1</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ2.html"><code>PRQ2</code></a>, <a href="PRQ3.html"><code>PRQ3</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT2.html"><code>PQT2</code></a>, <a href="PQT3.html"><code>PQT3</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR2.html"><code>POR2</code></a>, <a href="POR3.html"><code>POR3</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN2.html"><code>PDN2</code></a>, <a href="PDN3.html"><code>PDN3</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR2.html"><code>PRR2</code></a>, <a href="PRR3.html"><code>PRR3</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD2.html"><code>RPD2</code></a>, <a href="RPD3.html"><code>RPD3</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO2.html"><code>DPO2</code></a>, <a href="DPO3.html"><code>DPO3</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH2.html"><code>PCH2</code></a>, <a href="PCH3.html"><code>PCH3</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC2.html"><code>RPC2</code></a>, <a href="RPC3.html"><code>RPC3</code></a>, <a href="CPI1.html"><code>CPI1</code></a>, <a href="CPV1.html"><code>CPV1</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="MRV1.html"><code>MRV1</code></a>, <a href="IPD1.html"><code>IPD1</code></a>, <a href="IOD1.html"><code>IOD1</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN2.html"><code>IGN2</code></a>, <a href="IGN3.html"><code>IGN3</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE2.html"><code>IGE2</code></a>, <a href="IGE3.html"><code>IGE3</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR2.html"><code>WTR2</code></a>, <a href="WTR3.html"><code>WTR3</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ2.html"><code>WTQ2</code></a>, <a href="WTQ3.html"><code>WTQ3</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="RCT4.html"><code>RCT4</code></a>, <a href="VPM4.html"><code>VPM4</code></a>, <a href="PDF4.html"><code>PDF4</code></a>, <a href="OITT.html"><code>OITT</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="WOR1.html"><code>WOR1</code></a>, <a href="ITM6.html"><code>ITM6</code></a>, <a href="ACQ1.html"><code>ACQ1</code></a>, <a href="ACD1.html"><code>ACD1</code></a>, <a href="FTR1.html"><code>FTR1</code></a>, <a href="RTI1.html"><code>RTI1</code></a>, <a href="MDP1.html"><code>MDP1</code></a>, <a href="OEXD.html"><code>OEXD</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF2.html"><code>DRF2</code></a>, <a href="DRF3.html"><code>DRF3</code></a>, <a href="AOCR.html"><code>AOCR</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#oocr">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OOCR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

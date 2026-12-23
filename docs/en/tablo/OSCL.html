@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSCL table: Service calls | SAP Business One</title>
+<meta name="description" content="SAP Business One table OSCL: Service calls. Descriptions and types of its 37 fields: callID, DocNum, Series, subject, descrption, customer.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSCL.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OSCL.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSCL.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OSCL", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OSCL.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m12">Service</a></nav>
+<h1><code>OSCL</code> table</h1>
+<p>Service calls. Part of the Service module in the SAP Business One database.</p>
+<p class="not"><code>callID</code> is the internal number, <code>DocNum</code> the call number shown on screen.</p>
+<p>Primary key: <code>callID</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>callID</code></td><td>Internal number of the call</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Call number</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>subject</code></td><td>Subject</td><td>nvarchar (254)</td></tr>
+<tr><td><code>descrption</code></td><td>Remarks or description</td><td>ntext</td></tr>
+<tr><td><code>customer</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>custmrName</code></td><td>Business partner name</td><td>nvarchar (200)</td></tr>
+<tr><td><code>contctCode</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>status</code></td><td>Call status (-3: Open, -2: Pending, -1: Closed; your own statuses get positive numbers)</td><td>smallint</td></tr>
+<tr><td><code>priority</code></td><td>Priority (L: Low, M: Medium, H: High)</td><td>char (1)</td></tr>
+<tr><td><code>callType</code></td><td>Call type</td><td>smallint</td></tr>
+<tr><td><code>problemTyp</code></td><td>Problem type</td><td>smallint</td></tr>
+<tr><td><code>origin</code></td><td>Origin of the call</td><td>smallint</td></tr>
+<tr><td><code>itemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>itemName</code></td><td>Item name</td><td>nvarchar (200)</td></tr>
+<tr><td><code>itemGroup</code></td><td>Item group</td><td>smallint</td></tr>
+<tr><td><code>manufSN</code></td><td>Manufacturer serial number</td><td>nvarchar (36)</td></tr>
+<tr><td><code>internalSN</code></td><td>Serial number</td><td>nvarchar (36)</td></tr>
+<tr><td><code>insID</code></td><td>Equipment card number</td><td>int</td></tr>
+<tr><td><code>contractID</code></td><td>Service contract number</td><td>int</td></tr>
+<tr><td><code>cntrctDate</code></td><td>Contract end date</td><td>datetime</td></tr>
+<tr><td><code>assignee</code></td><td>User handling the call</td><td>smallint</td></tr>
+<tr><td><code>technician</code></td><td>Technician (employee number)</td><td>int</td></tr>
+<tr><td><code>Queue</code></td><td>Queue</td><td>nvarchar (20)</td></tr>
+<tr><td><code>resolution</code></td><td>Resolution text</td><td>ntext</td></tr>
+<tr><td><code>createDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>createTime</code></td><td>Creation time</td><td>smallint</td></tr>
+<tr><td><code>StartDate</code></td><td>Planned start date</td><td>datetime</td></tr>
+<tr><td><code>EndDate</code></td><td>Planned end date</td><td>datetime</td></tr>
+<tr><td><code>closeDate</code></td><td>Closing date</td><td>datetime</td></tr>
+<tr><td><code>closeTime</code></td><td>Closing time</td><td>smallint</td></tr>
+<tr><td><code>respOnDate</code></td><td>Date responded</td><td>datetime</td></tr>
+<tr><td><code>respByDate</code></td><td>Response due date</td><td>datetime</td></tr>
+<tr><td><code>resolDate</code></td><td>Resolution due date</td><td>datetime</td></tr>
+<tr><td><code>resolOnDat</code></td><td>Date resolved</td><td>datetime</td></tr>
+<tr><td><code>responder</code></td><td>Responder</td><td>smallint</td></tr>
+<tr><td><code>updateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>customer</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>customer = CardCode</td></tr>
+<tr><td><code>contctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>contctCode = CntctCode</td></tr>
+<tr><td><code>status</code></td><td><a href="OSCS.html"><code>OSCS</code></a></td><td>status = statusID</td></tr>
+<tr><td><code>callType</code></td><td><a href="OSCT.html"><code>OSCT</code></a></td><td>callType = callTypeID</td></tr>
+<tr><td><code>problemTyp</code></td><td><a href="OSCP.html"><code>OSCP</code></a></td><td>problemTyp = prblmTypID</td></tr>
+<tr><td><code>origin</code></td><td><a href="OSCO.html"><code>OSCO</code></a></td><td>origin = originID</td></tr>
+<tr><td><code>itemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>itemCode = ItemCode</td></tr>
+<tr><td><code>itemGroup</code></td><td><a href="OITB.html"><code>OITB</code></a></td><td>itemGroup = ItmsGrpCod</td></tr>
+<tr><td><code>insID</code></td><td><a href="OINS.html"><code>OINS</code></a></td><td>insID = insID</td></tr>
+<tr><td><code>contractID</code></td><td><a href="OCTR.html"><code>OCTR</code></a></td><td>contractID = ContractID</td></tr>
+<tr><td><code>assignee</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>assignee = USERID</td></tr>
+<tr><td><code>technician</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>technician = empID</td></tr>
+<tr><td><code>Queue</code></td><td><a href="OQUE.html"><code>OQUE</code></a></td><td>Queue = queueID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="SCL1.html"><code>SCL1</code></a>, <a href="SCL2.html"><code>SCL2</code></a>, <a href="SCL3.html"><code>SCL3</code></a>, <a href="SCL4.html"><code>SCL4</code></a>, <a href="SCL5.html"><code>SCL5</code></a>, <a href="SCL6.html"><code>SCL6</code></a>, <a href="SCL7.html"><code>SCL7</code></a>, <a href="TSH1.html"><code>TSH1</code></a>, <a href="ASCL.html"><code>ASCL</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/13-servis.md#oscl">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OSCL.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

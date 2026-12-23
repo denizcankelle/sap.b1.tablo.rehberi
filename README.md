@@ -1,3 +1,5 @@
+[English](en/README.md)
+
 # SAP Business One Tablo Rehberi
 
 SAP Business One'ın en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 1198 tablo ve 22.316 alan; anahtarları, tipleri, açıklamaları ve ilişkileriyle burada. SQL Server ve SAP HANA sürümleri için geçerlidir.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WTM2 table: Stages of the approval template | SAP Business One</title>
+<meta name="description" content="SAP Business One table WTM2: Stages of the approval template. Descriptions and types of its 4 fields: WtmCode, WstCode, SortId, Remarks.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/WTM2.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/WTM2.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/WTM2.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "WTM2", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/WTM2.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>WTM2</code> table</h1>
+<p>Stages of the approval template. Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p>Primary key: <code>WtmCode, WstCode *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>WtmCode</code></td><td>Template number</td><td>int</td></tr>
+<tr><td><code>WstCode</code></td><td>Approval stage</td><td>int</td></tr>
+<tr><td><code>SortId</code></td><td>Order</td><td>smallint</td></tr>
+<tr><td><code>Remarks</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>WtmCode</code></td><td><a href="OWTM.html"><code>OWTM</code></a></td><td>WtmCode = WtmCode</td></tr>
+<tr><td><code>WstCode</code></td><td><a href="OWST.html"><code>OWST</code></a></td><td>WstCode = WstCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#wtm2">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/WTM2.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

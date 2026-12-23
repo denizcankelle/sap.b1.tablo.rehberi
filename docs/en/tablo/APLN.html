@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APLN table: History of OPLN: price lists | SAP Business One</title>
+<meta name="description" content="SAP Business One table APLN: History of OPLN: price lists. Descriptions and types of its 13 fields: ListNum, LogInstanc, ListName, BASE_NUM, Factor, PrimCurr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/APLN.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/APLN.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/APLN.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "APLN", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/APLN.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m19">History (Change Logs)</a></nav>
+<h1><code>APLN</code> table</h1>
+<p>History of OPLN: price lists. Part of the History (Change Logs) module in the SAP Business One database.</p>
+<p class="not">When a record changes, its previous version is written here. The fields are the same as in <code>OPLN</code>; only the main ones are listed here.</p>
+<p>Primary key: <code>ListNum, LogInstanc *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ListNum</code></td><td>Price list number</td><td>smallint</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change order; increases with every change to the record</td><td>int</td></tr>
+<tr><td><code>ListName</code></td><td>Price list name</td><td>nvarchar (32)</td></tr>
+<tr><td><code>BASE_NUM</code></td><td>Base price list</td><td>smallint</td></tr>
+<tr><td><code>Factor</code></td><td>Factor applied to the base list</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PrimCurr</code></td><td>Primary currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>AddCurr1</code></td><td>Additional currency 1</td><td>nvarchar (3)</td></tr>
+<tr><td><code>AddCurr2</code></td><td>Additional currency 2</td><td>nvarchar (3)</td></tr>
+<tr><td><code>IsGrossPrc</code></td><td>Prices include VAT? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>RoundSys</code></td><td>Rounding method</td><td>smallint</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who made the change</td><td>smallint</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Change date</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ListNum</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>ListNum = ListNum</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/20-gecmis.md#apln">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/APLN.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

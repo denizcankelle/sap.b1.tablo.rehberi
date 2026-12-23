@@ -1,0 +1,17 @@
+# Changes
+
+[← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
+
+## 1.2.0 (2026-12-23)
+
+- English version added: table and field descriptions, guide pages, 19 reports for SQL Server and HANA, and the search page
+
+## 1.1.0 (2026-12-23)
+
+- 466 new tables (1,198 in total) and two new modules: Reports, Queries and Integration, and History (Change Logs)
+- Field lists completed for the main tables (22,316 fields in total)
+- 5 new reports: business partner changes, documents pending approval, batches close to expiration, open production orders, sales by sales employee
+
+## 1.0.0 (2026-12-23)
+
+- First version: 732 tables, 14 ready-made reports for SQL Server and HANA, the object type list and the search page

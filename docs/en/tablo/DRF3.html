@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRF3 table: Document draft: document-level freight charges (such as transport and insurance) | SAP Business One</title>
+<meta name="description" content="SAP Business One table DRF3: Document draft: document-level freight charges (such as transport and insurance). Descriptions and types of its 23 fields: DocEntry, LineNum, ExpnsCode, LineTotal, TotalFrgn, TotalSumSy.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/DRF3.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/DRF3.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/DRF3.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "DRF3", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/DRF3.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m17">Document Drafts</a></nav>
+<h1><code>DRF3</code> table</h1>
+<p>Document draft: document-level freight charges (such as transport and insurance). Part of the Document Drafts module in the SAP Business One database.</p>
+<p>Primary key: <code>DocEntry, LineNum</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>ExpnsCode</code></td><td>Freight code</td><td>int</td></tr>
+<tr><td><code>LineTotal</code></td><td>Charge amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Charge amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalSumSy</code></td><td>Charge amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comments</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DistrbMthd</code></td><td>Method of distribution to the lines</td><td>char (1)</td></tr>
+<tr><td><code>VatGroup</code></td><td>Tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>VAT rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>VAT amount of the freight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>VAT amount of the freight (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Tax code (in localizations that use tax codes)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BaseType</code></td><td>Object type of the base document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>BaseAbsEnt</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseLnNum</code></td><td>Number of the base freight line</td><td>int</td></tr>
+<tr><td><code>TrgType</code></td><td>Object type of the target document</td><td>int</td></tr>
+<tr><td><code>TrgAbsEnt</code></td><td>Internal number of the target document</td><td>int</td></tr>
+<tr><td><code>PaidToDate</code></td><td>Cleared freight amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Status</code></td><td>Status of the freight line</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="ODRF.html"><code>ODRF</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ExpnsCode</code></td><td><a href="OEXD.html"><code>OEXD</code></a></td><td>ExpnsCode = ExpnsCode</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/18-taslak.md#drf3">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/DRF3.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OADM table: Company settings: name, currencies and decimal places | SAP Business One</title>
+<meta name="description" content="SAP Business One table OADM: Company settings: name, currencies and decimal places. Descriptions and types of its 22 fields: Code, CompnyName, CompnyAddr, Country, MainCurncy, SysCurrncy.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OADM.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OADM.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OADM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OADM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OADM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>OADM</code> table</h1>
+<p>Company settings: name, currencies and decimal places. Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p class="not">Has a single row.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Record code</td><td>int</td></tr>
+<tr><td><code>CompnyName</code></td><td>Company name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CompnyAddr</code></td><td>Company address</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Country</code></td><td>Country code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MainCurncy</code></td><td>Local currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SysCurrncy</code></td><td>System currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DirectRate</code></td><td>Exchange rate direction (direct or indirect)</td><td>char (1)</td></tr>
+<tr><td><code>TaxIdNum</code></td><td>Tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>RevOffice</code></td><td>Tax office</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SumDec</code></td><td>Decimal places in amounts</td><td>smallint</td></tr>
+<tr><td><code>PriceDec</code></td><td>Decimal places in prices</td><td>smallint</td></tr>
+<tr><td><code>QtyDec</code></td><td>Decimal places in quantities</td><td>smallint</td></tr>
+<tr><td><code>RateDec</code></td><td>Decimal places in exchange rates</td><td>smallint</td></tr>
+<tr><td><code>PercentDec</code></td><td>Decimal places in percentages</td><td>smallint</td></tr>
+<tr><td><code>DecSep</code></td><td>Decimal separator</td><td>char (1)</td></tr>
+<tr><td><code>ThousSep</code></td><td>Thousands separator</td><td>char (1)</td></tr>
+<tr><td><code>DateFormat</code></td><td>Date format</td><td>char (1)</td></tr>
+<tr><td><code>DfltWhs</code></td><td>Default warehouse</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DfltSlp</code></td><td>Default sales employee</td><td>smallint</td></tr>
+<tr><td><code>ContInvnt</code></td><td>Perpetual inventory used? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>MltpBrnchs</code></td><td>Multiple branches enabled? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CurrPeriod</code></td><td>Current period</td><td>nvarchar (10)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>MainCurncy</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>MainCurncy = CurrCode</td></tr>
+<tr><td><code>SysCurrncy</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>SysCurrncy = CurrCode</td></tr>
+<tr><td><code>DfltWhs</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>DfltWhs = WhsCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="AADM.html"><code>AADM</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#oadm">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OADM.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

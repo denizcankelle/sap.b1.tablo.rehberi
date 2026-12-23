@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCHH table: Register of checks received (check portfolio) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCHH: Register of checks received (check portfolio). Descriptions and types of its 25 fields: CheckKey, CheckNum, CheckDate, CheckSum, Currency, CardCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCHH.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCHH.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCHH.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCHH", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCHH.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m7">Banking, Cash, Checks and Bills of Exchange</a></nav>
+<h1><code>OCHH</code> table</h1>
+<p>Register of checks received (check portfolio). Part of the Banking, Cash, Checks and Bills of Exchange module in the SAP Business One database.</p>
+<p class="not">Checks in the portfolio: <code>Canceled = &#x27;N&#x27; AND Deposited = &#x27;N&#x27;</code>. Check <code>Converted</code> as well to separate the endorsed ones.</p>
+<p>Primary key: <code>CheckKey</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>CheckKey</code></td><td>Internal number of the check</td><td>int</td></tr>
+<tr><td><code>CheckNum</code></td><td>Check number</td><td>int</td></tr>
+<tr><td><code>CheckDate</code></td><td>Check due date</td><td>datetime</td></tr>
+<tr><td><code>CheckSum</code></td><td>Check amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>CardCode</code></td><td>Customer who gave the check</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Customer name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BankCode</code></td><td>Bank code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>Branch</code></td><td>Bank branch</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AcctNum</code></td><td>Account number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BankCountr</code></td><td>Country of the bank</td><td>nvarchar (3)</td></tr>
+<tr><td><code>RcptNum</code></td><td>Internal number of the incoming payment</td><td>int</td></tr>
+<tr><td><code>RcptDate</code></td><td>Incoming payment date</td><td>datetime</td></tr>
+<tr><td><code>RcptLineId</code></td><td>Line number in the incoming payment</td><td>int</td></tr>
+<tr><td><code>Deposited</code></td><td>Deposit status (N: Not deposited, C: Deposited as a cash check, S: Deposited as postdated) *</td><td>char (1)</td></tr>
+<tr><td><code>DpstAbs</code></td><td>Internal number of the deposit</td><td>int</td></tr>
+<tr><td><code>BankAcct</code></td><td>Check account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Converted</code></td><td>Endorsed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Vendor</code></td><td>Vendor to whom it was endorsed</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Trnsfrable</code></td><td>Endorsable? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Canceled</code></td><td>Canceled? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>TransNum</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>OrigIssdBy</code></td><td>Original issuer of the check</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Details</code></td><td>Details</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>RcptNum</code></td><td><a href="ORCT.html"><code>ORCT</code></a></td><td>RcptNum = DocEntry</td></tr>
+<tr><td><code>DpstAbs</code></td><td><a href="ODPS.html"><code>ODPS</code></a></td><td>DpstAbs = DeposId</td></tr>
+<tr><td><code>BankAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BankAcct = AcctCode</td></tr>
+<tr><td><code>Vendor</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>Vendor = CardCode</td></tr>
+<tr><td><code>TransNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransNum = TransId</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="RCT1.html"><code>RCT1</code></a>, <a href="DPS1.html"><code>DPS1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/08-banka.md#ochh">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCHH.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

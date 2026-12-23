@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSN1 table: Warehouses of the MRP scenario | SAP Business One</title>
+<meta name="description" content="SAP Business One table MSN1: Warehouses of the MRP scenario. Descriptions and types of its 4 fields: AbsEntry, WhsCode, ReqSel, InvtSel.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/MSN1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/MSN1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/MSN1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "MSN1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/MSN1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
+<h1><code>MSN1</code> table</h1>
+<p>Warehouses of the MRP scenario. Part of the Production and MRP module in the SAP Business One database.</p>
+<p>Primary key: <code>AbsEntry, WhsCode *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number of the scenario</td><td>int</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>ReqSel</code></td><td>Selected for requirements? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>InvtSel</code></td><td>Selected for inventory? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td><a href="OMSN.html"><code>OMSN</code></a></td><td>AbsEntry = AbsEntry</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#msn1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/MSN1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

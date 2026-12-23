@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBTF table: Journal vouchers: headers of journal entries not yet posted | SAP Business One</title>
+<meta name="description" content="SAP Business One table OBTF: Journal vouchers: headers of journal entries not yet posted. Descriptions and types of its 18 fields: BatchNum, TransId, BtfStatus, RefDate, DueDate, TaxDate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBTF.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBTF.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBTF.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBTF", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBTF.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OBTF</code> table</h1>
+<p>Journal vouchers: headers of journal entries not yet posted. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">Records here do not affect balances. When the voucher is posted, the entry is written to <code>OJDT</code>.</p>
+<p>Primary key: <code>BatchNum, TransId</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>BatchNum</code></td><td>Journal voucher number</td><td>int</td></tr>
+<tr><td><code>TransId</code></td><td>Number of the entry in the voucher</td><td>int</td></tr>
+<tr><td><code>BtfStatus</code></td><td>Status (O: Open, C: Posted) *</td><td>char (1)</td></tr>
+<tr><td><code>RefDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DueDate</code></td><td>Due date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>Memo</code></td><td>Remarks or description</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>LocTotal</code></td><td>Journal entry total (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Journal entry total (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Journal entry total (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TransCurr</code></td><td>Currency of the journal entry</td><td>nvarchar (3)</td></tr>
+<tr><td><code>TransRate</code></td><td>Exchange rate of the journal entry</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>BatchNum</code></td><td><a href="OBTD.html"><code>OBTD</code></a></td><td>BatchNum = BatchNum</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="BTF1.html"><code>BTF1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#obtf">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OBTF.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

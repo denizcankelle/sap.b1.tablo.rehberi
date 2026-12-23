@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGAR table: Advanced G/L account determination rules | SAP Business One</title>
+<meta name="description" content="SAP Business One table OGAR: Advanced G/L account determination rules. Descriptions and types of its 21 fields: AbsEntry, PeriodCat, Year, RuleCode, ItemCode, ItmsGrpCod.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OGAR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OGAR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OGAR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OGAR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OGAR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OGAR</code> table</h1>
+<p>Advanced G/L account determination rules. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">Determines the account to which inventory entries are posted, by item, item group, warehouse or business partner group.</p>
+<p>Primary key: <code>AbsEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>PeriodCat</code></td><td>Period category</td><td>nvarchar (10)</td></tr>
+<tr><td><code>Year</code></td><td>Fiscal year</td><td>smallint</td></tr>
+<tr><td><code>RuleCode</code></td><td>Rule code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItmsGrpCod</code></td><td>Item group number</td><td>smallint</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>BPGrpCod</code></td><td>Business partner group number</td><td>smallint</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>ShipCountr</code></td><td>Ship-to country</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ShipState</code></td><td>Ship-to state or province</td><td>nvarchar (3)</td></tr>
+<tr><td><code>FromDate</code></td><td>Start date</td><td>datetime</td></tr>
+<tr><td><code>ToDate</code></td><td>End date</td><td>datetime</td></tr>
+<tr><td><code>DfltIncom</code></td><td>Revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DfltExpn</code></td><td>Expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>StockAct</code></td><td>Inventory account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>COGM_Act</code></td><td>Cost of goods sold account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AlocCstAct</code></td><td>Allocation account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PricDifAct</code></td><td>Price difference account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RturnngAct</code></td><td>Sales return account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>WipAcct</code></td><td>WIP account</td><td>nvarchar (15)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>ItmsGrpCod</code></td><td><a href="OITB.html"><code>OITB</code></a></td><td>ItmsGrpCod = ItmsGrpCod</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+<tr><td><code>DfltIncom</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DfltIncom = AcctCode</td></tr>
+<tr><td><code>StockAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>StockAct = AcctCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="AGAR.html"><code>AGAR</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#ogar">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OGAR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

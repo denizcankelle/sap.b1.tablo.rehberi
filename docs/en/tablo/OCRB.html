@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCRB table: Bank accounts of the business partner | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCRB: Bank accounts of the business partner. Descriptions and types of its 14 fields: AbsEntry, CardCode, Country, BankCode, Account, Branch.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRB.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRB.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRB.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCRB", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRB.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m1">Business Partners</a></nav>
+<h1><code>OCRB</code> table</h1>
+<p>Bank accounts of the business partner. Part of the Business Partners module in the SAP Business One database.</p>
+<p>Primary key: <code>Country, BankCode, Account, CardCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Country</code></td><td>Country of the bank</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BankCode</code></td><td>Bank code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>Account</code></td><td>Account number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Branch</code></td><td>Bank branch</td><td>nvarchar (50)</td></tr>
+<tr><td><code>IBAN</code></td><td>IBAN</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SwiftNum</code></td><td>SWIFT code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AcctName</code></td><td>Name of the account holder</td><td>nvarchar (250)</td></tr>
+<tr><td><code>ControlKey</code></td><td>Control key</td><td>nvarchar (2)</td></tr>
+<tr><td><code>MandateID</code></td><td>Direct debit mandate number</td><td>nvarchar (35)</td></tr>
+<tr><td><code>SignDate</code></td><td>Signature date of the mandate</td><td>datetime</td></tr>
+<tr><td><code>City</code></td><td>City</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Street</code></td><td>Street</td><td>nvarchar (100)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ACRB.html"><code>ACRB</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/02-is-ortaklari.md#ocrb">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCRB.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

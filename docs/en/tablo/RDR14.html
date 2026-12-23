@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RDR14 table: Sales order: components of the assembly BOM | SAP Business One</title>
+<meta name="description" content="SAP Business One table RDR14: Sales order: components of the assembly BOM. Descriptions and types of its 9 fields: DocEntry, LineNum, ChildNum, ItemCode, WhsCode, Quantity.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/RDR14.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/RDR14.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/RDR14.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "RDR14", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/RDR14.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m2">Sales</a></nav>
+<h1><code>RDR14</code> table</h1>
+<p>Sales order: components of the assembly BOM. Part of the Sales module in the SAP Business One database.</p>
+<p class="not">Filled only for items whose BOM type is assembly.</p>
+<p>Primary key: <code>DocEntry, LineNum, ChildNum *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>ChildNum</code></td><td>Order of the component</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Quantity</code></td><td>Quantity per parent item</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalQty</code></td><td>Total quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenQty</code></td><td>Open quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseChildN</code></td><td>Order of the component in the base document</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="ORDR.html"><code>ORDR</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/03-satis.md#rdr14">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/RDR14.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

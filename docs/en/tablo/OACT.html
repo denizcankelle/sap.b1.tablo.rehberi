@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OACT table: Chart of accounts: G/L account master records | SAP Business One</title>
+<meta name="description" content="SAP Business One table OACT: Chart of accounts: G/L account master records. Descriptions and types of its 121 fields: AcctCode, FormatCode, AcctName, FrgnName, Postable, Levels.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OACT.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OACT.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OACT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OACT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OACT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OACT</code> table</h1>
+<p>Chart of accounts: G/L account master records. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">Title accounts are also in this table. Use the filter <code>Postable = &#x27;Y&#x27;</code> to get only the accounts that can be posted to.</p>
+<p class="not"><code>CurrTotal</code> is the current balance. For the balance on a given date, sum the <code>JDT1</code> lines.</p>
+<p>Primary key: <code>AcctCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AcctCode</code></td><td>G/L account code; internal code for a segmented account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FormatCode</code></td><td>Combined code of the segmented account</td><td>nvarchar (210)</td></tr>
+<tr><td><code>AcctName</code></td><td>Account name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FrgnName</code></td><td>Account name in the foreign language</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Postable</code></td><td>Postable? (Y: Yes, N: Title account)</td><td>char (1)</td></tr>
+<tr><td><code>Levels</code></td><td>Level in the chart of accounts</td><td>smallint</td></tr>
+<tr><td><code>FatherNum</code></td><td>Parent account code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>GrpLine</code></td><td>Order under the parent account</td><td>int</td></tr>
+<tr><td><code>GroupMask</code></td><td>Account drawer (1: Assets, 2: Liabilities, 3: Equity, 4: Revenues, 5 and above: cost, expenses and others) *</td><td>smallint</td></tr>
+<tr><td><code>ActType</code></td><td>Account type (I: Income, E: Expense, N: Other)</td><td>char (1)</td></tr>
+<tr><td><code>CurrTotal</code></td><td>Current balance (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Current balance (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Current balance (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ActCurr</code></td><td>Currency of the account (##: All currencies)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Finanse</code></td><td>Cash account? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>LocManTran</code></td><td>Control account? (Y: Yes, N: No); if yes, no direct manual posting is made to it</td><td>char (1)</td></tr>
+<tr><td><code>Budget</code></td><td>Subject to budget? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>RealAcct</code></td><td>Real account?</td><td>char (1)</td></tr>
+<tr><td><code>RevalMatch</code></td><td>Include in exchange rate revaluation? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>RateTrans</code></td><td>Perform exchange rate conversion?</td><td>char (1)</td></tr>
+<tr><td><code>Protected</code></td><td>Confidential account? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Segment_0</code></td><td>Segment 1 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_1</code></td><td>Segment 2 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Details</code></td><td>Detailed description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ExportCode</code></td><td>Export code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ValidFor</code></td><td>Active? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ValidFrom</code></td><td>Start of validity</td><td>datetime</td></tr>
+<tr><td><code>ValidTo</code></td><td>End of validity</td><td>datetime</td></tr>
+<tr><td><code>FrozenFor</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>FrozenFrom</code></td><td>Start of the inactive period</td><td>datetime</td></tr>
+<tr><td><code>FrozenTo</code></td><td>End of the inactive period</td><td>datetime</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>EndTotal</code></td><td>Opening balance</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Groups</code></td><td>Main group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Frozen</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Fixed</code></td><td>G/L account?</td><td>char (1)</td></tr>
+<tr><td><code>AccntntCod</code></td><td>External accounting code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CashBox</code></td><td>Capital account?</td><td>char (1)</td></tr>
+<tr><td><code>TaxIncome</code></td><td>Taxable income definition</td><td>char (1)</td></tr>
+<tr><td><code>ExmIncome</code></td><td>Exempt income definition</td><td>char (1)</td></tr>
+<tr><td><code>ExtrMatch</code></td><td>Last external reconciliation number</td><td>int</td></tr>
+<tr><td><code>IntrMatch</code></td><td>Last internal reconciliation number</td><td>int</td></tr>
+<tr><td><code>Transfered</code></td><td>Transferred to the next year? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BlncTrnsfr</code></td><td>Balance transferred to the next year?</td><td>char (1)</td></tr>
+<tr><td><code>OverType</code></td><td>Distribution type</td><td>char (1)</td></tr>
+<tr><td><code>OverCode</code></td><td>Distribution rule</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SysMatch</code></td><td>Last system reconciliation number</td><td>int</td></tr>
+<tr><td><code>PrevYear</code></td><td>Carried over from the previous year?</td><td>char (1)</td></tr>
+<tr><td><code>RateDifAct</code></td><td>Exchange rate difference account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Advance</code></td><td>Down payment account?</td><td>char (1)</td></tr>
+<tr><td><code>ExtraSum</code></td><td>Additional amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>LocMth</code></td><td>Reconcile in local currency?</td><td>char (1)</td></tr>
+<tr><td><code>MTHCounter</code></td><td>Reconciliation counter (technical)</td><td>int</td></tr>
+<tr><td><code>BNKCounter</code></td><td>Bank statement counter (technical)</td><td>int</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ValidComm</code></td><td>Active status remarks</td><td>nvarchar (30)</td></tr>
+<tr><td><code>FrozenComm</code></td><td>Inactive status remarks</td><td>nvarchar (30)</td></tr>
+<tr><td><code>Segment_2</code></td><td>Segment 3 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_3</code></td><td>Segment 4 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_4</code></td><td>Segment 5 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_5</code></td><td>Segment 6 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_6</code></td><td>Segment 7 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_7</code></td><td>Segment 8 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_8</code></td><td>Segment 9 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Segment_9</code></td><td>Segment 10 of the account code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CfwRlvnt</code></td><td>Relevant to cash flow? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ExchRate</code></td><td>Exchange rate difference account?</td><td>char (1)</td></tr>
+<tr><td><code>RevalAcct</code></td><td>Revaluation account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>LastRevBal</code></td><td>Balance at the last revaluation</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LastRevDat</code></td><td>Date of the last revaluation</td><td>datetime</td></tr>
+<tr><td><code>DfltVat</code></td><td>Default tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatChange</code></td><td>Can the tax group be changed?</td><td>char (1)</td></tr>
+<tr><td><code>Category</code></td><td>Account category</td><td>int</td></tr>
+<tr><td><code>TransCode</code></td><td>Transaction code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>OverCode5</code></td><td>Distribution rule of dimension 5</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OverCode2</code></td><td>Distribution rule of dimension 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OverCode3</code></td><td>Distribution rule of dimension 3</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OverCode4</code></td><td>Distribution rule of dimension 4</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DfltTax</code></td><td>Default tax code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>TaxPostAcc</code></td><td>Tax account type (N: None, R: Sales tax, P: Purchase tax)</td><td>char (1)</td></tr>
+<tr><td><code>AcctStrLe</code></td><td>Account structure level</td><td>nvarchar (2)</td></tr>
+<tr><td><code>MeaUnit</code></td><td>Unit of measure</td><td>nvarchar (10)</td></tr>
+<tr><td><code>BalDirect</code></td><td>Expected balance side</td><td>nvarchar (4)</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>PlngLevel</code></td><td>Planning level (for integration)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>MultiLink</code></td><td>Multiple links allowed?</td><td>char (1)</td></tr>
+<tr><td><code>PrjRelvnt</code></td><td>Project required in postings?</td><td>char (1)</td></tr>
+<tr><td><code>Dim1Relvnt</code></td><td>Dimension 1 required in postings?</td><td>char (1)</td></tr>
+<tr><td><code>Dim2Relvnt</code></td><td>Dimension 2 required in postings?</td><td>char (1)</td></tr>
+<tr><td><code>Dim3Relvnt</code></td><td>Dimension 3 required in postings?</td><td>char (1)</td></tr>
+<tr><td><code>Dim4Relvnt</code></td><td>Dimension 4 required in postings?</td><td>char (1)</td></tr>
+<tr><td><code>Dim5Relvnt</code></td><td>Dimension 5 required in postings?</td><td>char (1)</td></tr>
+<tr><td><code>AccrualTyp</code></td><td>Accrual type</td><td>char (1)</td></tr>
+<tr><td><code>DatevAcct</code></td><td>DATEV account (Germany)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DatevAutoA</code></td><td>DATEV automatic account? (Germany)</td><td>char (1)</td></tr>
+<tr><td><code>DatevFirst</code></td><td>DATEV first data entry (Germany)</td><td>char (1)</td></tr>
+<tr><td><code>SnapShotId</code></td><td>Snapshot number (technical)</td><td>int</td></tr>
+<tr><td><code>PCN874Rpt</code></td><td>Include in the PCN874 report? (Israel)</td><td>char (1)</td></tr>
+<tr><td><code>SCAdjust</code></td><td>Perform the system currency adjustment?</td><td>char (1)</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Branch name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SubLedgerN</code></td><td>Subledger number</td><td>nvarchar (60)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Tax number of the branch</td><td>nvarchar (32)</td></tr>
+<tr><td><code>ActId</code></td><td>Account ID</td><td>nvarchar (210)</td></tr>
+<tr><td><code>ClosingAcc</code></td><td>Closing account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PurpCode</code></td><td>Account purpose code</td><td>nvarchar (2)</td></tr>
+<tr><td><code>RefCode</code></td><td>Referential account code (Brazil)</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BlocManPos</code></td><td>Manual posting blocked? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PriAccCode</code></td><td>Primary closing account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CstAccOnly</code></td><td>Cost accounting only?</td><td>char (1)</td></tr>
+<tr><td><code>AlloweFrom</code></td><td>Lower limit of the allowed balance</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AllowedTo</code></td><td>Upper limit of the allowed balance</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalanceA</code></td><td>Allowed balance</td><td>char (1)</td></tr>
+<tr><td><code>RmrkTmpt</code></td><td>Remarks template</td><td>int</td></tr>
+<tr><td><code>CemRelvnt</code></td><td>Cost element required?</td><td>char (1)</td></tr>
+<tr><td><code>CemCode</code></td><td>Cost element code</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>FatherNum</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>FatherNum = AcctCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="JDT2.html"><code>JDT2</code></a>, <a href="BTF1.html"><code>BTF1</code></a>, <a href="OACP.html"><code>OACP</code></a>, <a href="OBGT.html"><code>OBGT</code></a>, <a href="BGT1.html"><code>BGT1</code></a>, <a href="ITR1.html"><code>ITR1</code></a>, <a href="RCR1.html"><code>RCR1</code></a>, <a href="TRT1.html"><code>TRT1</code></a>, <a href="FRC1.html"><code>FRC1</code></a>, <a href="OCFT.html"><code>OCFT</code></a>, <a href="OGAR.html"><code>OGAR</code></a>, <a href="CCPD.html"><code>CCPD</code></a>, <a href="RTM1.html"><code>RTM1</code></a>, <a href="OACR.html"><code>OACR</code></a>, <a href="CPA1.html"><code>CPA1</code></a>, <a href="GPA1.html"><code>GPA1</code></a>, <a href="BTF2.html"><code>BTF2</code></a>, <a href="OCRD.html"><code>OCRD</code></a>, <a href="CRD3.html"><code>CRD3</code></a>, <a href="ODUT.html"><code>ODUT</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT5.html"><code>QUT5</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR5.html"><code>RDR5</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN5.html"><code>DLN5</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR5.html"><code>RRR5</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN5.html"><code>RDN5</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI5.html"><code>DPI5</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV5.html"><code>INV5</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN5.html"><code>RIN5</code></a>, <a href="OCSI.html"><code>OCSI</code></a>, <a href="CSI1.html"><code>CSI1</code></a>, <a href="OCSV.html"><code>OCSV</code></a>, <a href="CSV1.html"><code>CSV1</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ5.html"><code>PRQ5</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT5.html"><code>PQT5</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR5.html"><code>POR5</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN5.html"><code>PDN5</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR5.html"><code>PRR5</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD5.html"><code>RPD5</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO5.html"><code>DPO5</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH5.html"><code>PCH5</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC5.html"><code>RPC5</code></a>, <a href="OCPI.html"><code>OCPI</code></a>, <a href="CPI1.html"><code>CPI1</code></a>, <a href="OCPV.html"><code>OCPV</code></a>, <a href="CPV1.html"><code>CPV1</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="OITB.html"><code>OITB</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OIVL.html"><code>OIVL</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="OIPD.html"><code>OIPD</code></a>, <a href="OIOD.html"><code>OIOD</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN5.html"><code>IGN5</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE5.html"><code>IGE5</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR5.html"><code>WTR5</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ5.html"><code>WTQ5</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="RCT1.html"><code>RCT1</code></a>, <a href="RCT3.html"><code>RCT3</code></a>, <a href="RCT4.html"><code>RCT4</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="VPM1.html"><code>VPM1</code></a>, <a href="VPM4.html"><code>VPM4</code></a>, <a href="PDF4.html"><code>PDF4</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="ODPT.html"><code>ODPT</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="DSC1.html"><code>DSC1</code></a>, <a href="OCRC.html"><code>OCRC</code></a>, <a href="OCRH.html"><code>OCRH</code></a>, <a href="OCRV.html"><code>OCRV</code></a>, <a href="OPYM.html"><code>OPYM</code></a>, <a href="OBTC.html"><code>OBTC</code></a>, <a href="BTC1.html"><code>BTC1</code></a>, <a href="OSVR.html"><code>OSVR</code></a>, <a href="PWZ2.html"><code>PWZ2</code></a>, <a href="PDF3.html"><code>PDF3</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OADT.html"><code>OADT</code></a>, <a href="ACQ1.html"><code>ACQ1</code></a>, <a href="ACD1.html"><code>ACD1</code></a>, <a href="FTR1.html"><code>FTR1</code></a>, <a href="RTI1.html"><code>RTI1</code></a>, <a href="MDP1.html"><code>MDP1</code></a>, <a href="OVTG.html"><code>OVTG</code></a>, <a href="OWHT.html"><code>OWHT</code></a>, <a href="OSTA.html"><code>OSTA</code></a>, <a href="TAX1.html"><code>TAX1</code></a>, <a href="WTX1.html"><code>WTX1</code></a>, <a href="OWTD.html"><code>OWTD</code></a>, <a href="BOX2.html"><code>BOX2</code></a>, <a href="IPF2.html"><code>IPF2</code></a>, <a href="IPF3.html"><code>IPF3</code></a>, <a href="OALC.html"><code>OALC</code></a>, <a href="OARG.html"><code>OARG</code></a>, <a href="OEXD.html"><code>OEXD</code></a>, <a href="OUDG.html"><code>OUDG</code></a>, <a href="UDG2.html"><code>UDG2</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF5.html"><code>DRF5</code></a>, <a href="AACT.html"><code>AACT</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#oact">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OACT.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

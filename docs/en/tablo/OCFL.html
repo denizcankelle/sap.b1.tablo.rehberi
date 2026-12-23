@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCFL table: Expected receipts and payments added manually to the cash flow | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCFL: Expected receipts and payments added manually to the cash flow. Descriptions and types of its 13 fields: Code, DateID, Dscription, Credit, CredCur, Debit.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCFL.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCFL.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCFL.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCFL", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCFL.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OCFL</code> table</h1>
+<p>Expected receipts and payments added manually to the cash flow. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">Used in the cash flow report for expectations outside documents (such as rent and salaries).</p>
+<p>Primary key: <code>Code *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Record code</td><td>int</td></tr>
+<tr><td><code>DateID</code></td><td>Expected date</td><td>datetime</td></tr>
+<tr><td><code>Dscription</code></td><td>Remarks or description</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Credit</code></td><td>Receipt amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredCur</code></td><td>Receipt currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Debit</code></td><td>Payment amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebCur</code></td><td>Payment currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Frequency</code></td><td>Recurrence frequency</td><td>char (1)</td></tr>
+<tr><td><code>Remind</code></td><td>Sub-frequency</td><td>smallint</td></tr>
+<tr><td><code>EndDate</code></td><td>Last recurrence date</td><td>datetime</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>UserId</code></td><td>User who opened the record</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>UserId</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserId = USERID</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#ocfl">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCFL.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

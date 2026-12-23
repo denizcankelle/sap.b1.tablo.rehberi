@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACQ1 table: Capitalization: document lines | SAP Business One</title>
+<meta name="description" content="SAP Business One table ACQ1: Capitalization: document lines. Descriptions and types of its 21 fields: DocEntry, LineNum, ItemCode, NewItemCod, NewAstCls, AcctCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ACQ1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/ACQ1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ACQ1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ACQ1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/ACQ1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m9">Fixed Assets</a></nav>
+<h1><code>ACQ1</code> table</h1>
+<p>Capitalization: document lines. Part of the Fixed Assets module in the SAP Business One database.</p>
+<p>Primary key: <code>DocEntry, LineNum *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>ItemCode</code></td><td>Fixed asset code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>NewItemCod</code></td><td>New fixed asset code (in transfers)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>NewAstCls</code></td><td>New asset class (in transfers)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>AcctCode</code></td><td>G/L account code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Quantity</code></td><td>Quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineTotal</code></td><td>Line amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Line amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalSys</code></td><td>Line amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>APC</code></td><td>Acquisition and production cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Partial</code></td><td>Partial transaction?</td><td>char (1)</td></tr>
+<tr><td><code>DprArea</code></td><td>Depreciation area</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TransType</code></td><td>Transaction type</td><td>nvarchar (4)</td></tr>
+<tr><td><code>Remarks</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>Distribution rule of dimension 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>Distribution rule of dimension 3</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>Distribution rule of dimension 4</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>Distribution rule of dimension 5</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OACQ.html"><code>OACQ</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>NewItemCod</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>NewItemCod = ItemCode</td></tr>
+<tr><td><code>AcctCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AcctCode = AcctCode</td></tr>
+<tr><td><code>DprArea</code></td><td><a href="ODPA.html"><code>ODPA</code></a></td><td>DprArea = Code</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/10-duran-varlik.md#acq1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ACQ1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

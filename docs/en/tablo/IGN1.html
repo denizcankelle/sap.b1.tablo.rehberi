@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IGN1 table: Goods receipt: item and service lines | SAP Business One</title>
+<meta name="description" content="SAP Business One table IGN1: Goods receipt: item and service lines. Descriptions and types of its 79 fields: DocEntry, LineNum, VisOrder, LineStatus, ItemCode, Dscription.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/IGN1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/IGN1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/IGN1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "IGN1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/IGN1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m5">Inventory Documents</a></nav>
+<h1><code>IGN1</code> table</h1>
+<p>Goods receipt: item and service lines. Part of the Inventory Documents module in the SAP Business One database.</p>
+<p class="not"><code>LineTotal</code> is the amount excluding VAT, after the line discount and before the document discount.</p>
+<p class="not">The list of all fields is in <code>INV1</code>; document lines share the same structure.</p>
+<p>Primary key: <code>DocEntry, LineNum</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number (starts at 0; deleted lines leave gaps)</td><td>int</td></tr>
+<tr><td><code>VisOrder</code></td><td>Order of the line on screen</td><td>int</td></tr>
+<tr><td><code>LineStatus</code></td><td>Line status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Dscription</code></td><td>Item or service description</td><td>nvarchar (200)</td></tr>
+<tr><td><code>SubCatNum</code></td><td>Catalog number of the business partner</td><td>nvarchar (50)</td></tr>
+<tr><td><code>CodeBars</code></td><td>Bar code</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Quantity</code></td><td>Quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenQty</code></td><td>Open quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DelivrdQty</code></td><td>Delivered quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InvQty</code></td><td>Quantity in the inventory unit of measure</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenInvQty</code></td><td>Open quantity in the inventory unit of measure</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UomEntry</code></td><td>Internal number of the unit of measure</td><td>int</td></tr>
+<tr><td><code>UomCode</code></td><td>Unit of measure code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>unitMsr</code></td><td>Unit of measure name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumPerMsr</code></td><td>Number of inventory units in the unit of measure</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceBefDi</code></td><td>Unit price before discount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Line discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Price</code></td><td>Unit price (after line discount)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceAfVAT</code></td><td>Unit price including VAT</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Currency</code></td><td>Line currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Rate</code></td><td>Exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineTotal</code></td><td>Line total excluding VAT (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalFrgn</code></td><td>Line total excluding VAT (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalSumSy</code></td><td>Line total excluding VAT (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenSum</code></td><td>Open amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenSumFC</code></td><td>Open amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatGroup</code></td><td>Tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatPrcnt</code></td><td>VAT rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>VAT amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFrgn</code></td><td>VAT amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxCode</code></td><td>Tax code (in localizations that use tax codes)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WtLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>GTotal</code></td><td>Line total including tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>FromWhsCod</code></td><td>Source warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>ShipDate</code></td><td>Line delivery date</td><td>datetime</td></tr>
+<tr><td><code>ActDelDate</code></td><td>Actual delivery date</td><td>datetime</td></tr>
+<tr><td><code>SlpCode</code></td><td>Sales employee code</td><td>int</td></tr>
+<tr><td><code>Commission</code></td><td>Commission rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AcctCode</code></td><td>Revenue or expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CogsAcct</code></td><td>Cost of goods sold account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode2</code></td><td>Distribution rule of dimension 2</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode3</code></td><td>Distribution rule of dimension 3</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode4</code></td><td>Distribution rule of dimension 4</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OcrCode5</code></td><td>Distribution rule of dimension 5</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CogsOcrCod</code></td><td>Distribution rule of the cost posting (dimension 1)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BaseType</code></td><td>Object type of the base document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseLine</code></td><td>Line number of the base document</td><td>int</td></tr>
+<tr><td><code>BaseRef</code></td><td>Number of the source document</td><td>nvarchar (16)</td></tr>
+<tr><td><code>TargetType</code></td><td>Object type of the target document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>TrgetEntry</code></td><td>Internal number of the target document</td><td>int</td></tr>
+<tr><td><code>BaseCard</code></td><td>Business partner of the base document</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TreeType</code></td><td>BOM line type (N: Not a BOM, S: Sales, I: Sales BOM component, P: Production, A: Assembly)</td><td>char (1)</td></tr>
+<tr><td><code>StockPrice</code></td><td>Inventory cost (per unit)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockValue</code></td><td>Inventory value</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossBuyPr</code></td><td>Cost price used for the gross profit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrssProfit</code></td><td>Gross profit of the line</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NoInvtryMv</code></td><td>Suppress the inventory posting? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DropShip</code></td><td>Drop shipment? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BackOrdr</code></td><td>Keep the remainder on backorder after a partial delivery? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Picking status</td><td>char (1)</td></tr>
+<tr><td><code>PickIdNo</code></td><td>Pick list number</td><td>int</td></tr>
+<tr><td><code>FreeTxt</code></td><td>Free text</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Text</code></td><td>Line text</td><td>ntext</td></tr>
+<tr><td><code>LineVendor</code></td><td>Vendor on the line</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Blanket agreement number</td><td>int</td></tr>
+<tr><td><code>AgrLnNum</code></td><td>Line number of the blanket agreement</td><td>int</td></tr>
+<tr><td><code>SerialNum</code></td><td>Serial number (text)</td><td>nvarchar (17)</td></tr>
+<tr><td><code>CountryOrg</code></td><td>Country of origin</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Weight1</code></td><td>Weight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Volume</code></td><td>Volume</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OIGN.html"><code>OIGN</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>ItemCode</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>ItemCode = ItemCode</td></tr>
+<tr><td><code>UomEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>UomEntry = UomEntry</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+<tr><td><code>FromWhsCod</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>FromWhsCod = WhsCode</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>AcctCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AcctCode = AcctCode</td></tr>
+<tr><td><code>CogsAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CogsAcct = AcctCode</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>OcrCode2</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode2 = OcrCode</td></tr>
+<tr><td><code>OcrCode3</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode3 = OcrCode</td></tr>
+<tr><td><code>OcrCode4</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode4 = OcrCode</td></tr>
+<tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
+<tr><td><code>CogsOcrCod</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>CogsOcrCod = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>BaseCard</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>BaseCard = CardCode</td></tr>
+<tr><td><code>LineVendor</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>LineVendor = CardCode</td></tr>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/06-stok-belgeleri.md#ign1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/IGN1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSHS table: Formatted searches: queries attached to a form field | SAP Business One</title>
+<meta name="description" content="SAP Business One table CSHS: Formatted searches: queries attached to a form field. Descriptions and types of its 9 fields: FormID, ItemID, ColID, ActionT, QueryId, IndexID.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CSHS.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CSHS.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CSHS.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CSHS", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CSHS.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>CSHS</code> table</h1>
+<p>Formatted searches: queries attached to a form field. Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p>Primary key: <code>IndexID *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>FormID</code></td><td>Form number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ItemID</code></td><td>Item on the form</td><td>nvarchar (52)</td></tr>
+<tr><td><code>ColID</code></td><td>Column</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ActionT</code></td><td>Type of the search</td><td>smallint</td></tr>
+<tr><td><code>QueryId</code></td><td>Linked query</td><td>int</td></tr>
+<tr><td><code>IndexID</code></td><td>Record order</td><td>int</td></tr>
+<tr><td><code>Refresh</code></td><td>Refresh automatically?</td><td>char (1)</td></tr>
+<tr><td><code>FrceRfrsh</code></td><td>Refresh every time?</td><td>char (1)</td></tr>
+<tr><td><code>FieldID</code></td><td>Field that triggers the refresh</td><td>nvarchar (60)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>QueryId</code></td><td><a href="OUQR.html"><code>OUQR</code></a></td><td>QueryId = IntrnalKey</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="CUVV.html"><code>CUVV</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#cshs">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/CSHS.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

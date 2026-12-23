@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUFD table: User-defined fields (UDF) | SAP Business One</title>
+<meta name="description" content="SAP Business One table CUFD: User-defined fields (UDF). Descriptions and types of its 12 fields: TableID, FieldID, AliasID, Descr, TypeID, EditType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CUFD.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/CUFD.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CUFD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "CUFD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/CUFD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>CUFD</code> table</h1>
+<p>User-defined fields (UDF). Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p class="not">The field name in the database is <code>U_</code> followed by <code>AliasID</code>. If <code>AliasID</code> is <code>Plaka</code>, the field is <code>U_Plaka</code>.</p>
+<p class="not">For user-defined tables, <code>TableID</code> starts with <code>@</code>.</p>
+<p>Primary key: <code>TableID, FieldID</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>TableID</code></td><td>Table to which the field was added</td><td>nvarchar (21)</td></tr>
+<tr><td><code>FieldID</code></td><td>Number of the field or area</td><td>smallint</td></tr>
+<tr><td><code>AliasID</code></td><td>Field name (without the leading <code>U_</code>)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Descr</code></td><td>Remarks or description</td><td>nvarchar (80)</td></tr>
+<tr><td><code>TypeID</code></td><td>Field type (A: Text, N: Integer, B: Amount, quantity or rate, D: Date or time, M: Long text)</td><td>char (1)</td></tr>
+<tr><td><code>EditType</code></td><td>Subtype (such as S: Amount, P: Price, Q: Quantity, R: Exchange rate, %: Percentage, M: Measurement, T: Time) *</td><td>char (1)</td></tr>
+<tr><td><code>SizeID</code></td><td>Length in the database</td><td>smallint</td></tr>
+<tr><td><code>EditSize</code></td><td>Length on screen</td><td>smallint</td></tr>
+<tr><td><code>Dflt</code></td><td>Default value</td><td>nvarchar (254)</td></tr>
+<tr><td><code>NotNull</code></td><td>Mandatory? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>RTable</code></td><td>Linked user-defined table</td><td>nvarchar (21)</td></tr>
+<tr><td><code>RelUDO</code></td><td>Linked user-defined object</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>RTable</code></td><td><a href="OUTB.html"><code>OUTB</code></a></td><td>RTable = TableName</td></tr>
+<tr><td><code>RelUDO</code></td><td><a href="OUDO.html"><code>OUDO</code></a></td><td>RelUDO = Code</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#cufd">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/CUFD.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

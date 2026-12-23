@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBIN table: Warehouse bin locations | SAP Business One</title>
+<meta name="description" content="SAP Business One table OBIN: Warehouse bin locations. Descriptions and types of its 21 fields: AbsEntry, BinCode, WhsCode, SysBin, SL1Code, SL2Code.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBIN.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBIN.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBIN.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBIN", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBIN.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OBIN</code> table</h1>
+<p>Warehouse bin locations. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p>Primary key: <code>AbsEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>AbsEntry</code></td><td>Internal number (record key)</td><td>int</td></tr>
+<tr><td><code>BinCode</code></td><td>Bin location code</td><td>nvarchar (228)</td></tr>
+<tr><td><code>WhsCode</code></td><td>Warehouse code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SysBin</code></td><td>System bin? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>SL1Code</code></td><td>Sublevel 1 code (such as the aisle)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SL2Code</code></td><td>Sublevel 2 code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SL3Code</code></td><td>Sublevel 3 code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SL4Code</code></td><td>Sublevel 4 code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Descr</code></td><td>Remarks or description</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BarCode</code></td><td>Bar code</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Attr1Val</code></td><td>Attribute 1 value</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Attr2Val</code></td><td>Attribute 2 value</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Disabled</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ReceiveBin</code></td><td>Receiving bin? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>NoAutoAllc</code></td><td>Excluded from automatic allocation? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ItmRtrictT</code></td><td>Item restriction type</td><td>smallint</td></tr>
+<tr><td><code>RtrictType</code></td><td>Transaction restriction type</td><td>smallint</td></tr>
+<tr><td><code>MinLevel</code></td><td>Minimum quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxLevel</code></td><td>Maximum quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxWeight1</code></td><td>Maximum weight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Deleted</code></td><td>Deletion flag</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>WhsCode</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>WhsCode = WhsCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="QUT19.html"><code>QUT19</code></a>, <a href="RDR19.html"><code>RDR19</code></a>, <a href="DLN19.html"><code>DLN19</code></a>, <a href="RRR19.html"><code>RRR19</code></a>, <a href="RDN19.html"><code>RDN19</code></a>, <a href="DPI19.html"><code>DPI19</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="RIN19.html"><code>RIN19</code></a>, <a href="PRQ19.html"><code>PRQ19</code></a>, <a href="PQT19.html"><code>PQT19</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="PDN19.html"><code>PDN19</code></a>, <a href="PRR19.html"><code>PRR19</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="DPO19.html"><code>DPO19</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="ITW1.html"><code>ITW1</code></a>, <a href="OWHS.html"><code>OWHS</code></a>, <a href="OIBQ.html"><code>OIBQ</code></a>, <a href="OBBQ.html"><code>OBBQ</code></a>, <a href="OSBQ.html"><code>OSBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="PKL2.html"><code>PKL2</code></a>, <a href="ICD1.html"><code>ICD1</code></a>, <a href="OIGW.html"><code>OIGW</code></a>, <a href="OBTL.html"><code>OBTL</code></a>, <a href="IGN19.html"><code>IGN19</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="WTR19.html"><code>WTR19</code></a>, <a href="WTQ19.html"><code>WTQ19</code></a>, <a href="DRF19.html"><code>DRF19</code></a>, <a href="ABIN.html"><code>ABIN</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#obin">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OBIN.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

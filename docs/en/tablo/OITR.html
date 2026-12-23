@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITR table: Internal reconciliation header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OITR: Internal reconciliation header. Descriptions and types of its 15 fields: ReconNum, IsCard, ReconType, ReconDate, Total, ReconCurr.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OITR</code> table</h1>
+<p>Internal reconciliation header. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">This record shows which payment cleared which invoice. Open items on a past date are calculated from this table and <code>ITR1</code>.</p>
+<p>Primary key: <code>ReconNum</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ReconNum</code></td><td>Reconciliation number</td><td>int</td></tr>
+<tr><td><code>IsCard</code></td><td>Business partner or account (C: Business partner, A: G/L account)</td><td>char (1)</td></tr>
+<tr><td><code>ReconType</code></td><td>Reconciliation type (0: Manual, 1: Automatic, 2: Semi-automatic, 3: Payment, 4: Credit memo, 5: Reversal, 6: Zero value, 7: Cancellation, 8: Bill of exchange, 9: Deposit, 10: Bank statement)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ReconDate</code></td><td>Reconciliation date</td><td>datetime</td></tr>
+<tr><td><code>Total</code></td><td>Reconciliation total</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReconCurr</code></td><td>Reconciliation currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Canceled</code></td><td>Canceled? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CancelAbs</code></td><td>Number of the canceling or canceled reconciliation</td><td>int</td></tr>
+<tr><td><code>IsSystem</code></td><td>Created by the system? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>InitObjTyp</code></td><td>Object type of the document that initiated the reconciliation</td><td>nvarchar (20)</td></tr>
+<tr><td><code>InitObjAbs</code></td><td>Internal number of the document that initiated the reconciliation</td><td>int</td></tr>
+<tr><td><code>ReconJEId</code></td><td>Internal number of the exchange rate or difference journal entry</td><td>int</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ReconCurr</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>ReconCurr = CurrCode</td></tr>
+<tr><td><code>CancelAbs</code></td><td><a href="OITR.html"><code>OITR</code></a></td><td>CancelAbs = ReconNum</td></tr>
+<tr><td><code>ReconJEId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>ReconJEId = TransId</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ITR1.html"><code>ITR1</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#oitr">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OITR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

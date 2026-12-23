@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUDO table: User-defined objects (UDO) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OUDO: User-defined objects (UDO). Descriptions and types of its 14 fields: Code, Name, TableName, LogTable, TYPE, MngSeries.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OUDO.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OUDO.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OUDO.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OUDO", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OUDO.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m16">Administration, User Fields and Approvals</a></nav>
+<h1><code>OUDO</code> table</h1>
+<p>User-defined objects (UDO). Part of the Administration, User Fields and Approvals module in the SAP Business One database.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Object code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Name</code></td><td>Object name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>TableName</code></td><td>Header table</td><td>nvarchar (19)</td></tr>
+<tr><td><code>LogTable</code></td><td>Change log table</td><td>nvarchar (20)</td></tr>
+<tr><td><code>TYPE</code></td><td>Object type (1: Master data, 3: Document)</td><td>char (1)</td></tr>
+<tr><td><code>MngSeries</code></td><td>Uses numbering series? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CanDelete</code></td><td>Can be deleted? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CanCancel</code></td><td>Can be canceled? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CanClose</code></td><td>Can be closed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CanFind</code></td><td>Can be searched? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CanLog</code></td><td>Change log kept? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CanApprove</code></td><td>Can be subject to approval? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>MenuItem</code></td><td>Show in the menu?</td><td>char (1)</td></tr>
+<tr><td><code>MenuCapt</code></td><td>Menu name</td><td>nvarchar (254)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>TableName</code></td><td><a href="OUTB.html"><code>OUTB</code></a></td><td>TableName = TableName</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="CUFD.html"><code>CUFD</code></a>, <a href="UDO1.html"><code>UDO1</code></a>, <a href="UDO2.html"><code>UDO2</code></a>, <a href="UDO3.html"><code>UDO3</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/17-yonetim.md#oudo">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OUDO.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

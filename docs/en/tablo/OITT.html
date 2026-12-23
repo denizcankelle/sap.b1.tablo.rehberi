@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITT table: Bill of materials (BOM) header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OITT: Bill of materials (BOM) header. Descriptions and types of its 13 fields: Code, Name, TreeType, Qauntity, ToWH, PriceList.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITT.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITT.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
+<h1><code>OITT</code> table</h1>
+<p>Bill of materials (BOM) header. Part of the Production and MRP module in the SAP Business One database.</p>
+<p class="not">The BOM code is the code of the parent item. The quantity field in the header is spelled <code>Qauntity</code>; the typo is in SAP&#x27;s own table.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Parent item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Name</code></td><td>BOM name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>TreeType</code></td><td>BOM type (P: Production, S: Sales, A: Assembly, T: Template)</td><td>char (1)</td></tr>
+<tr><td><code>Qauntity</code></td><td>Parent item quantity of the BOM</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToWH</code></td><td>Warehouse that receives the product</td><td>nvarchar (8)</td></tr>
+<tr><td><code>PriceList</code></td><td>Price list number</td><td>smallint</td></tr>
+<tr><td><code>PlAvgSize</code></td><td>Planned average production size</td><td>numeric (19,6)</td></tr>
+<tr><td><code>HideComp</code></td><td>Hide the components on the document? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td><a href="OITM.html"><code>OITM</code></a></td><td>Code = ItemCode</td></tr>
+<tr><td><code>ToWH</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>ToWH = WhsCode</td></tr>
+<tr><td><code>PriceList</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>PriceList = ListNum</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ITT1.html"><code>ITT1</code></a>, <a href="ITT2.html"><code>ITT2</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#oitt">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OITT.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

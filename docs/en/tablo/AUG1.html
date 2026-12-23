@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUG1 table: History of UGP1: conversions of the unit of measure group | SAP Business One</title>
+<meta name="description" content="SAP Business One table AUG1: History of UGP1: conversions of the unit of measure group. Descriptions and types of its 7 fields: UgpEntry, UomEntry, LogInstanc, AltQty, BaseQty, LineNum.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/AUG1.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/AUG1.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/AUG1.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "AUG1", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/AUG1.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m19">History (Change Logs)</a></nav>
+<h1><code>AUG1</code> table</h1>
+<p>History of UGP1: conversions of the unit of measure group. Part of the History (Change Logs) module in the SAP Business One database.</p>
+<p class="not">When a record changes, its previous version is written here. The fields are the same as in <code>UGP1</code>; only the main ones are listed here.</p>
+<p>Primary key: <code>UgpEntry, UomEntry, LogInstanc *</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>UgpEntry</code></td><td>Internal number of the unit of measure group</td><td>int</td></tr>
+<tr><td><code>UomEntry</code></td><td>Internal number of the unit of measure</td><td>int</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change order; increases with every change to the record</td><td>int</td></tr>
+<tr><td><code>AltQty</code></td><td>Quantity in the alternative unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseQty</code></td><td>Equivalent in the base unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>IsActive</code></td><td>Active? (Y: Yes, N: No)</td><td>char</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>UgpEntry</code></td><td><a href="UGP1.html"><code>UGP1</code></a></td><td>UgpEntry = UgpEntry</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/20-gecmis.md#aug1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/AUG1.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

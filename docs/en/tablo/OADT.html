@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OADT table: Asset account determination: which transaction posts to which G/L account | SAP Business One</title>
+<meta name="description" content="SAP Business One table OADT: Asset account determination: which transaction posts to which G/L account. Descriptions and types of its 15 fields: Code, Descr, BalanceAct, ClrAcqAct, OrdDprAct, OrdDprAcc.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OADT.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OADT.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OADT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OADT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OADT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m9">Fixed Assets</a></nav>
+<h1><code>OADT</code> table</h1>
+<p>Asset account determination: which transaction posts to which G/L account. Part of the Fixed Assets module in the SAP Business One database.</p>
+<p>Primary key: <code>Code</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Code</code></td><td>Account determination code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Descr</code></td><td>Remarks or description</td><td>nvarchar (100)</td></tr>
+<tr><td><code>BalanceAct</code></td><td>Balance sheet account of the fixed asset</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ClrAcqAct</code></td><td>Acquisition clearing account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OrdDprAct</code></td><td>Ordinary depreciation expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OrdDprAcc</code></td><td>Accumulated ordinary depreciation account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UnpDprAct</code></td><td>Unplanned depreciation expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UnpDprAcc</code></td><td>Accumulated unplanned depreciation account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SpDprAct</code></td><td>Special depreciation expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SpDprAcc</code></td><td>Accumulated special depreciation account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevResvAct</code></td><td>Revaluation reserve account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>RevReAct</code></td><td>Retirement revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SaRevNAct</code></td><td>Sales revenue account (net method)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReExpNAct</code></td><td>Retirement loss account (net method)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ReRevNAct</code></td><td>Retirement gain account (net method)</td><td>nvarchar (15)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>BalanceAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>BalanceAct = AcctCode</td></tr>
+<tr><td><code>OrdDprAct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>OrdDprAct = AcctCode</td></tr>
+<tr><td><code>OrdDprAcc</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>OrdDprAcc = AcctCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="DRN1.html"><code>DRN1</code></a>, <a href="DRN2.html"><code>DRN2</code></a>, <a href="ACS1.html"><code>ACS1</code></a>, <a href="AADT.html"><code>AADT</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/10-duran-varlik.md#oadt">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OADT.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

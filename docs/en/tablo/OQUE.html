@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OQUE table: Service queues | SAP Business One</title>
+<meta name="description" content="SAP Business One table OQUE: Service queues. Descriptions and types of its 5 fields: queueID, descript, manager, email, inactive.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OQUE.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OQUE.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OQUE.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OQUE", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OQUE.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m12">Service</a></nav>
+<h1><code>OQUE</code> table</h1>
+<p>Service queues. Part of the Service module in the SAP Business One database.</p>
+<p>Primary key: <code>queueID</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>queueID</code></td><td>Queue code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>descript</code></td><td>Remarks or description</td><td>nvarchar (200)</td></tr>
+<tr><td><code>manager</code></td><td>Queue manager</td><td>int</td></tr>
+<tr><td><code>email</code></td><td>Email of the queue</td><td>nvarchar (200)</td></tr>
+<tr><td><code>inactive</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>manager</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>manager = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OSCL.html"><code>OSCL</code></a>, <a href="QUE1.html"><code>QUE1</code></a>, <a href="QUE2.html"><code>QUE2</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/13-servis.md#oque">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OQUE.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

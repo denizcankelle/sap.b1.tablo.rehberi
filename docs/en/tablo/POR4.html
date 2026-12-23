@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POR4 table: Purchase order: tax details (amounts per tax code and tax jurisdiction) | SAP Business One</title>
+<meta name="description" content="SAP Business One table POR4: Purchase order: tax details (amounts per tax code and tax jurisdiction). Descriptions and types of its 18 fields: DocEntry, LineNum, LineSeq, GroupNum, ExpnsCode, RelateType.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/POR4.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/POR4.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/POR4.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "POR4", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/POR4.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
+<h1><code>POR4</code> table</h1>
+<p>Purchase order: tax details (amounts per tax code and tax jurisdiction). Part of the Purchasing module in the SAP Business One database.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>LineNum</code></td><td>Line number</td><td>int</td></tr>
+<tr><td><code>LineSeq</code></td><td>Order of the tax line</td><td>int</td></tr>
+<tr><td><code>GroupNum</code></td><td>Order of the freight group</td><td>int</td></tr>
+<tr><td><code>ExpnsCode</code></td><td>Freight code</td><td>int</td></tr>
+<tr><td><code>RelateType</code></td><td>What the tax relates to (item, freight or document)</td><td>int</td></tr>
+<tr><td><code>StcCode</code></td><td>Tax code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>StaCode</code></td><td>Tax jurisdiction code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>staType</code></td><td>Tax jurisdiction type</td><td>int</td></tr>
+<tr><td><code>TaxRate</code></td><td>Tax rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxAcct</code></td><td>Tax account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BaseSum</code></td><td>Taxable amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseSumFrg</code></td><td>Taxable amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxSum</code></td><td>Tax amount (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxSumFrgn</code></td><td>Tax amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxSumSys</code></td><td>Tax amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NonDdctPrc</code></td><td>Non-deductible tax rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Exempt</code></td><td>Exempt? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td><a href="OPOR.html"><code>OPOR</code></a></td><td>DocEntry = DocEntry</td></tr>
+<tr><td><code>GroupNum</code></td><td><a href="OCTG.html"><code>OCTG</code></a></td><td>GroupNum = GroupNum</td></tr>
+<tr><td><code>ExpnsCode</code></td><td><a href="OEXD.html"><code>OEXD</code></a></td><td>ExpnsCode = ExpnsCode</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#por4">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/POR4.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

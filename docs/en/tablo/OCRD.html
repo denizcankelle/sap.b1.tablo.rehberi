@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCRD table: Business partner master data: customer, vendor and lead records | SAP Business One</title>
+<meta name="description" content="SAP Business One table OCRD: Business partner master data: customer, vendor and lead records. Descriptions and types of its 382 fields: CardCode, CardName, CardFName, CardType, GroupCode, CmpPrivate.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRD.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OCRD.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OCRD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OCRD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m1">Business Partners</a></nav>
+<h1><code>OCRD</code> table</h1>
+<p>Business partner master data: customer, vendor and lead records. Part of the Business Partners module in the SAP Business One database.</p>
+<p class="not">Customers and vendors are not in separate tables; <code>CardType</code> tells them apart. If a company is both a customer and a vendor, two records are created and linked with <code>ConnBP</code>.</p>
+<p class="not"><code>Balance</code> is in local currency. For a customer, a positive balance means the customer owes money.</p>
+<p>Primary key: <code>CardCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Business partner name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardFName</code></td><td>Name in the foreign language</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CardType</code></td><td>Business partner type (C: Customer, S: Vendor, L: Lead)</td><td>char (1)</td></tr>
+<tr><td><code>GroupCode</code></td><td>Business partner group number</td><td>smallint</td></tr>
+<tr><td><code>CmpPrivate</code></td><td>Company or private individual (C: Company, I: Private) *</td><td>char (1)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Tax number (in Türkiye it holds the tax number, VKN, or the national ID, TCKN)</td><td>nvarchar (32)</td></tr>
+<tr><td><code>AddID</code></td><td>Additional ID number</td><td>nvarchar (64)</td></tr>
+<tr><td><code>Currency</code></td><td>Currency (##: All currencies)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Balance</code></td><td>Current balance (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalanceSys</code></td><td>Current balance (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BalanceFC</code></td><td>Current balance (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DNotesBal</code></td><td>Total of deliveries not yet invoiced</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OrdersBal</code></td><td>Total of open orders</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ChecksBal</code></td><td>Total of uncollected checks</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CreditLine</code></td><td>Credit limit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebtLine</code></td><td>Commitment limit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Discount</code></td><td>General discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GroupNum</code></td><td>Payment terms</td><td>smallint</td></tr>
+<tr><td><code>ListNum</code></td><td>Price list number</td><td>smallint</td></tr>
+<tr><td><code>PymCode</code></td><td>Default payment method</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SlpCode</code></td><td>Sales employee code</td><td>int</td></tr>
+<tr><td><code>AgentCode</code></td><td>Agent code</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Territory</code></td><td>Territory number</td><td>int</td></tr>
+<tr><td><code>IndustryC</code></td><td>Industry number</td><td>int</td></tr>
+<tr><td><code>CommGrCode</code></td><td>Commission group</td><td>smallint</td></tr>
+<tr><td><code>Commission</code></td><td>Commission rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebPayAcct</code></td><td>Control account (receivables or payables)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DpmClear</code></td><td>Down payment clearing account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>VatStatus</code></td><td>Tax status (Y: Liable, N: Exempt, E: EU) *</td><td>char (1)</td></tr>
+<tr><td><code>ECVatGroup</code></td><td>Tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Address</code></td><td>Default bill-to address</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ZipCode</code></td><td>Postal code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>City</code></td><td>City</td><td>nvarchar (100)</td></tr>
+<tr><td><code>County</code></td><td>County</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Country</code></td><td>Country code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>State1</code></td><td>State or province of the bill-to address</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MailAddres</code></td><td>Default ship-to address</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailCity</code></td><td>Ship-to city</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailCounty</code></td><td>Ship-to county</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailCountr</code></td><td>Ship-to country</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MailZipCod</code></td><td>Ship-to postal code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BillToDef</code></td><td>Code of the default bill-to address</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ShipToDef</code></td><td>Code of the default ship-to address</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Phone1</code></td><td>Phone 1</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Phone2</code></td><td>Phone 2</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Cellular</code></td><td>Mobile phone</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Fax</code></td><td>Fax</td><td>nvarchar (20)</td></tr>
+<tr><td><code>E_Mail</code></td><td>Email</td><td>nvarchar (100)</td></tr>
+<tr><td><code>IntrntSite</code></td><td>Website</td><td>nvarchar (100)</td></tr>
+<tr><td><code>CntctPrsn</code></td><td>Name of the default contact person</td><td>nvarchar (90)</td></tr>
+<tr><td><code>BankCode</code></td><td>Default bank code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BankCountr</code></td><td>Bank country</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DflAccount</code></td><td>Default bank account</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DflIBAN</code></td><td>Default IBAN</td><td>nvarchar (50)</td></tr>
+<tr><td><code>DflSwift</code></td><td>Default SWIFT code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>HouseBank</code></td><td>Default house bank</td><td>nvarchar (30)</td></tr>
+<tr><td><code>HousBnkAct</code></td><td>Default house bank account</td><td>nvarchar (50)</td></tr>
+<tr><td><code>FatherCard</code></td><td>Consolidating business partner</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FatherType</code></td><td>Consolidation type (P: Payment, D: Delivery)</td><td>char (1)</td></tr>
+<tr><td><code>ConnBP</code></td><td>Linked customer or vendor record</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ShipType</code></td><td>Shipping type</td><td>smallint</td></tr>
+<tr><td><code>ProjectCod</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DunTerm</code></td><td>Dunning terms</td><td>nvarchar (25)</td></tr>
+<tr><td><code>validFor</code></td><td>Active? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>validFrom</code></td><td>Start of the active period</td><td>datetime</td></tr>
+<tr><td><code>frozenFor</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>frozenFrom</code></td><td>Start of the inactive period</td><td>datetime</td></tr>
+<tr><td><code>Free_Text</code></td><td>Notes</td><td>ntext</td></tr>
+<tr><td><code>QryGroup1</code></td><td>Is property 1 selected? (Y/N); continues up to 64</td><td>char (1)</td></tr>
+<tr><td><code>LangCode</code></td><td>Document language</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Employee number of the document owner</td><td>int</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the record</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>Notes</code></td><td>Notes</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DdctStatus</code></td><td>Subject to deduction at source?</td><td>char (1)</td></tr>
+<tr><td><code>DdctPrcnt</code></td><td>Withholding deduction rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ValidUntil</code></td><td>Expiry date of the deduction rate</td><td>datetime</td></tr>
+<tr><td><code>Chrctrstcs</code></td><td>Combined value of the properties</td><td>int</td></tr>
+<tr><td><code>ExMatchNum</code></td><td>Last external reconciliation number</td><td>int</td></tr>
+<tr><td><code>InMatchNum</code></td><td>Last internal reconciliation number</td><td>int</td></tr>
+<tr><td><code>DNoteBalFC</code></td><td>Total of deliveries not yet invoiced (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OrderBalFC</code></td><td>Total of open orders (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DNoteBalSy</code></td><td>Total of deliveries not yet invoiced (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OrderBalSy</code></td><td>Total of open orders (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Transfered</code></td><td>Transferred to the next year? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BalTrnsfrd</code></td><td>Balance transferred to the next year?</td><td>char (1)</td></tr>
+<tr><td><code>IntrstRate</code></td><td>Interest rate applied to debts (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PrevYearAc</code></td><td>Previous-year closing account</td><td>char (1)</td></tr>
+<tr><td><code>RateDifAct</code></td><td>Exchange rate difference account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Protected</code></td><td>Confidential record?</td><td>char (1)</td></tr>
+<tr><td><code>AvrageLate</code></td><td>Average payment delay (days)</td><td>smallint</td></tr>
+<tr><td><code>Picture</code></td><td>Picture file</td><td>nvarchar (200)</td></tr>
+<tr><td><code>DflBranch</code></td><td>Default bank branch</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Pager</code></td><td>Pager</td><td>nvarchar (30)</td></tr>
+<tr><td><code>QryGroup2</code></td><td>Is property 2 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup3</code></td><td>Is property 3 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup4</code></td><td>Is property 4 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup5</code></td><td>Is property 5 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup6</code></td><td>Is property 6 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup7</code></td><td>Is property 7 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup8</code></td><td>Is property 8 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup9</code></td><td>Is property 9 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup10</code></td><td>Is property 10 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup11</code></td><td>Is property 11 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup12</code></td><td>Is property 12 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup13</code></td><td>Is property 13 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup14</code></td><td>Is property 14 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup15</code></td><td>Is property 15 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup16</code></td><td>Is property 16 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup17</code></td><td>Is property 17 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup18</code></td><td>Is property 18 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup19</code></td><td>Is property 19 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup20</code></td><td>Is property 20 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup21</code></td><td>Is property 21 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup22</code></td><td>Is property 22 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup23</code></td><td>Is property 23 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup24</code></td><td>Is property 24 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup25</code></td><td>Is property 25 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup26</code></td><td>Is property 26 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup27</code></td><td>Is property 27 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup28</code></td><td>Is property 28 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup29</code></td><td>Is property 29 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup30</code></td><td>Is property 30 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup31</code></td><td>Is property 31 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup32</code></td><td>Is property 32 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup33</code></td><td>Is property 33 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup34</code></td><td>Is property 34 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup35</code></td><td>Is property 35 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup36</code></td><td>Is property 36 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup37</code></td><td>Is property 37 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup38</code></td><td>Is property 38 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup39</code></td><td>Is property 39 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup40</code></td><td>Is property 40 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup41</code></td><td>Is property 41 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup42</code></td><td>Is property 42 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup43</code></td><td>Is property 43 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup44</code></td><td>Is property 44 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup45</code></td><td>Is property 45 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup46</code></td><td>Is property 46 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup47</code></td><td>Is property 47 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup48</code></td><td>Is property 48 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup49</code></td><td>Is property 49 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup50</code></td><td>Is property 50 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup51</code></td><td>Is property 51 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup52</code></td><td>Is property 52 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup53</code></td><td>Is property 53 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup54</code></td><td>Is property 54 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup55</code></td><td>Is property 55 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup56</code></td><td>Is property 56 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup57</code></td><td>Is property 57 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup58</code></td><td>Is property 58 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup59</code></td><td>Is property 59 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup60</code></td><td>Is property 60 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup61</code></td><td>Is property 61 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup62</code></td><td>Is property 62 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup63</code></td><td>Is property 63 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup64</code></td><td>Is property 64 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>DdctOffice</code></td><td>Office that approved the deduction</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ExportCode</code></td><td>Export code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DscntObjct</code></td><td>Object on which the discount groups are based</td><td>smallint</td></tr>
+<tr><td><code>DscntRel</code></td><td>How discounts are combined</td><td>char (1)</td></tr>
+<tr><td><code>SPGCounter</code></td><td>Discount group counter (technical)</td><td>smallint</td></tr>
+<tr><td><code>SPPCounter</code></td><td>Special price counter (technical)</td><td>int</td></tr>
+<tr><td><code>DdctFileNo</code></td><td>Deduction file number</td><td>nvarchar (9)</td></tr>
+<tr><td><code>SCNCounter</code></td><td>Catalog number counter (technical)</td><td>smallint</td></tr>
+<tr><td><code>MinIntrst</code></td><td>Minimum amount for an interest letter</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>OprCount</code></td><td>Number of open opportunities</td><td>int</td></tr>
+<tr><td><code>ExemptNo</code></td><td>Exemption number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Priority</code></td><td>Business partner priority</td><td>int</td></tr>
+<tr><td><code>CreditCard</code></td><td>Default credit card type</td><td>smallint</td></tr>
+<tr><td><code>CrCardNum</code></td><td>Credit card number</td><td>nvarchar (64)</td></tr>
+<tr><td><code>CardValid</code></td><td>Credit card expiry date</td><td>datetime</td></tr>
+<tr><td><code>LocMth</code></td><td>Reconcile in local currency?</td><td>char (1)</td></tr>
+<tr><td><code>validTo</code></td><td>End of the active period</td><td>datetime</td></tr>
+<tr><td><code>frozenTo</code></td><td>End of the inactive period</td><td>datetime</td></tr>
+<tr><td><code>sEmployed</code></td><td>Self-employed?</td><td>char (1)</td></tr>
+<tr><td><code>MTHCounter</code></td><td>Reconciliation counter (technical)</td><td>int</td></tr>
+<tr><td><code>BNKCounter</code></td><td>Bank statement counter (technical)</td><td>int</td></tr>
+<tr><td><code>DdgKey</code></td><td>Withholding deduction group</td><td>int</td></tr>
+<tr><td><code>DdtKey</code></td><td>Valid deduction hierarchy</td><td>int</td></tr>
+<tr><td><code>ValidComm</code></td><td>Active status remarks</td><td>nvarchar (30)</td></tr>
+<tr><td><code>FrozenComm</code></td><td>Inactive status remarks</td><td>nvarchar (30)</td></tr>
+<tr><td><code>chainStore</code></td><td>Belongs to a chain store?</td><td>char (1)</td></tr>
+<tr><td><code>DiscInRet</code></td><td>Document discount allowed in returns?</td><td>char (1)</td></tr>
+<tr><td><code>State2</code></td><td>Ship-to address: state or province</td><td>nvarchar (3)</td></tr>
+<tr><td><code>VatGroup</code></td><td>Tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Indicator</code></td><td>Indicator</td><td>nvarchar (2)</td></tr>
+<tr><td><code>Block</code></td><td>Block (neighborhood)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailBlock</code></td><td>Ship-to address: block (neighborhood)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Password</code></td><td>Business partner password (old web module)</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Deleted</code></td><td>Deletion flag</td><td>char (1)</td></tr>
+<tr><td><code>IBAN</code></td><td>Default IBAN</td><td>nvarchar (50)</td></tr>
+<tr><td><code>FormCode</code></td><td>1099 form code (USA)</td><td>int</td></tr>
+<tr><td><code>Box1099</code></td><td>1099 box number (USA)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BackOrder</code></td><td>Backorders allowed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PartDelivr</code></td><td>Partial delivery allowed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DunnLevel</code></td><td>Dunning level</td><td>int</td></tr>
+<tr><td><code>DunnDate</code></td><td>Date of the last dunning letter</td><td>datetime</td></tr>
+<tr><td><code>BlockDunn</code></td><td>Block dunning letters? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CollecAuth</code></td><td>Collection authorization given?</td><td>char (1)</td></tr>
+<tr><td><code>DME</code></td><td>Bank data exchange ID</td><td>nvarchar (5)</td></tr>
+<tr><td><code>InstrucKey</code></td><td>Bank instruction key</td><td>nvarchar (30)</td></tr>
+<tr><td><code>SinglePaym</code></td><td>Pay each document separately?</td><td>char (1)</td></tr>
+<tr><td><code>ISRBillId</code></td><td>ISR biller ID (payment slip) (Switzerland)</td><td>nvarchar (9)</td></tr>
+<tr><td><code>PaymBlock</code></td><td>Payment blocked? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>RefDetails</code></td><td>Bank reference details</td><td>nvarchar (20)</td></tr>
+<tr><td><code>OwnerIdNum</code></td><td>ID number of the account holder</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PyBlckDesc</code></td><td>Payment block reason</td><td>int</td></tr>
+<tr><td><code>HousBnkCry</code></td><td>Country of the house bank</td><td>nvarchar (3)</td></tr>
+<tr><td><code>HousBnkBrn</code></td><td>Branch of the house bank</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SysMatchNo</code></td><td>Last system reconciliation number</td><td>int</td></tr>
+<tr><td><code>VatIdUnCmp</code></td><td>Unified tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>TolrncDays</code></td><td>Tolerance days</td><td>smallint</td></tr>
+<tr><td><code>SelfInvoic</code></td><td>Does the buyer issue the invoice (self-invoicing)?</td><td>char (1)</td></tr>
+<tr><td><code>DeferrTax</code></td><td>Deferred tax?</td><td>char (1)</td></tr>
+<tr><td><code>LetterNum</code></td><td>Number of the tax exemption letter</td><td>nvarchar (20)</td></tr>
+<tr><td><code>MaxAmount</code></td><td>Maximum exemption amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FromDate</code></td><td>Start date</td><td>datetime</td></tr>
+<tr><td><code>ToDate</code></td><td>End date</td><td>datetime</td></tr>
+<tr><td><code>CrtfcateNO</code></td><td>Certificate number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ExpireDate</code></td><td>Expiry date of the certificate</td><td>datetime</td></tr>
+<tr><td><code>NINum</code></td><td>National registration number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>AccCritria</code></td><td>Accrual basis?</td><td>char (1)</td></tr>
+<tr><td><code>WTCode</code></td><td>Withholding tax code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>Equ</code></td><td>Subject to equalization tax? (Spain)</td><td>char (1)</td></tr>
+<tr><td><code>HldCode</code></td><td>Holiday calendar</td><td>nvarchar (20)</td></tr>
+<tr><td><code>MltMthNum</code></td><td>Last multiple reconciliation number</td><td>int</td></tr>
+<tr><td><code>TypWTReprt</code></td><td>Business partner type in the withholding tax report</td><td>char (1)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Tax number of the branch</td><td>nvarchar (32)</td></tr>
+<tr><td><code>RepName</code></td><td>Representative name</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Industry</code></td><td>Line of business (text)</td><td>ntext</td></tr>
+<tr><td><code>Business</code></td><td>Type of business (text)</td><td>ntext</td></tr>
+<tr><td><code>WTTaxCat</code></td><td>Withholding tax category</td><td>ntext</td></tr>
+<tr><td><code>IsDomestic</code></td><td>Domestic business partner?</td><td>char (1)</td></tr>
+<tr><td><code>IsResident</code></td><td>Resident?</td><td>char (1)</td></tr>
+<tr><td><code>AutoCalBCG</code></td><td>Calculate the bank charge automatically?</td><td>char (1)</td></tr>
+<tr><td><code>OtrCtlAcct</code></td><td>Other receivable or payable account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>AliasName</code></td><td>Alias name</td><td>ntext</td></tr>
+<tr><td><code>Building</code></td><td>Building</td><td>ntext</td></tr>
+<tr><td><code>MailBuildi</code></td><td>Ship-to address: building</td><td>ntext</td></tr>
+<tr><td><code>BoEPrsnt</code></td><td>Account for customer bills of exchange presented</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BoEDiscnt</code></td><td>Account for customer bills of exchange discounted</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BoEOnClct</code></td><td>Account for bills of exchange on collection</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UnpaidBoE</code></td><td>Account for unpaid bills of exchange</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ITWTCode</code></td><td>Income tax withholding code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>ChannlBP</code></td><td>Channel business partner</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DfTcnician</code></td><td>Default technician</td><td>int</td></tr>
+<tr><td><code>HousActKey</code></td><td>Internal number of the house bank account</td><td>int</td></tr>
+<tr><td><code>Profession</code></td><td>Profession</td><td>nvarchar (50)</td></tr>
+<tr><td><code>CDPNum</code></td><td>Number of the closing date procedure</td><td>smallint</td></tr>
+<tr><td><code>DflBankKey</code></td><td>Default bank key</td><td>int</td></tr>
+<tr><td><code>BCACode</code></td><td>Bank charge allocation code</td><td>nvarchar (3)</td></tr>
+<tr><td><code>UseShpdGd</code></td><td>Use the shipped goods account?</td><td>char (1)</td></tr>
+<tr><td><code>RegNum</code></td><td>Company registration number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>VerifNum</code></td><td>Withholding tax verification number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>BankCtlKey</code></td><td>Default bank control key</td><td>nvarchar (2)</td></tr>
+<tr><td><code>HousCtlKey</code></td><td>House bank control key</td><td>nvarchar (2)</td></tr>
+<tr><td><code>AddrType</code></td><td>Address type (such as street or avenue)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>InsurOp347</code></td><td>347 report insurance operation (Spain)</td><td>char (1)</td></tr>
+<tr><td><code>MailAddrTy</code></td><td>Ship-to address: address type</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StreetNo</code></td><td>Street number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>MailStrNo</code></td><td>Ship-to address: street number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>TaxRndRule</code></td><td>Tax rounding rule</td><td>char (1)</td></tr>
+<tr><td><code>VendTID</code></td><td>Vendor type number</td><td>int</td></tr>
+<tr><td><code>ThreshOver</code></td><td>Ignore the withholding tax threshold? (India)</td><td>char (1)</td></tr>
+<tr><td><code>SurOver</code></td><td>Ignore the surcharge? (India)</td><td>char (1)</td></tr>
+<tr><td><code>VendorOcup</code></td><td>Occupation of the vendor</td><td>nvarchar (15)</td></tr>
+<tr><td><code>OpCode347</code></td><td>347 report operation code (Spain)</td><td>char (1)</td></tr>
+<tr><td><code>DpmIntAct</code></td><td>Down payment interim account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ResidenNum</code></td><td>Residence number</td><td>char (1)</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>PlngGroup</code></td><td>Planning group</td><td>nvarchar (10)</td></tr>
+<tr><td><code>VatIDNum</code></td><td>VAT ID number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Affiliate</code></td><td>Affiliated company?</td><td>char (1)</td></tr>
+<tr><td><code>MivzExpSts</code></td><td>Mivzak export status (Israel)</td><td>char (1)</td></tr>
+<tr><td><code>HierchDdct</code></td><td>Hierarchical deduction?</td><td>char (1)</td></tr>
+<tr><td><code>CertWHT</code></td><td>Has a withholding tax certificate?</td><td>char (1)</td></tr>
+<tr><td><code>CertBKeep</code></td><td>Has a bookkeeping certificate?</td><td>char (1)</td></tr>
+<tr><td><code>WHShaamGrp</code></td><td>Withholding tax Shaam group (Israel)</td><td>char (1)</td></tr>
+<tr><td><code>DatevAcct</code></td><td>DATEV account (Germany)</td><td>nvarchar (9)</td></tr>
+<tr><td><code>DatevFirst</code></td><td>DATEV first data entry (Germany)</td><td>char (1)</td></tr>
+<tr><td><code>GTSRegNum</code></td><td>Golden Tax System registration number (China)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>GTSBankAct</code></td><td>Golden Tax System bank account (China)</td><td>nvarchar (80)</td></tr>
+<tr><td><code>GTSBilAddr</code></td><td>Golden Tax System billing address (China)</td><td>nvarchar (80)</td></tr>
+<tr><td><code>HsBnkSwift</code></td><td>SWIFT code of the house bank</td><td>nvarchar (50)</td></tr>
+<tr><td><code>HsBnkIBAN</code></td><td>IBAN of the house bank</td><td>nvarchar (50)</td></tr>
+<tr><td><code>AutoPost</code></td><td>Automatic posting type (interest and fee)</td><td>char (1)</td></tr>
+<tr><td><code>IntrAcc</code></td><td>Interest account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FeeAcc</code></td><td>Fee account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CpnNo</code></td><td>Campaign number</td><td>int</td></tr>
+<tr><td><code>NTSWebSite</code></td><td>e-tax website (South Korea)</td><td>smallint</td></tr>
+<tr><td><code>Number</code></td><td>Number</td><td>int</td></tr>
+<tr><td><code>EDocExpFrm</code></td><td>Electronic document file format</td><td>int</td></tr>
+<tr><td><code>TaxIdIdent</code></td><td>Tax number type</td><td>char (1)</td></tr>
+<tr><td><code>Attachment</code></td><td>Attachment path</td><td>ntext</td></tr>
+<tr><td><code>DiscRel</code></td><td>Relation of the discount groups (such as lowest, highest, average or total)</td><td>char (1)</td></tr>
+<tr><td><code>NoDiscount</code></td><td>Exclude from discounts? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>SCAdjust</code></td><td>Perform the system currency adjustment?</td><td>char (1)</td></tr>
+<tr><td><code>DflAgrmnt</code></td><td>Default blanket agreement</td><td>int</td></tr>
+<tr><td><code>GlblLocNum</code></td><td>Global location number (GLN)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>SenderID</code></td><td>EDI sender ID</td><td>nvarchar (50)</td></tr>
+<tr><td><code>RcpntID</code></td><td>EDI recipient ID</td><td>nvarchar (50)</td></tr>
+<tr><td><code>MainUsage</code></td><td>Main usage code (Brazil)</td><td>int</td></tr>
+<tr><td><code>SefazCheck</code></td><td>Check the status at the tax authority? (Brazil)</td><td>char (1)</td></tr>
+<tr><td><code>ChecksBalL</code></td><td>Uncollected checks (local currency)</td><td>numeric</td></tr>
+<tr><td><code>ChecksBalS</code></td><td>Uncollected checks (system currency)</td><td>numeric</td></tr>
+<tr><td><code>DateFrom</code></td><td>Relationship start date</td><td>datetime</td></tr>
+<tr><td><code>DateTill</code></td><td>Relationship end date</td><td>datetime</td></tr>
+<tr><td><code>RelCode</code></td><td>Relationship code</td><td>nvarchar (2)</td></tr>
+<tr><td><code>OKATO</code></td><td>OKATO region code (Russia)</td><td>nvarchar (11)</td></tr>
+<tr><td><code>OKTMO</code></td><td>OKTMO region code (Russia)</td><td>nvarchar (12)</td></tr>
+<tr><td><code>KBKCode</code></td><td>Budget classification code (Russia)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>TypeOfOp</code></td><td>Transaction type</td><td>char (1)</td></tr>
+<tr><td><code>MandateID</code></td><td>SEPA mandate number</td><td>nvarchar (35)</td></tr>
+<tr><td><code>SignDate</code></td><td>Signature date of the SEPA mandate</td><td>datetime</td></tr>
+<tr><td><code>Remark1</code></td><td>Remark 1 code</td><td>int</td></tr>
+<tr><td><code>ConCerti</code></td><td>Reduced tax certificate (India)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>TpCusPres</code></td><td>How the end consumer is present at the sale (Brazil)</td><td>int</td></tr>
+<tr><td><code>RoleTypCod</code></td><td>Role type code</td><td>nvarchar (2)</td></tr>
+<tr><td><code>BlockComm</code></td><td>Block marketing messages?</td><td>char (1)</td></tr>
+<tr><td><code>EmplymntCt</code></td><td>Employment category (Italy)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ExcptnlEvt</code></td><td>Exceptional event code (Italy)</td><td>nvarchar (1)</td></tr>
+<tr><td><code>ExpnPrfFnd</code></td><td>Professional fund expenses (Italy)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EdrsFromBP</code></td><td>Are endorsable checks accepted from this business partner?</td><td>char (1)</td></tr>
+<tr><td><code>EdrsToBP</code></td><td>Does this business partner accept endorsed checks?</td><td>char (1)</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Time of the last change (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>EDocGenTyp</code></td><td>Electronic document generation type</td><td>char (1)</td></tr>
+<tr><td><code>eStreet</code></td><td>Electronic document address: street</td><td>nvarchar (38)</td></tr>
+<tr><td><code>eStreetNum</code></td><td>Electronic document address: street number</td><td>nvarchar (4)</td></tr>
+<tr><td><code>eBuildnNum</code></td><td>Electronic document address: building number</td><td>int</td></tr>
+<tr><td><code>eZipCode</code></td><td>Electronic document address: postal code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>eCityTown</code></td><td>Electronic document address: city</td><td>nvarchar (48)</td></tr>
+<tr><td><code>eCountry</code></td><td>Electronic document address: country</td><td>nvarchar (3)</td></tr>
+<tr><td><code>eDistrict</code></td><td>Electronic document address: county</td><td>nvarchar (3)</td></tr>
+<tr><td><code>RepFName</code></td><td>First name of the representative</td><td>nvarchar (20)</td></tr>
+<tr><td><code>RepSName</code></td><td>Last name of the representative</td><td>nvarchar (36)</td></tr>
+<tr><td><code>RepCmpName</code></td><td>Company name of the representative</td><td>nvarchar (36)</td></tr>
+<tr><td><code>RepFisCode</code></td><td>Tax code of the representative</td><td>nvarchar (16)</td></tr>
+<tr><td><code>RepAddID</code></td><td>Additional ID number of the representative</td><td>nvarchar (28)</td></tr>
+<tr><td><code>PECAddr</code></td><td>Certified email address (Italy)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>IPACodePA</code></td><td>Public administration recipient code (Italy)</td><td>nvarchar (32)</td></tr>
+<tr><td><code>PriceMode</code></td><td>Price type (net or gross)</td><td>char (1)</td></tr>
+<tr><td><code>EffecPrice</code></td><td>How the effective price is determined</td><td>char (1)</td></tr>
+<tr><td><code>TxExMxVdTp</code></td><td>Validation type of the maximum exemption amount</td><td>char (1)</td></tr>
+<tr><td><code>MerchantID</code></td><td>Merchant ID</td><td>nvarchar (15)</td></tr>
+<tr><td><code>UseBilAddr</code></td><td>Determine tax by the bill-to address? (India)</td><td>char (1)</td></tr>
+<tr><td><code>NaturalPer</code></td><td>Natural person?</td><td>char (1)</td></tr>
+<tr><td><code>DPPStatus</code></td><td>Personal data protection status (N: None, D: Erased)</td><td>char (1)</td></tr>
+<tr><td><code>EnAddID</code></td><td>Encrypted form of ID number 2</td><td>ntext</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Encryption initialization vector (technical)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>EnDflAccnt</code></td><td>Encrypted form of the default account</td><td>ntext</td></tr>
+<tr><td><code>EnDflIBAN</code></td><td>Encrypted form of the default IBAN</td><td>ntext</td></tr>
+<tr><td><code>EnERD4In</code></td><td>Calculate exchange rate differences on incoming payments?</td><td>char (1)</td></tr>
+<tr><td><code>EnERD4Out</code></td><td>Calculate exchange rate differences on outgoing payments?</td><td>char (1)</td></tr>
+<tr><td><code>DflCustomr</code></td><td>Default customer</td><td>char (1)</td></tr>
+<tr><td><code>TspEntry</code></td><td>Default transporter</td><td>int</td></tr>
+<tr><td><code>TspLine</code></td><td>Default transport line</td><td>int</td></tr>
+<tr><td><code>AggregDoc</code></td><td>Aggregated document?</td><td>char</td></tr>
+<tr><td><code>EBVatExCau</code></td><td>VAT exemption reason (electronic books)</td><td>int</td></tr>
+<tr><td><code>DataVers</code></td><td>Data version (technical)</td><td>int</td></tr>
+<tr><td><code>LegalText</code></td><td>Legal text</td><td>nvarchar</td></tr>
+<tr><td><code>VatResDate</code></td><td>Date of the VAT exemption decision</td><td>datetime</td></tr>
+<tr><td><code>VatResCode</code></td><td>VAT exemption reason code</td><td>int</td></tr>
+<tr><td><code>EnIBAN</code></td><td>Encrypted form of the IBAN</td><td>ntext</td></tr>
+<tr><td><code>DefaultCur</code></td><td>Default currency</td><td>nvarchar</td></tr>
+<tr><td><code>VatResName</code></td><td>Authority that granted the VAT exemption</td><td>nvarchar</td></tr>
+<tr><td><code>VatResAddr</code></td><td>Address of the authority that granted the VAT exemption</td><td>nvarchar</td></tr>
+<tr><td><code>CertDetail</code></td><td>Certificate details</td><td>nvarchar</td></tr>
+<tr><td><code>EORINumber</code></td><td>EU customs registration number (EORI)</td><td>nvarchar</td></tr>
+<tr><td><code>FCEPmnMean</code></td><td>Payment means of the electronic credit invoice (Argentina)</td><td>char</td></tr>
+<tr><td><code>ExLettDate</code></td><td>Date of the exemption letter</td><td>datetime</td></tr>
+<tr><td><code>NotRel4MI</code></td><td>Exclude from the monthly invoice?</td><td>char</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>GroupCode</code></td><td><a href="OCRG.html"><code>OCRG</code></a></td><td>GroupCode = GroupCode</td></tr>
+<tr><td><code>ListNum</code></td><td><a href="OPLN.html"><code>OPLN</code></a></td><td>ListNum = ListNum</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>Territory</code></td><td><a href="OTER.html"><code>OTER</code></a></td><td>Territory = territryID</td></tr>
+<tr><td><code>IndustryC</code></td><td><a href="OOND.html"><code>OOND</code></a></td><td>IndustryC = IndCode</td></tr>
+<tr><td><code>DebPayAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>DebPayAcct = AcctCode</td></tr>
+<tr><td><code>ECVatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>ECVatGroup = Code</td></tr>
+<tr><td><code>Country</code></td><td><a href="OCRY.html"><code>OCRY</code></a></td><td>Country = Code</td></tr>
+<tr><td><code>FatherCard</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>FatherCard = CardCode</td></tr>
+<tr><td><code>ConnBP</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>ConnBP = CardCode</td></tr>
+<tr><td><code>ShipType</code></td><td><a href="OSHP.html"><code>OSHP</code></a></td><td>ShipType = TrnspCode</td></tr>
+<tr><td><code>ProjectCod</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>ProjectCod = PrjCode</td></tr>
+<tr><td><code>DunTerm</code></td><td><a href="ODUT.html"><code>ODUT</code></a></td><td>DunTerm = TermCode</td></tr>
+<tr><td><code>LangCode</code></td><td><a href="OLNG.html"><code>OLNG</code></a></td><td>LangCode = Code</td></tr>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+<tr><td><code>VatGroup</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroup = Code</td></tr>
+<tr><td><code>WTCode</code></td><td><a href="OWHT.html"><code>OWHT</code></a></td><td>WTCode = WTCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="ITR1.html"><code>ITR1</code></a>, <a href="CRD1.html"><code>CRD1</code></a>, <a href="CRD2.html"><code>CRD2</code></a>, <a href="CRD3.html"><code>CRD3</code></a>, <a href="CRD4.html"><code>CRD4</code></a>, <a href="CRD5.html"><code>CRD5</code></a>, <a href="CRD7.html"><code>CRD7</code></a>, <a href="CRD8.html"><code>CRD8</code></a>, <a href="OCRB.html"><code>OCRB</code></a>, <a href="OCPR.html"><code>OCPR</code></a>, <a href="OTBP.html"><code>OTBP</code></a>, <a href="CRDC.html"><code>CRDC</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="OCSI.html"><code>OCSI</code></a>, <a href="CSI1.html"><code>CSI1</code></a>, <a href="OCSV.html"><code>OCSV</code></a>, <a href="CSV1.html"><code>CSV1</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="OCPI.html"><code>OCPI</code></a>, <a href="CPI1.html"><code>CPI1</code></a>, <a href="OCPV.html"><code>OCPV</code></a>, <a href="CPV1.html"><code>CPV1</code></a>, <a href="OITM.html"><code>OITM</code></a>, <a href="OINM.html"><code>OINM</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="OITL.html"><code>OITL</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="ITM2.html"><code>ITM2</code></a>, <a href="OSCN.html"><code>OSCN</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="OSPP.html"><code>OSPP</code></a>, <a href="SPP1.html"><code>SPP1</code></a>, <a href="SPP2.html"><code>SPP2</code></a>, <a href="OSPG.html"><code>OSPG</code></a>, <a href="CPN1.html"><code>CPN1</code></a>, <a href="CPN3.html"><code>CPN3</code></a>, <a href="TGG1.html"><code>TGG1</code></a>, <a href="OOAT.html"><code>OOAT</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OPDF.html"><code>OPDF</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="OCRH.html"><code>OCRH</code></a>, <a href="OCRV.html"><code>OCRV</code></a>, <a href="PWZ1.html"><code>PWZ1</code></a>, <a href="PWZ3.html"><code>PWZ3</code></a>, <a href="PWZ4.html"><code>PWZ4</code></a>, <a href="OCHD.html"><code>OCHD</code></a>, <a href="PWZ5.html"><code>PWZ5</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="ORSC.html"><code>ORSC</code></a>, <a href="OWKO.html"><code>OWKO</code></a>, <a href="ORCM.html"><code>ORCM</code></a>, <a href="RSC5.html"><code>RSC5</code></a>, <a href="DWZ1.html"><code>DWZ1</code></a>, <a href="DWZ3.html"><code>DWZ3</code></a>, <a href="OIPF.html"><code>OIPF</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="OINS.html"><code>OINS</code></a>, <a href="OCTR.html"><code>OCTR</code></a>, <a href="INS1.html"><code>INS1</code></a>, <a href="OOPR.html"><code>OOPR</code></a>, <a href="OPR2.html"><code>OPR2</code></a>, <a href="OPRT.html"><code>OPRT</code></a>, <a href="OCLG.html"><code>OCLG</code></a>, <a href="OPMG.html"><code>OPMG</code></a>, <a href="OBPL.html"><code>OBPL</code></a>, <a href="OEML.html"><code>OEML</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="ACRD.html"><code>ACRD</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/02-is-ortaklari.md#ocrd">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OCRD.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

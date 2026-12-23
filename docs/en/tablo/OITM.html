@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OITM table: Item master data: material, service and fixed asset records | SAP Business One</title>
+<meta name="description" content="SAP Business One table OITM: Item master data: material, service and fixed asset records. Descriptions and types of its 326 fields: ItemCode, ItemName, FrgnName, ItmsGrpCod, ItemType, CodeBars.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITM.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OITM.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITM.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OITM", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OITM.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
+<h1><code>OITM</code> table</h1>
+<p>Item master data: material, service and fixed asset records. Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p class="not"><code>OnHand</code>, <code>IsCommited</code> and <code>OnOrder</code> are totals over all warehouses. Quantities per warehouse are in <code>OITW</code>.</p>
+<p class="not">Available quantity: <code>OnHand - IsCommited + OnOrder</code>.</p>
+<p>Primary key: <code>ItemCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ItemCode</code></td><td>Item code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ItemName</code></td><td>Item name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FrgnName</code></td><td>Name in the foreign language</td><td>nvarchar (100)</td></tr>
+<tr><td><code>ItmsGrpCod</code></td><td>Item group number</td><td>smallint</td></tr>
+<tr><td><code>ItemType</code></td><td>Item type (I: Item, L: Labor, T: Travel, F: Fixed asset)</td><td>char (1)</td></tr>
+<tr><td><code>CodeBars</code></td><td>Default bar code</td><td>nvarchar (254)</td></tr>
+<tr><td><code>InvntItem</code></td><td>Inventory item? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>SellItem</code></td><td>Sales item? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PrchseItem</code></td><td>Purchase item? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>OnHand</code></td><td>Quantity in stock (all warehouses)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsCommited</code></td><td>Quantity committed to customer orders and production</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OnOrder</code></td><td>Quantity ordered from vendors and production</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AvgPrice</code></td><td>Unit cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>StockValue</code></td><td>Total inventory value</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LastPurPrc</code></td><td>Last purchase price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LastPurCur</code></td><td>Currency of the last purchase price</td><td>nvarchar (3)</td></tr>
+<tr><td><code>LastPurDat</code></td><td>Last purchase date</td><td>datetime</td></tr>
+<tr><td><code>LstEvlPric</code></td><td>Last calculated cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LstEvlDate</code></td><td>Date of the last cost calculation</td><td>datetime</td></tr>
+<tr><td><code>EvalSystem</code></td><td>Valuation method (A: Moving average, F: FIFO, S: Standard, B: Serial/batch)</td><td>char (1)</td></tr>
+<tr><td><code>ByWh</code></td><td>Manage inventory levels by warehouse? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>GLMethod</code></td><td>Where the G/L account comes from (W: Warehouse, C: Item group, L: Item)</td><td>char (1)</td></tr>
+<tr><td><code>ManBtchNum</code></td><td>Managed by batches? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ManSerNum</code></td><td>Managed by serial numbers? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>MngMethod</code></td><td>Serial/batch management method (A: On every transaction, R: On release only)</td><td>char (1)</td></tr>
+<tr><td><code>DfltWH</code></td><td>Default warehouse</td><td>nvarchar (8)</td></tr>
+<tr><td><code>CardCode</code></td><td>Preferred vendor</td><td>nvarchar (15)</td></tr>
+<tr><td><code>SuppCatNum</code></td><td>Manufacturer catalog number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>FirmCode</code></td><td>Manufacturer number</td><td>smallint</td></tr>
+<tr><td><code>VatGourpSa</code></td><td>Sales tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatGroupPu</code></td><td>Purchasing tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VATLiable</code></td><td>Taxable? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>InvntryUom</code></td><td>Inventory unit of measure name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SalUnitMsr</code></td><td>Sales unit of measure name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumInSale</code></td><td>Inventory units per sales unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SalPackMsr</code></td><td>Sales packaging name</td><td>nvarchar (30)</td></tr>
+<tr><td><code>SalPackUn</code></td><td>Quantity per sales package</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BuyUnitMsr</code></td><td>Purchasing unit of measure name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumInBuy</code></td><td>Inventory units per purchasing unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>UgpEntry</code></td><td>Internal number of the unit of measure group</td><td>int</td></tr>
+<tr><td><code>IUoMEntry</code></td><td>Internal number of the inventory unit of measure</td><td>int</td></tr>
+<tr><td><code>SUoMEntry</code></td><td>Internal number of the sales unit of measure</td><td>int</td></tr>
+<tr><td><code>PUoMEntry</code></td><td>Internal number of the purchasing unit of measure</td><td>int</td></tr>
+<tr><td><code>MinLevel</code></td><td>Minimum inventory level</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MaxLevel</code></td><td>Maximum inventory level</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReorderQty</code></td><td>Reorder quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PlaningSys</code></td><td>Planning method (M: MRP, N: None)</td><td>char (1)</td></tr>
+<tr><td><code>PrcrmntMtd</code></td><td>Procurement method (B: Buy, M: Make)</td><td>char (1)</td></tr>
+<tr><td><code>OrdrMulti</code></td><td>Order multiple</td><td>numeric (19,6)</td></tr>
+<tr><td><code>MinOrdrQty</code></td><td>Minimum order quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LeadTime</code></td><td>Lead time (days)</td><td>int</td></tr>
+<tr><td><code>OrdrIntrvl</code></td><td>Order interval</td><td>smallint</td></tr>
+<tr><td><code>TreeType</code></td><td>BOM type (N: No BOM, P: Production, S: Sales, A: Assembly, T: Template)</td><td>char (1)</td></tr>
+<tr><td><code>IssueMthd</code></td><td>Issue method for production (M: Manual, B: Backflush)</td><td>char (1)</td></tr>
+<tr><td><code>Phantom</code></td><td>Phantom item? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>CstGrpCode</code></td><td>Customs group</td><td>smallint</td></tr>
+<tr><td><code>CountryOrg</code></td><td>Country of origin</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ShipType</code></td><td>Shipping type</td><td>smallint</td></tr>
+<tr><td><code>SWeight1</code></td><td>Weight of the sales unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SVolume</code></td><td>Volume of the sales unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SLength1</code></td><td>Length of the sales unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SWidth1</code></td><td>Width of the sales unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SHeight1</code></td><td>Height of the sales unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AssetItem</code></td><td>Fixed asset? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>AssetClass</code></td><td>Asset class</td><td>nvarchar (20)</td></tr>
+<tr><td><code>AssetGroup</code></td><td>Asset group</td><td>nvarchar (15)</td></tr>
+<tr><td><code>InventryNo</code></td><td>Fixed asset inventory number</td><td>nvarchar (12)</td></tr>
+<tr><td><code>AssetSerNo</code></td><td>Fixed asset serial number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>Employee</code></td><td>Employee using the fixed asset</td><td>int</td></tr>
+<tr><td><code>Technician</code></td><td>Technician in charge</td><td>int</td></tr>
+<tr><td><code>Location</code></td><td>Location of the asset</td><td>int</td></tr>
+<tr><td><code>CapDate</code></td><td>Capitalization date</td><td>datetime</td></tr>
+<tr><td><code>validFor</code></td><td>Active? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>validFrom</code></td><td>Start of the active period</td><td>datetime</td></tr>
+<tr><td><code>validTo</code></td><td>End of the active period</td><td>datetime</td></tr>
+<tr><td><code>frozenFor</code></td><td>Inactive? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>frozenFrom</code></td><td>Start of the inactive period</td><td>datetime</td></tr>
+<tr><td><code>QryGroup1</code></td><td>Is property 1 selected? (Y/N); continues up to 64</td><td>char (1)</td></tr>
+<tr><td><code>SWW</code></td><td>Additional identifier</td><td>nvarchar (16)</td></tr>
+<tr><td><code>UserText</code></td><td>Notes</td><td>ntext</td></tr>
+<tr><td><code>PicturName</code></td><td>Picture file</td><td>nvarchar (200)</td></tr>
+<tr><td><code>NoDiscount</code></td><td>Exclude from discounts? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Deleted</code></td><td>Deletion flag</td><td>char (1)</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+<tr><td><code>DocEntry</code></td><td>Internal number of the record</td><td>int</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>IncomeAcct</code></td><td>Revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExmptIncom</code></td><td>Tax-exempt revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CustomPer</code></td><td>Customs rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Canceled</code></td><td>Canceled? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>MnufctTime</code></td><td>Production time (days)</td><td>int</td></tr>
+<tr><td><code>WholSlsTax</code></td><td>Wholesale tax rate (%)</td><td>char (1)</td></tr>
+<tr><td><code>RetilrTax</code></td><td>Retail tax rate (%)</td><td>char (1)</td></tr>
+<tr><td><code>SpcialDisc</code></td><td>Special discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DscountCod</code></td><td>Discount code</td><td>smallint</td></tr>
+<tr><td><code>TrackSales</code></td><td>Sales tracked?</td><td>char (1)</td></tr>
+<tr><td><code>Consig</code></td><td>Consignment quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>QueryGroup</code></td><td>Combined value of the properties</td><td>int</td></tr>
+<tr><td><code>Counted</code></td><td>Counted quantity</td><td>numeric (19,6)</td></tr>
+<tr><td><code>OpenBlnc</code></td><td>Opening stock</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FREE</code></td><td>Free of charge?</td><td>char (1)</td></tr>
+<tr><td><code>Transfered</code></td><td>Transferred to the next year? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BlncTrnsfr</code></td><td>Balance transferred to the next year?</td><td>char (1)</td></tr>
+<tr><td><code>SerialNum</code></td><td>Serial number (text)</td><td>nvarchar (17)</td></tr>
+<tr><td><code>CommisPcnt</code></td><td>Item commission rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CommisSum</code></td><td>Item commission amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CommisGrp</code></td><td>Commission group</td><td>smallint</td></tr>
+<tr><td><code>TreeQty</code></td><td>Production quantity in the BOM</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExitCur</code></td><td>Currency of the issue price</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ExitPrice</code></td><td>Issue price</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExitWH</code></td><td>Issue warehouse</td><td>nvarchar (8)</td></tr>
+<tr><td><code>WasCounted</code></td><td>Counted? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>SHght1Unit</code></td><td>Unit of sales unit height 1</td><td>smallint</td></tr>
+<tr><td><code>SHeight2</code></td><td>Sales unit height 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SHght2Unit</code></td><td>Unit of sales unit height 2</td><td>smallint</td></tr>
+<tr><td><code>SWdth1Unit</code></td><td>Unit of sales unit width 1</td><td>smallint</td></tr>
+<tr><td><code>SWidth2</code></td><td>Sales unit width 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SWdth2Unit</code></td><td>Unit of sales unit width 2</td><td>smallint</td></tr>
+<tr><td><code>SLen1Unit</code></td><td>Unit of sales unit length 1</td><td>smallint</td></tr>
+<tr><td><code>Slength2</code></td><td>Sales unit length 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SLen2Unit</code></td><td>Unit of sales unit length 2</td><td>smallint</td></tr>
+<tr><td><code>SVolUnit</code></td><td>Unit of the sales unit volume</td><td>smallint</td></tr>
+<tr><td><code>SWght1Unit</code></td><td>Unit of sales unit weight 1</td><td>smallint</td></tr>
+<tr><td><code>SWeight2</code></td><td>Sales unit weight 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SWght2Unit</code></td><td>Unit of sales unit weight 2</td><td>smallint</td></tr>
+<tr><td><code>BHeight1</code></td><td>Purchasing unit height 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BHght1Unit</code></td><td>Unit of purchasing unit height 1</td><td>smallint</td></tr>
+<tr><td><code>BHeight2</code></td><td>Purchasing unit height 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BHght2Unit</code></td><td>Unit of purchasing unit height 2</td><td>smallint</td></tr>
+<tr><td><code>BWidth1</code></td><td>Purchasing unit width 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BWdth1Unit</code></td><td>Unit of purchasing unit width 1</td><td>smallint</td></tr>
+<tr><td><code>BWidth2</code></td><td>Purchasing unit width 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BWdth2Unit</code></td><td>Unit of purchasing unit width 2</td><td>smallint</td></tr>
+<tr><td><code>BLength1</code></td><td>Purchasing unit length 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BLen1Unit</code></td><td>Unit of purchasing unit length 1</td><td>smallint</td></tr>
+<tr><td><code>Blength2</code></td><td>Purchasing unit length 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BLen2Unit</code></td><td>Unit of purchasing unit length 2</td><td>smallint</td></tr>
+<tr><td><code>BVolume</code></td><td>Purchasing unit volume</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BVolUnit</code></td><td>Unit of the purchasing unit volume</td><td>smallint</td></tr>
+<tr><td><code>BWeight1</code></td><td>Purchasing unit weight 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BWght1Unit</code></td><td>Unit of purchasing unit weight 1</td><td>smallint</td></tr>
+<tr><td><code>BWeight2</code></td><td>Purchasing unit weight 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BWght2Unit</code></td><td>Unit of purchasing unit weight 2</td><td>smallint</td></tr>
+<tr><td><code>FixCurrCms</code></td><td>Currency of the fixed commission</td><td>nvarchar (3)</td></tr>
+<tr><td><code>LstSalDate</code></td><td>Last sales date</td><td>datetime</td></tr>
+<tr><td><code>QryGroup2</code></td><td>Is property 2 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup3</code></td><td>Is property 3 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup4</code></td><td>Is property 4 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup5</code></td><td>Is property 5 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup6</code></td><td>Is property 6 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup7</code></td><td>Is property 7 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup8</code></td><td>Is property 8 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup9</code></td><td>Is property 9 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup10</code></td><td>Is property 10 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup11</code></td><td>Is property 11 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup12</code></td><td>Is property 12 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup13</code></td><td>Is property 13 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup14</code></td><td>Is property 14 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup15</code></td><td>Is property 15 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup16</code></td><td>Is property 16 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup17</code></td><td>Is property 17 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup18</code></td><td>Is property 18 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup19</code></td><td>Is property 19 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup20</code></td><td>Is property 20 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup21</code></td><td>Is property 21 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup22</code></td><td>Is property 22 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup23</code></td><td>Is property 23 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup24</code></td><td>Is property 24 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup25</code></td><td>Is property 25 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup26</code></td><td>Is property 26 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup27</code></td><td>Is property 27 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup28</code></td><td>Is property 28 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup29</code></td><td>Is property 29 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup30</code></td><td>Is property 30 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup31</code></td><td>Is property 31 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup32</code></td><td>Is property 32 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup33</code></td><td>Is property 33 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup34</code></td><td>Is property 34 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup35</code></td><td>Is property 35 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup36</code></td><td>Is property 36 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup37</code></td><td>Is property 37 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup38</code></td><td>Is property 38 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup39</code></td><td>Is property 39 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup40</code></td><td>Is property 40 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup41</code></td><td>Is property 41 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup42</code></td><td>Is property 42 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup43</code></td><td>Is property 43 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup44</code></td><td>Is property 44 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup45</code></td><td>Is property 45 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup46</code></td><td>Is property 46 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup47</code></td><td>Is property 47 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup48</code></td><td>Is property 48 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup49</code></td><td>Is property 49 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup50</code></td><td>Is property 50 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup51</code></td><td>Is property 51 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup52</code></td><td>Is property 52 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup53</code></td><td>Is property 53 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup54</code></td><td>Is property 54 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup55</code></td><td>Is property 55 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup56</code></td><td>Is property 56 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup57</code></td><td>Is property 57 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup58</code></td><td>Is property 58 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup59</code></td><td>Is property 59 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup60</code></td><td>Is property 60 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup61</code></td><td>Is property 61 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup62</code></td><td>Is property 62 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup63</code></td><td>Is property 63 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>QryGroup64</code></td><td>Is property 64 selected? (Y/N)</td><td>char (1)</td></tr>
+<tr><td><code>ExportCode</code></td><td>Export code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>SalFactor1</code></td><td>Sales quantity factor 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SalFactor2</code></td><td>Sales quantity factor 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SalFactor3</code></td><td>Sales quantity factor 3</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SalFactor4</code></td><td>Sales quantity factor 4</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PurFactor1</code></td><td>Purchasing quantity factor 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PurFactor2</code></td><td>Purchasing quantity factor 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PurFactor3</code></td><td>Purchasing quantity factor 3</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PurFactor4</code></td><td>Purchasing quantity factor 4</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SalFormula</code></td><td>Sales quantity formula</td><td>nvarchar (40)</td></tr>
+<tr><td><code>PurFormula</code></td><td>Purchasing quantity formula</td><td>nvarchar (40)</td></tr>
+<tr><td><code>PurPackMsr</code></td><td>Unit of the purchasing package</td><td>nvarchar (30)</td></tr>
+<tr><td><code>PurPackUn</code></td><td>Quantity per purchasing package</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SCNCounter</code></td><td>Catalog number counter (technical)</td><td>smallint</td></tr>
+<tr><td><code>ManOutOnly</code></td><td>Serial number tracked on release only?</td><td>char (1)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>frozenTo</code></td><td>End of the inactive period</td><td>datetime</td></tr>
+<tr><td><code>BlockOut</code></td><td>Serial number mandatory on release?</td><td>char (1)</td></tr>
+<tr><td><code>ValidComm</code></td><td>Active status remarks</td><td>nvarchar (30)</td></tr>
+<tr><td><code>FrozenComm</code></td><td>Inactive status remarks</td><td>nvarchar (30)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ExpensAcct</code></td><td>Expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrgnInAcct</code></td><td>Foreign revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ECInAcct</code></td><td>EU revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>FrgnExpAcc</code></td><td>Foreign expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ECExpAcc</code></td><td>EU expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TaxType</code></td><td>Tax type</td><td>char (1)</td></tr>
+<tr><td><code>WarrntTmpl</code></td><td>Warranty (contract) template</td><td>nvarchar (20)</td></tr>
+<tr><td><code>BaseUnit</code></td><td>Base unit name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>FREE1</code></td><td>Yield (%)</td><td>char (1)</td></tr>
+<tr><td><code>PricingPrc</code></td><td>Pricing percentage (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ReorderPnt</code></td><td>Reorder point</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IndirctTax</code></td><td>Subject to indirect tax?</td><td>char (1)</td></tr>
+<tr><td><code>TaxCodeAR</code></td><td>Sales tax code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>TaxCodeAP</code></td><td>Purchasing tax code</td><td>nvarchar (8)</td></tr>
+<tr><td><code>OSvcCode</code></td><td>Outgoing service code (Brazil)</td><td>int</td></tr>
+<tr><td><code>ISvcCode</code></td><td>Incoming service code (Brazil)</td><td>int</td></tr>
+<tr><td><code>ServiceGrp</code></td><td>Service group (Brazil)</td><td>int</td></tr>
+<tr><td><code>NCMCode</code></td><td>Goods classification code (Brazil, NCM)</td><td>int</td></tr>
+<tr><td><code>MatType</code></td><td>Material type (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>MatGrp</code></td><td>Material group (Brazil)</td><td>int</td></tr>
+<tr><td><code>ProductSrc</code></td><td>Product source (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ServiceCtg</code></td><td>Service category (India)</td><td>int</td></tr>
+<tr><td><code>ItemClass</code></td><td>Service or material</td><td>char (1)</td></tr>
+<tr><td><code>Excisable</code></td><td>Subject to excise duty? (India)</td><td>char (1)</td></tr>
+<tr><td><code>ChapterID</code></td><td>Customs tariff chapter (India)</td><td>int</td></tr>
+<tr><td><code>NotifyASN</code></td><td>Serial number of the exemption notification (India)</td><td>nvarchar (40)</td></tr>
+<tr><td><code>ProAssNum</code></td><td>Provisional assessment number (India)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>AssblValue</code></td><td>Assessable value (India)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DNFEntry</code></td><td>Internal number of the DNF code (Brazil)</td><td>int</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>Spec</code></td><td>Item specification</td><td>nvarchar (30)</td></tr>
+<tr><td><code>TaxCtg</code></td><td>Tax category</td><td>nvarchar (4)</td></tr>
+<tr><td><code>Number</code></td><td>Number</td><td>int</td></tr>
+<tr><td><code>FuelCode</code></td><td>Fuel code (Brazil)</td><td>int</td></tr>
+<tr><td><code>BeverTblC</code></td><td>Beverage table code (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>BeverGrpC</code></td><td>Beverage group code (Brazil)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>BeverTM</code></td><td>Beverage brand (Brazil)</td><td>int</td></tr>
+<tr><td><code>Attachment</code></td><td>Attachment path</td><td>ntext</td></tr>
+<tr><td><code>ToleranDay</code></td><td>Tolerance days</td><td>int</td></tr>
+<tr><td><code>IssuePriBy</code></td><td>Issue priority (serial/batch or bin)</td><td>smallint</td></tr>
+<tr><td><code>StatAsset</code></td><td>Does the asset belong to the company?</td><td>char (1)</td></tr>
+<tr><td><code>Cession</code></td><td>Given for use free of charge?</td><td>char (1)</td></tr>
+<tr><td><code>DeacAftUL</code></td><td>Deactivate at the end of the useful life?</td><td>char (1)</td></tr>
+<tr><td><code>AsstStatus</code></td><td>Status of the fixed asset (such as new, active or inactive)</td><td>char (1)</td></tr>
+<tr><td><code>AcqDate</code></td><td>Acquisition date</td><td>datetime</td></tr>
+<tr><td><code>RetDate</code></td><td>Retirement date</td><td>datetime</td></tr>
+<tr><td><code>GLPickMeth</code></td><td>How the G/L account is chosen</td><td>char (1)</td></tr>
+<tr><td><code>MgrByQty</code></td><td>Asset managed by quantity?</td><td>char (1)</td></tr>
+<tr><td><code>AssetRmk1</code></td><td>Asset remarks 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AssetRmk2</code></td><td>Asset remarks 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>AssetAmnt1</code></td><td>Asset amount 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AssetAmnt2</code></td><td>Asset amount 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DeprGroup</code></td><td>Depreciation group</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CntUnitMsr</code></td><td>Counting unit of measure name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>NumInCnt</code></td><td>Inventory units per counting unit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>INUoMEntry</code></td><td>Internal number of the counting unit of measure</td><td>int</td></tr>
+<tr><td><code>OneBOneRec</code></td><td>Open a separate batch for each receipt?</td><td>char (1)</td></tr>
+<tr><td><code>RuleCode</code></td><td>Validation rule code</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ScsCode</code></td><td>Standard commodity class code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>SpProdType</code></td><td>Special product type</td><td>nvarchar (2)</td></tr>
+<tr><td><code>IWeight1</code></td><td>Inventory unit weight 1</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IWght1Unit</code></td><td>Unit of inventory unit weight 1</td><td>smallint</td></tr>
+<tr><td><code>IWeight2</code></td><td>Inventory unit weight 2</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IWght2Unit</code></td><td>Unit of inventory unit weight 2</td><td>smallint</td></tr>
+<tr><td><code>CompoWH</code></td><td>Warehouse from which production components are taken</td><td>char (1)</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Time of the last change (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>VirtAstItm</code></td><td>Virtual fixed asset?</td><td>char (1)</td></tr>
+<tr><td><code>SouVirAsst</code></td><td>Source virtual fixed asset</td><td>nvarchar (50)</td></tr>
+<tr><td><code>InCostRoll</code></td><td>Include in the production cost rollup?</td><td>char (1)</td></tr>
+<tr><td><code>PrdStdCst</code></td><td>Standard production cost</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EnAstSeri</code></td><td>Serial number mandatory for the fixed asset?</td><td>char (1)</td></tr>
+<tr><td><code>LinkRsc</code></td><td>Linked production resource</td><td>nvarchar (50)</td></tr>
+<tr><td><code>OnHldPert</code></td><td>Retained capital goods tax rate (India)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>onHldLimt</code></td><td>Retained capital goods tax limit (India)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PriceUnit</code></td><td>Unit of measure to which the price applies</td><td>int</td></tr>
+<tr><td><code>GSTRelevnt</code></td><td>Subject to goods and services tax? (India)</td><td>char (1)</td></tr>
+<tr><td><code>SACEntry</code></td><td>Internal number of the service accounting code (India)</td><td>int</td></tr>
+<tr><td><code>GstTaxCtg</code></td><td>Goods and services tax class (India)</td><td>char (1)</td></tr>
+<tr><td><code>AssVal4WTR</code></td><td>Assessable value in transfers (India)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExcImpQUoM</code></td><td>Unit of measure of the imported quantity</td><td>int</td></tr>
+<tr><td><code>ExcFixAmnt</code></td><td>Fixed excise duty amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExcRate</code></td><td>Excise duty rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SOIExc</code></td><td>Subject to excise duty in the import declaration?</td><td>char (1)</td></tr>
+<tr><td><code>TNVED</code></td><td>Customs commodity code (Russia)</td><td>nvarchar (10)</td></tr>
+<tr><td><code>Imported</code></td><td>Imported item?</td><td>char (1)</td></tr>
+<tr><td><code>AutoBatch</code></td><td>Assign batch numbers automatically?</td><td>char (1)</td></tr>
+<tr><td><code>CstmActing</code></td><td>Does the buyer calculate the tax?</td><td>char (1)</td></tr>
+<tr><td><code>DataVers</code></td><td>Data version (technical)</td><td>int</td></tr>
+<tr><td><code>LegalText</code></td><td>Legal text</td><td>nvarchar</td></tr>
+<tr><td><code>QRCodeSrc</code></td><td>Source text of the QR code</td><td>ntext</td></tr>
+<tr><td><code>Traceable</code></td><td>Traceable product?</td><td>char</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItmsGrpCod</code></td><td><a href="OITB.html"><code>OITB</code></a></td><td>ItmsGrpCod = ItmsGrpCod</td></tr>
+<tr><td><code>LastPurCur</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>LastPurCur = CurrCode</td></tr>
+<tr><td><code>DfltWH</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>DfltWH = WhsCode</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>FirmCode</code></td><td><a href="OMRC.html"><code>OMRC</code></a></td><td>FirmCode = FirmCode</td></tr>
+<tr><td><code>VatGourpSa</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGourpSa = Code</td></tr>
+<tr><td><code>VatGroupPu</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroupPu = Code</td></tr>
+<tr><td><code>UgpEntry</code></td><td><a href="OUGP.html"><code>OUGP</code></a></td><td>UgpEntry = UgpEntry</td></tr>
+<tr><td><code>IUoMEntry</code></td><td><a href="OUOM.html"><code>OUOM</code></a></td><td>IUoMEntry = UomEntry</td></tr>
+<tr><td><code>CstGrpCode</code></td><td><a href="OARG.html"><code>OARG</code></a></td><td>CstGrpCode = CstGrpCode</td></tr>
+<tr><td><code>ShipType</code></td><td><a href="OSHP.html"><code>OSHP</code></a></td><td>ShipType = TrnspCode</td></tr>
+<tr><td><code>AssetClass</code></td><td><a href="OACS.html"><code>OACS</code></a></td><td>AssetClass = Code</td></tr>
+<tr><td><code>AssetGroup</code></td><td><a href="OAGS.html"><code>OAGS</code></a></td><td>AssetGroup = Code</td></tr>
+<tr><td><code>Employee</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>Employee = empID</td></tr>
+<tr><td><code>Location</code></td><td><a href="OLCT.html"><code>OLCT</code></a></td><td>Location = Code</td></tr>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="OGAR.html"><code>OGAR</code></a>, <a href="GPA1.html"><code>GPA1</code></a>, <a href="QUT1.html"><code>QUT1</code></a>, <a href="QUT8.html"><code>QUT8</code></a>, <a href="QUT19.html"><code>QUT19</code></a>, <a href="RDR1.html"><code>RDR1</code></a>, <a href="RDR8.html"><code>RDR8</code></a>, <a href="RDR19.html"><code>RDR19</code></a>, <a href="RDR14.html"><code>RDR14</code></a>, <a href="DLN1.html"><code>DLN1</code></a>, <a href="DLN8.html"><code>DLN8</code></a>, <a href="DLN19.html"><code>DLN19</code></a>, <a href="DLN14.html"><code>DLN14</code></a>, <a href="RRR1.html"><code>RRR1</code></a>, <a href="RRR8.html"><code>RRR8</code></a>, <a href="RRR19.html"><code>RRR19</code></a>, <a href="RDN1.html"><code>RDN1</code></a>, <a href="RDN8.html"><code>RDN8</code></a>, <a href="RDN19.html"><code>RDN19</code></a>, <a href="RDN14.html"><code>RDN14</code></a>, <a href="DPI1.html"><code>DPI1</code></a>, <a href="DPI8.html"><code>DPI8</code></a>, <a href="DPI19.html"><code>DPI19</code></a>, <a href="INV1.html"><code>INV1</code></a>, <a href="INV8.html"><code>INV8</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="INV14.html"><code>INV14</code></a>, <a href="RIN1.html"><code>RIN1</code></a>, <a href="RIN8.html"><code>RIN8</code></a>, <a href="RIN19.html"><code>RIN19</code></a>, <a href="RIN14.html"><code>RIN14</code></a>, <a href="CSI1.html"><code>CSI1</code></a>, <a href="CSV1.html"><code>CSV1</code></a>, <a href="PRQ1.html"><code>PRQ1</code></a>, <a href="PRQ8.html"><code>PRQ8</code></a>, <a href="PRQ19.html"><code>PRQ19</code></a>, <a href="PQT1.html"><code>PQT1</code></a>, <a href="PQT8.html"><code>PQT8</code></a>, <a href="PQT19.html"><code>PQT19</code></a>, <a href="POR1.html"><code>POR1</code></a>, <a href="POR8.html"><code>POR8</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="PDN1.html"><code>PDN1</code></a>, <a href="PDN8.html"><code>PDN8</code></a>, <a href="PDN19.html"><code>PDN19</code></a>, <a href="PRR1.html"><code>PRR1</code></a>, <a href="PRR8.html"><code>PRR8</code></a>, <a href="PRR19.html"><code>PRR19</code></a>, <a href="RPD1.html"><code>RPD1</code></a>, <a href="RPD8.html"><code>RPD8</code></a>, <a href="RPD19.html"><code>RPD19</code></a>, <a href="DPO1.html"><code>DPO1</code></a>, <a href="DPO8.html"><code>DPO8</code></a>, <a href="DPO19.html"><code>DPO19</code></a>, <a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH8.html"><code>PCH8</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="RPC1.html"><code>RPC1</code></a>, <a href="RPC8.html"><code>RPC8</code></a>, <a href="RPC19.html"><code>RPC19</code></a>, <a href="CPI1.html"><code>CPI1</code></a>, <a href="CPV1.html"><code>CPV1</code></a>, <a href="OITW.html"><code>OITW</code></a>, <a href="ITW1.html"><code>ITW1</code></a>, <a href="OINM.html"><code>OINM</code></a>, <a href="OIVL.html"><code>OIVL</code></a>, <a href="OILM.html"><code>OILM</code></a>, <a href="ILM1.html"><code>ILM1</code></a>, <a href="OITL.html"><code>OITL</code></a>, <a href="ITL1.html"><code>ITL1</code></a>, <a href="OBTN.html"><code>OBTN</code></a>, <a href="OBTQ.html"><code>OBTQ</code></a>, <a href="OBTW.html"><code>OBTW</code></a>, <a href="OSRN.html"><code>OSRN</code></a>, <a href="OSRQ.html"><code>OSRQ</code></a>, <a href="OIBT.html"><code>OIBT</code></a>, <a href="OSRI.html"><code>OSRI</code></a>, <a href="OIBQ.html"><code>OIBQ</code></a>, <a href="OBBQ.html"><code>OBBQ</code></a>, <a href="OSBQ.html"><code>OSBQ</code></a>, <a href="INC1.html"><code>INC1</code></a>, <a href="INC3.html"><code>INC3</code></a>, <a href="IQR1.html"><code>IQR1</code></a>, <a href="IQI1.html"><code>IQI1</code></a>, <a href="MRV1.html"><code>MRV1</code></a>, <a href="PKL2.html"><code>PKL2</code></a>, <a href="OBCD.html"><code>OBCD</code></a>, <a href="ITM2.html"><code>ITM2</code></a>, <a href="ITM4.html"><code>ITM4</code></a>, <a href="ITM12.html"><code>ITM12</code></a>, <a href="OALI.html"><code>OALI</code></a>, <a href="OSCN.html"><code>OSCN</code></a>, <a href="ICD1.html"><code>ICD1</code></a>, <a href="IPD1.html"><code>IPD1</code></a>, <a href="IOD1.html"><code>IOD1</code></a>, <a href="IVL2.html"><code>IVL2</code></a>, <a href="OSRW.html"><code>OSRW</code></a>, <a href="OBVL.html"><code>OBVL</code></a>, <a href="ODBN.html"><code>ODBN</code></a>, <a href="ODSN.html"><code>ODSN</code></a>, <a href="ITM10.html"><code>ITM10</code></a>, <a href="IGN1.html"><code>IGN1</code></a>, <a href="IGN8.html"><code>IGN8</code></a>, <a href="IGN19.html"><code>IGN19</code></a>, <a href="IGE1.html"><code>IGE1</code></a>, <a href="IGE8.html"><code>IGE8</code></a>, <a href="IGE19.html"><code>IGE19</code></a>, <a href="WTR1.html"><code>WTR1</code></a>, <a href="WTR8.html"><code>WTR8</code></a>, <a href="WTR19.html"><code>WTR19</code></a>, <a href="WTQ1.html"><code>WTQ1</code></a>, <a href="WTQ8.html"><code>WTQ8</code></a>, <a href="WTQ19.html"><code>WTQ19</code></a>, <a href="ITM1.html"><code>ITM1</code></a>, <a href="ITM9.html"><code>ITM9</code></a>, <a href="OSPP.html"><code>OSPP</code></a>, <a href="SPP1.html"><code>SPP1</code></a>, <a href="SPP2.html"><code>SPP2</code></a>, <a href="CPN2.html"><code>CPN2</code></a>, <a href="OAT1.html"><code>OAT1</code></a>, <a href="OITT.html"><code>OITT</code></a>, <a href="ITT1.html"><code>ITT1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="WOR1.html"><code>WOR1</code></a>, <a href="WKO1.html"><code>WKO1</code></a>, <a href="MSN2.html"><code>MSN2</code></a>, <a href="MSN3.html"><code>MSN3</code></a>, <a href="MSN4.html"><code>MSN4</code></a>, <a href="ORCM.html"><code>ORCM</code></a>, <a href="FCT1.html"><code>FCT1</code></a>, <a href="RSC3.html"><code>RSC3</code></a>, <a href="ITM5.html"><code>ITM5</code></a>, <a href="ITM6.html"><code>ITM6</code></a>, <a href="ITM7.html"><code>ITM7</code></a>, <a href="ITM8.html"><code>ITM8</code></a>, <a href="ITM13.html"><code>ITM13</code></a>, <a href="ODPV.html"><code>ODPV</code></a>, <a href="DRN2.html"><code>DRN2</code></a>, <a href="ACQ1.html"><code>ACQ1</code></a>, <a href="ACD1.html"><code>ACD1</code></a>, <a href="FTR1.html"><code>FTR1</code></a>, <a href="RTI1.html"><code>RTI1</code></a>, <a href="MDP1.html"><code>MDP1</code></a>, <a href="FAR1.html"><code>FAR1</code></a>, <a href="FIX1.html"><code>FIX1</code></a>, <a href="ITM11.html"><code>ITM11</code></a>, <a href="OFAC.html"><code>OFAC</code></a>, <a href="IPF1.html"><code>IPF1</code></a>, <a href="OSCL.html"><code>OSCL</code></a>, <a href="SCL2.html"><code>SCL2</code></a>, <a href="SCL3.html"><code>SCL3</code></a>, <a href="OINS.html"><code>OINS</code></a>, <a href="CTR1.html"><code>CTR1</code></a>, <a href="OSLT.html"><code>OSLT</code></a>, <a href="TSH1.html"><code>TSH1</code></a>, <a href="PMC5.html"><code>PMC5</code></a>, <a href="PQW1.html"><code>PQW1</code></a>, <a href="DRF1.html"><code>DRF1</code></a>, <a href="DRF8.html"><code>DRF8</code></a>, <a href="DRF19.html"><code>DRF19</code></a>, <a href="DRF16.html"><code>DRF16</code></a>, <a href="AITM.html"><code>AITM</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oitm">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OITM.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

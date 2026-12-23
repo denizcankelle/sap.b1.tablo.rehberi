@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBNK table: Bank statement lines | SAP Business One</title>
+<meta name="description" content="SAP Business One table OBNK: Bank statement lines. Descriptions and types of its 25 fields: IdNumber, AcctCode, Sequence, AcctName, DueDate, Ref.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBNK.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OBNK.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBNK.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OBNK", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OBNK.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m7">Banking, Cash, Checks and Bills of Exchange</a></nav>
+<h1><code>OBNK</code> table</h1>
+<p>Bank statement lines. Part of the Banking, Cash, Checks and Bills of Exchange module in the SAP Business One database.</p>
+<p>Primary key: <code>AcctCode, Sequence</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>IdNumber</code></td><td>Internal number of the statement</td><td>int</td></tr>
+<tr><td><code>AcctCode</code></td><td>G/L account code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Sequence</code></td><td>Line order</td><td>int</td></tr>
+<tr><td><code>AcctName</code></td><td>Account name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DueDate</code></td><td>Transaction date</td><td>datetime</td></tr>
+<tr><td><code>Ref</code></td><td>Reference</td><td>nvarchar (27)</td></tr>
+<tr><td><code>Memo</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Memo2</code></td><td>Additional description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>DebAmount</code></td><td>Debit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CredAmnt</code></td><td>Credit (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DebAmntCur</code></td><td>Debit (foreign currency)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>CredAmntCu</code></td><td>Credit (foreign currency)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>balance</code></td><td>Balance</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BankMatch</code></td><td>Reconciliation number</td><td>int</td></tr>
+<tr><td><code>ExternCode</code></td><td>Bank transaction code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>CardCode</code></td><td>Business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Business partner name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>StatemNo</code></td><td>Statement number</td><td>int</td></tr>
+<tr><td><code>PaymCreat</code></td><td>Payment document created? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>LineStatus</code></td><td>Line status</td><td>char (1)</td></tr>
+<tr><td><code>BSLineDate</code></td><td>Posting date in the statement</td><td>datetime</td></tr>
+<tr><td><code>BSValuDate</code></td><td>Value date</td><td>datetime</td></tr>
+<tr><td><code>BPIBAN</code></td><td>IBAN of the business partner</td><td>nvarchar (50)</td></tr>
+<tr><td><code>JDTID</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>PmntID</code></td><td>Internal number of the payment document</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>IdNumber</code></td><td><a href="OBNH.html"><code>OBNH</code></a></td><td>IdNumber = IdNumber</td></tr>
+<tr><td><code>AcctCode</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>AcctCode = AcctCode</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>JDTID</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>JDTID = TransId</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/08-banka.md#obnk">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OBNK.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OEXD table: Freight types used in documents (such as transport and packaging) | SAP Business One</title>
+<meta name="description" content="SAP Business One table OEXD: Freight types used in documents (such as transport and packaging). Descriptions and types of its 15 fields: ExpnsCode, ExpnsName, RevAcct, ExpnsAcct, TaxLiable, VatGroupI.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OEXD.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OEXD.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OEXD.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OEXD", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OEXD.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m11">Imports and Landed Costs</a></nav>
+<h1><code>OEXD</code> table</h1>
+<p>Freight types used in documents (such as transport and packaging). Part of the Imports and Landed Costs module in the SAP Business One database.</p>
+<p class="not">Types of freight added to sales and purchasing documents. The amounts in the document are in child tables 2 and 3.</p>
+<p>Primary key: <code>ExpnsCode</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ExpnsCode</code></td><td>Freight number</td><td>int</td></tr>
+<tr><td><code>ExpnsName</code></td><td>Freight name</td><td>nvarchar (20)</td></tr>
+<tr><td><code>RevAcct</code></td><td>Revenue account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>ExpnsAcct</code></td><td>Expense account</td><td>nvarchar (15)</td></tr>
+<tr><td><code>TaxLiable</code></td><td>Taxable? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>VatGroupI</code></td><td>Output tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>VatGroupO</code></td><td>Input tax group</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DistrbMthd</code></td><td>Method of distribution to the lines</td><td>char (1)</td></tr>
+<tr><td><code>BaseMethod</code></td><td>Method of carrying over to the target document</td><td>char (1)</td></tr>
+<tr><td><code>Stock</code></td><td>Add to the inventory cost?</td><td>char (1)</td></tr>
+<tr><td><code>RevFixSum</code></td><td>Fixed revenue amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpFixSum</code></td><td>Fixed expense amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTLiable</code></td><td>Subject to withholding tax? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>OcrCode</code></td><td>Distribution rule of dimension 1 (cost center)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>RevAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>RevAcct = AcctCode</td></tr>
+<tr><td><code>ExpnsAcct</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>ExpnsAcct = AcctCode</td></tr>
+<tr><td><code>VatGroupI</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroupI = Code</td></tr>
+<tr><td><code>VatGroupO</code></td><td><a href="OVTG.html"><code>OVTG</code></a></td><td>VatGroupO = Code</td></tr>
+<tr><td><code>OcrCode</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode = OcrCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="QUT2.html"><code>QUT2</code></a>, <a href="QUT3.html"><code>QUT3</code></a>, <a href="QUT4.html"><code>QUT4</code></a>, <a href="RDR2.html"><code>RDR2</code></a>, <a href="RDR3.html"><code>RDR3</code></a>, <a href="RDR4.html"><code>RDR4</code></a>, <a href="DLN2.html"><code>DLN2</code></a>, <a href="DLN3.html"><code>DLN3</code></a>, <a href="DLN4.html"><code>DLN4</code></a>, <a href="RRR2.html"><code>RRR2</code></a>, <a href="RRR3.html"><code>RRR3</code></a>, <a href="RRR4.html"><code>RRR4</code></a>, <a href="RDN2.html"><code>RDN2</code></a>, <a href="RDN3.html"><code>RDN3</code></a>, <a href="RDN4.html"><code>RDN4</code></a>, <a href="DPI2.html"><code>DPI2</code></a>, <a href="DPI3.html"><code>DPI3</code></a>, <a href="DPI4.html"><code>DPI4</code></a>, <a href="DPI13.html"><code>DPI13</code></a>, <a href="INV2.html"><code>INV2</code></a>, <a href="INV3.html"><code>INV3</code></a>, <a href="INV4.html"><code>INV4</code></a>, <a href="INV13.html"><code>INV13</code></a>, <a href="RIN2.html"><code>RIN2</code></a>, <a href="RIN3.html"><code>RIN3</code></a>, <a href="RIN4.html"><code>RIN4</code></a>, <a href="RIN13.html"><code>RIN13</code></a>, <a href="PRQ2.html"><code>PRQ2</code></a>, <a href="PRQ3.html"><code>PRQ3</code></a>, <a href="PRQ4.html"><code>PRQ4</code></a>, <a href="PQT2.html"><code>PQT2</code></a>, <a href="PQT3.html"><code>PQT3</code></a>, <a href="PQT4.html"><code>PQT4</code></a>, <a href="POR2.html"><code>POR2</code></a>, <a href="POR3.html"><code>POR3</code></a>, <a href="POR4.html"><code>POR4</code></a>, <a href="PDN2.html"><code>PDN2</code></a>, <a href="PDN3.html"><code>PDN3</code></a>, <a href="PDN4.html"><code>PDN4</code></a>, <a href="PRR2.html"><code>PRR2</code></a>, <a href="PRR3.html"><code>PRR3</code></a>, <a href="PRR4.html"><code>PRR4</code></a>, <a href="RPD2.html"><code>RPD2</code></a>, <a href="RPD3.html"><code>RPD3</code></a>, <a href="RPD4.html"><code>RPD4</code></a>, <a href="DPO2.html"><code>DPO2</code></a>, <a href="DPO3.html"><code>DPO3</code></a>, <a href="DPO4.html"><code>DPO4</code></a>, <a href="DPO13.html"><code>DPO13</code></a>, <a href="PCH2.html"><code>PCH2</code></a>, <a href="PCH3.html"><code>PCH3</code></a>, <a href="PCH4.html"><code>PCH4</code></a>, <a href="PCH13.html"><code>PCH13</code></a>, <a href="RPC2.html"><code>RPC2</code></a>, <a href="RPC3.html"><code>RPC3</code></a>, <a href="RPC4.html"><code>RPC4</code></a>, <a href="RPC13.html"><code>RPC13</code></a>, <a href="IGN2.html"><code>IGN2</code></a>, <a href="IGN3.html"><code>IGN3</code></a>, <a href="IGN4.html"><code>IGN4</code></a>, <a href="IGE2.html"><code>IGE2</code></a>, <a href="IGE3.html"><code>IGE3</code></a>, <a href="IGE4.html"><code>IGE4</code></a>, <a href="WTR2.html"><code>WTR2</code></a>, <a href="WTR3.html"><code>WTR3</code></a>, <a href="WTR4.html"><code>WTR4</code></a>, <a href="WTQ2.html"><code>WTQ2</code></a>, <a href="WTQ3.html"><code>WTQ3</code></a>, <a href="WTQ4.html"><code>WTQ4</code></a>, <a href="DRF2.html"><code>DRF2</code></a>, <a href="DRF3.html"><code>DRF3</code></a>, <a href="DRF4.html"><code>DRF4</code></a>, <a href="AEXD.html"><code>AEXD</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/12-ithalat.md#oexd">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OEXD.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

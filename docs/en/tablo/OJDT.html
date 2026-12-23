@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OJDT table: Journal entry header | SAP Business One</title>
+<meta name="description" content="SAP Business One table OJDT: Journal entry header. Descriptions and types of its 113 fields: TransId, Number, Series, TransType, CreatedBy, BaseRef.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OJDT.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OJDT.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OJDT.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OJDT", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OJDT.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
+<h1><code>OJDT</code> table</h1>
+<p>Journal entry header. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p class="not">The accounting entries of all documents are collected here. Find the source document by its type in <code>TransType</code> and its internal number in <code>CreatedBy</code>.</p>
+<p class="not"><code>Number</code> is the entry number shown on screen; <code>TransId</code> is the internal number that links the tables.</p>
+<p>Primary key: <code>TransId</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>TransId</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>Number</code></td><td>Journal entry number</td><td>int</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>TransType</code></td><td>Object type of the transaction (such as 13: A/R invoice, 24: Incoming payment, 30: Manual journal entry)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedBy</code></td><td>Internal number of the document that created the transaction</td><td>int</td></tr>
+<tr><td><code>BaseRef</code></td><td>Number of the document that created the transaction</td><td>nvarchar (11)</td></tr>
+<tr><td><code>RefDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DueDate</code></td><td>Due date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>VatDate</code></td><td>VAT date</td><td>datetime</td></tr>
+<tr><td><code>Memo</code></td><td>Remarks or description</td><td>nvarchar (50)</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Ref3</code></td><td>Reference 3</td><td>nvarchar (27)</td></tr>
+<tr><td><code>LocTotal</code></td><td>Journal entry total (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FcTotal</code></td><td>Journal entry total (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysTotal</code></td><td>Journal entry total (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TransCurr</code></td><td>Currency of the journal entry</td><td>nvarchar (3)</td></tr>
+<tr><td><code>TransRate</code></td><td>Exchange rate of the journal entry</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TransCode</code></td><td>Transaction code</td><td>nvarchar (4)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Indicator</code></td><td>Indicator</td><td>nvarchar (2)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>AdjTran</code></td><td>Adjustment entry? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>AutoStorno</code></td><td>Automatic reversal? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>StornoDate</code></td><td>Reversal date</td><td>datetime</td></tr>
+<tr><td><code>StornoToTr</code></td><td>Internal number of the journal entry that this entry reverses</td><td>int</td></tr>
+<tr><td><code>BatchNum</code></td><td>Journal voucher number</td><td>int</td></tr>
+<tr><td><code>BtfStatus</code></td><td>Voucher status of the entry (O: Draft, C: Posted) *</td><td>char (1)</td></tr>
+<tr><td><code>AutoVAT</code></td><td>Calculate VAT automatically? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>AutoWT</code></td><td>Calculate withholding tax automatically? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>WTSum</code></td><td>Withholding tax total</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+<tr><td><code>Creator</code></td><td>Entered by</td><td>nvarchar (155)</td></tr>
+<tr><td><code>Approver</code></td><td>Approved by</td><td>nvarchar (155)</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>OrignCurr</code></td><td>Revaluation currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BtfLine</code></td><td>Line number in the journal voucher</td><td>int</td></tr>
+<tr><td><code>PCAddition</code></td><td>PCA appendix</td><td>char (1)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>RefndRprt</code></td><td>Include in the refund report?</td><td>char (1)</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>RevSource</code></td><td>Revaluation source</td><td>char (1)</td></tr>
+<tr><td><code>Corisptivi</code></td><td>Retail sales amounts (Italy)</td><td>char (1)</td></tr>
+<tr><td><code>StampTax</code></td><td>Subject to stamp tax?</td><td>char (1)</td></tr>
+<tr><td><code>DocSeries</code></td><td>Document series</td><td>int</td></tr>
+<tr><td><code>FolioPref</code></td><td>Folio prefix</td><td>nvarchar (4)</td></tr>
+<tr><td><code>FolioNum</code></td><td>Folio number</td><td>int</td></tr>
+<tr><td><code>CreateTime</code></td><td>Creation time</td><td>smallint</td></tr>
+<tr><td><code>BlockDunn</code></td><td>Block dunning letters? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ReportEU</code></td><td>Include in the EU report?</td><td>char (1)</td></tr>
+<tr><td><code>Report347</code></td><td>Include in the 347 report? (Spain)</td><td>char (1)</td></tr>
+<tr><td><code>Printed</code></td><td>Printed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DocType</code></td><td>Document type</td><td>nvarchar (60)</td></tr>
+<tr><td><code>AttNum</code></td><td>Number of attachments</td><td>int</td></tr>
+<tr><td><code>GenRegNo</code></td><td>Generate a registration number?</td><td>char (1)</td></tr>
+<tr><td><code>RG23APart2</code></td><td>RG23A part 2 number (India)</td><td>int</td></tr>
+<tr><td><code>RG23CPart2</code></td><td>RG23C part 2 number (India)</td><td>int</td></tr>
+<tr><td><code>MatType</code></td><td>Material type (Brazil)</td><td>int</td></tr>
+<tr><td><code>Location</code></td><td>Location</td><td>int</td></tr>
+<tr><td><code>SeqCode</code></td><td>Fiscal sequence code (Brazil)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Fiscal serial number (Brazil)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Fiscal series string (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Fiscal subseries string (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>WTSumSC</code></td><td>Withholding tax amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Withholding tax amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Applied withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedS</code></td><td>Applied withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedF</code></td><td>Applied withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmnt</code></td><td>Withholding tax base amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntSC</code></td><td>Withholding tax base amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntFC</code></td><td>Withholding tax base amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAt</code></td><td>VAT in the withholding tax base</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtSC</code></td><td>VAT in the withholding tax base (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtFC</code></td><td>VAT in the withholding tax base (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VersionNum</code></td><td>Program version that created the record</td><td>nvarchar (11)</td></tr>
+<tr><td><code>BaseTrans</code></td><td>Internal number of the source journal entry</td><td>int</td></tr>
+<tr><td><code>ResidenNum</code></td><td>Residence number</td><td>char (1)</td></tr>
+<tr><td><code>OperatCode</code></td><td>Transaction code</td><td>char (1)</td></tr>
+<tr><td><code>SSIExmpt</code></td><td>Exempt from SSI reporting?</td><td>char (1)</td></tr>
+<tr><td><code>SignMsg</code></td><td>Input text of the digital signature</td><td>ntext</td></tr>
+<tr><td><code>SignDigest</code></td><td>Digital signature digest</td><td>ntext</td></tr>
+<tr><td><code>CertifNum</code></td><td>Signature certificate number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>KeyVersion</code></td><td>Version of the signature key</td><td>int</td></tr>
+<tr><td><code>CUP</code></td><td>Unique project code (Italy)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>Tender contract code (Italy)</td><td>int</td></tr>
+<tr><td><code>SupplCode</code></td><td>Supplementary code</td><td>nvarchar (254)</td></tr>
+<tr><td><code>SPSrcType</code></td><td>Source type of the service entry</td><td>int</td></tr>
+<tr><td><code>SPSrcID</code></td><td>Source number of the service entry</td><td>int</td></tr>
+<tr><td><code>SPSrcDLN</code></td><td>Source delivery of the service entry</td><td>int</td></tr>
+<tr><td><code>DeferedTax</code></td><td>Deferred tax entry?</td><td>char (1)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Blanket agreement number</td><td>int</td></tr>
+<tr><td><code>SeqNum</code></td><td>Sequence number</td><td>int</td></tr>
+<tr><td><code>ECDPosTyp</code></td><td>Electronic ledger posting type (Brazil)</td><td>char (1)</td></tr>
+<tr><td><code>RptPeriod</code></td><td>Reporting period</td><td>nvarchar (5)</td></tr>
+<tr><td><code>RptMonth</code></td><td>Reporting month</td><td>datetime</td></tr>
+<tr><td><code>ExTransId</code></td><td>Internal number of the exposed journal entry</td><td>int</td></tr>
+<tr><td><code>PrlLinked</code></td><td>Linked to payroll? (Mexico)</td><td>char (1)</td></tr>
+<tr><td><code>PTICode</code></td><td>Point of issue code of the document (Argentina)</td><td>nvarchar (5)</td></tr>
+<tr><td><code>Letter</code></td><td>Folio letter (Argentina)</td><td>char (1)</td></tr>
+<tr><td><code>FolNumFrom</code></td><td>First folio number</td><td>int</td></tr>
+<tr><td><code>FolNumTo</code></td><td>Last folio number</td><td>int</td></tr>
+<tr><td><code>RepSection</code></td><td>Tax return section</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ExclTaxRep</code></td><td>Excluded from the control statement?</td><td>char (1)</td></tr>
+<tr><td><code>IsCoEntry</code></td><td>Cost center transfer entry?</td><td>char (1)</td></tr>
+<tr><td><code>SAPPassprt</code></td><td>Technical tracing data (SAP Passport)</td><td>ntext</td></tr>
+<tr><td><code>Attachment</code></td><td>Attachment path</td><td>ntext</td></tr>
+<tr><td><code>EBookable</code></td><td>Include in the electronic books? (Greece) *</td><td>char</td></tr>
+<tr><td><code>DataVers</code></td><td>Data version (technical)</td><td>int</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>TransCurr</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>TransCurr = CurrCode</td></tr>
+<tr><td><code>TransCode</code></td><td><a href="OTRC.html"><code>OTRC</code></a></td><td>TransCode = TrnsCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>StornoToTr</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>StornoToTr = TransId</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="JDT1.html"><code>JDT1</code></a>, <a href="JDT2.html"><code>JDT2</code></a>, <a href="OITR.html"><code>OITR</code></a>, <a href="OMTH.html"><code>OMTH</code></a>, <a href="OCFT.html"><code>OCFT</code></a>, <a href="ORTM.html"><code>ORTM</code></a>, <a href="RTM1.html"><code>RTM1</code></a>, <a href="OQUT.html"><code>OQUT</code></a>, <a href="ORDR.html"><code>ORDR</code></a>, <a href="ODLN.html"><code>ODLN</code></a>, <a href="ORRR.html"><code>ORRR</code></a>, <a href="ORDN.html"><code>ORDN</code></a>, <a href="ODPI.html"><code>ODPI</code></a>, <a href="OINV.html"><code>OINV</code></a>, <a href="ORIN.html"><code>ORIN</code></a>, <a href="OCSI.html"><code>OCSI</code></a>, <a href="OCSV.html"><code>OCSV</code></a>, <a href="OPRQ.html"><code>OPRQ</code></a>, <a href="OPQT.html"><code>OPQT</code></a>, <a href="OPOR.html"><code>OPOR</code></a>, <a href="OPDN.html"><code>OPDN</code></a>, <a href="OPRR.html"><code>OPRR</code></a>, <a href="ORPD.html"><code>ORPD</code></a>, <a href="ODPO.html"><code>ODPO</code></a>, <a href="OPCH.html"><code>OPCH</code></a>, <a href="ORPC.html"><code>ORPC</code></a>, <a href="OCPI.html"><code>OCPI</code></a>, <a href="OCPV.html"><code>OCPV</code></a>, <a href="OIQR.html"><code>OIQR</code></a>, <a href="OIQI.html"><code>OIQI</code></a>, <a href="OMRV.html"><code>OMRV</code></a>, <a href="OIGN.html"><code>OIGN</code></a>, <a href="OIGE.html"><code>OIGE</code></a>, <a href="OWTR.html"><code>OWTR</code></a>, <a href="OWTQ.html"><code>OWTQ</code></a>, <a href="ORCT.html"><code>ORCT</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="OVPM.html"><code>OVPM</code></a>, <a href="OCHH.html"><code>OCHH</code></a>, <a href="OCHO.html"><code>OCHO</code></a>, <a href="OBOE.html"><code>OBOE</code></a>, <a href="OBOT.html"><code>OBOT</code></a>, <a href="ODPS.html"><code>ODPS</code></a>, <a href="OBNK.html"><code>OBNK</code></a>, <a href="SVR1.html"><code>SVR1</code></a>, <a href="OWOR.html"><code>OWOR</code></a>, <a href="DRN1.html"><code>DRN1</code></a>, <a href="OACQ.html"><code>OACQ</code></a>, <a href="OACD.html"><code>OACD</code></a>, <a href="OFTR.html"><code>OFTR</code></a>, <a href="ORTI.html"><code>ORTI</code></a>, <a href="OMDP.html"><code>OMDP</code></a>, <a href="OFAR.html"><code>OFAR</code></a>, <a href="ACQ2.html"><code>ACQ2</code></a>, <a href="ACD2.html"><code>ACD2</code></a>, <a href="FTR2.html"><code>FTR2</code></a>, <a href="RTI2.html"><code>RTI2</code></a>, <a href="MDP2.html"><code>MDP2</code></a>, <a href="OIPF.html"><code>OIPF</code></a>, <a href="ODRF.html"><code>ODRF</code></a>, <a href="AJDT.html"><code>AJDT</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#ojdt">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OJDT.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

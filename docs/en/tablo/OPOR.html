@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPOR table: Purchase order headers | SAP Business One</title>
+<meta name="description" content="SAP Business One table OPOR: Purchase order headers. Descriptions and types of its 428 fields: DocEntry, DocNum, DocType, CANCELED, DocStatus, InvntSttus.">
+<link rel="canonical" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OPOR.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/tablo/OPOR.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OPOR.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SAP Business One Table Guide", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "OPOR", "item": "https://denizcankelle.github.io/sap.b1.tablo.rehberi/en/tablo/OPOR.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
+<h1><code>OPOR</code> table</h1>
+<p>Purchase order headers. Part of the Purchasing module in the SAP Business One database.</p>
+<p class="not">Open orders: <code>DocStatus = &#x27;O&#x27;</code> and <code>CANCELED = &#x27;N&#x27;</code>. The quantity not yet received is in <code>OpenQty</code> on the line.</p>
+<p>Primary key: <code>DocEntry</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>DocEntry</code></td><td>Internal number of the document (record key)</td><td>int</td></tr>
+<tr><td><code>DocNum</code></td><td>Document number (shown on screen)</td><td>int</td></tr>
+<tr><td><code>DocType</code></td><td>Document type (I: Item, S: Service)</td><td>char (1)</td></tr>
+<tr><td><code>CANCELED</code></td><td>Cancellation status (N: Valid, Y: Canceled document, C: Cancellation document)</td><td>char (1)</td></tr>
+<tr><td><code>DocStatus</code></td><td>Document status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>InvntSttus</code></td><td>Warehouse status (O: Open, C: Closed)</td><td>char (1)</td></tr>
+<tr><td><code>Handwrtten</code></td><td>Numbered manually? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>Printed</code></td><td>Print status (N: Original, Y: Copy, A: Amended)</td><td>char (1)</td></tr>
+<tr><td><code>ObjType</code></td><td>Object type (22)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>DocSubType</code></td><td>Document subtype (such as --: No subtype, DN: Debit memo, IE: Tax-exempt invoice, RI: Reserve invoice)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>Series</code></td><td>Numbering series</td><td>int</td></tr>
+<tr><td><code>DocDate</code></td><td>Posting date</td><td>datetime</td></tr>
+<tr><td><code>DocDueDate</code></td><td>Delivery date</td><td>datetime</td></tr>
+<tr><td><code>TaxDate</code></td><td>Document date (the date printed on the document)</td><td>datetime</td></tr>
+<tr><td><code>CardCode</code></td><td>Vendor code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>CardName</code></td><td>Vendor name (at the time of the document)</td><td>nvarchar (200)</td></tr>
+<tr><td><code>LicTradNum</code></td><td>Tax number</td><td>nvarchar (32)</td></tr>
+<tr><td><code>NumAtCard</code></td><td>Vendor reference number</td><td>nvarchar (200)</td></tr>
+<tr><td><code>CntctCode</code></td><td>Internal number of the contact person</td><td>int</td></tr>
+<tr><td><code>OwnerCode</code></td><td>Employee number of the document owner</td><td>int</td></tr>
+<tr><td><code>SlpCode</code></td><td>Buyer code</td><td>int</td></tr>
+<tr><td><code>Address</code></td><td>Bill-to address (text)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Address2</code></td><td>Ship-to address (text)</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ShipToCode</code></td><td>Ship-to address code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PayToCode</code></td><td>Bill-to address code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TrnspCode</code></td><td>Shipping type</td><td>smallint</td></tr>
+<tr><td><code>GroupNum</code></td><td>Payment terms</td><td>smallint</td></tr>
+<tr><td><code>PeyMethod</code></td><td>Payment method</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Installmnt</code></td><td>Number of installments</td><td>smallint</td></tr>
+<tr><td><code>DocCur</code></td><td>Document currency</td><td>nvarchar (3)</td></tr>
+<tr><td><code>DocRate</code></td><td>Document exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SysRate</code></td><td>System currency exchange rate</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CurSource</code></td><td>Displayed currency (L: Local, S: System, C: Business partner)</td><td>char (1)</td></tr>
+<tr><td><code>DiscPrcnt</code></td><td>Document discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSum</code></td><td>Document discount amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DiscSumFC</code></td><td>Document discount amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPercent</code></td><td>VAT rate of the document (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSum</code></td><td>VAT amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumFC</code></td><td>VAT amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatSumSy</code></td><td>VAT amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpns</code></td><td>Freight total</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpFC</code></td><td>Freight total (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSum</code></td><td>Withholding tax amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTSumFC</code></td><td>Withholding tax amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDif</code></td><td>Rounding difference</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Rounding</code></td><td>Rounding applied? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>DocTotal</code></td><td>Document total including tax (local currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalFC</code></td><td>Document total including tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DocTotalSy</code></td><td>Document total including tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidToDate</code></td><td>Amount paid or cleared to date</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidFC</code></td><td>Amount paid to date (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSys</code></td><td>Amount paid to date (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrosProfit</code></td><td>Gross profit</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAmnt</code></td><td>Down payment amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmPrcnt</code></td><td>Down payment percentage (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppl</code></td><td>Down payment amount applied to the document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>Comments</code></td><td>Remarks or description</td><td>nvarchar (254)</td></tr>
+<tr><td><code>JrnlMemo</code></td><td>Journal entry remarks</td><td>nvarchar (254)</td></tr>
+<tr><td><code>Ref1</code></td><td>Reference 1</td><td>nvarchar (11)</td></tr>
+<tr><td><code>Ref2</code></td><td>Reference 2</td><td>nvarchar (11)</td></tr>
+<tr><td><code>TransId</code></td><td>Internal number of the journal entry</td><td>int</td></tr>
+<tr><td><code>ReceiptNum</code></td><td>Number of the payment posted together with the document</td><td>int</td></tr>
+<tr><td><code>CtlAccount</code></td><td>Control account of the business partner</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Project</code></td><td>Project code</td><td>nvarchar (20)</td></tr>
+<tr><td><code>Indicator</code></td><td>Indicator</td><td>nvarchar (2)</td></tr>
+<tr><td><code>FinncPriod</code></td><td>Internal number of the posting period</td><td>int</td></tr>
+<tr><td><code>PIndicator</code></td><td>Period indicator</td><td>nvarchar (10)</td></tr>
+<tr><td><code>Confirmed</code></td><td>Approved? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>WddStatus</code></td><td>Approval process status (-: No approval, W: Pending, Y: Approved, N: Rejected, P: Document generated, A: Generated by the approver, C: Canceled)</td><td>char (1)</td></tr>
+<tr><td><code>draftKey</code></td><td>Internal number of the source draft</td><td>int</td></tr>
+<tr><td><code>isIns</code></td><td>Reserve invoice (without goods issue)? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>UpdInvnt</code></td><td>Warehouse update type</td><td>char (1)</td></tr>
+<tr><td><code>PartSupply</code></td><td>Partial delivery allowed? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PickStatus</code></td><td>Picking status</td><td>char (1)</td></tr>
+<tr><td><code>BPLId</code></td><td>Branch number (when multiple branches are enabled)</td><td>int</td></tr>
+<tr><td><code>BPLName</code></td><td>Branch name</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VATRegNum</code></td><td>Tax number of the branch</td><td>nvarchar (32)</td></tr>
+<tr><td><code>AgrNo</code></td><td>Blanket agreement number</td><td>int</td></tr>
+<tr><td><code>ReqDate</code></td><td>Required date</td><td>datetime</td></tr>
+<tr><td><code>CancelDate</code></td><td>Cancellation date</td><td>datetime</td></tr>
+<tr><td><code>FromDate</code></td><td>Period start</td><td>datetime</td></tr>
+<tr><td><code>ToDate</code></td><td>Period end</td><td>datetime</td></tr>
+<tr><td><code>LangCode</code></td><td>Document language</td><td>int</td></tr>
+<tr><td><code>AtcEntry</code></td><td>Record number of the attachments</td><td>int</td></tr>
+<tr><td><code>FolioPref</code></td><td>Folio prefix</td><td>nvarchar (4)</td></tr>
+<tr><td><code>FolioNum</code></td><td>Folio number</td><td>int</td></tr>
+<tr><td><code>EDocNum</code></td><td>Electronic document number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EDocStatus</code></td><td>Electronic document status</td><td>char (1)</td></tr>
+<tr><td><code>UserSign</code></td><td>Internal number of the user who created the record</td><td>smallint</td></tr>
+<tr><td><code>CreateDate</code></td><td>Creation date</td><td>datetime</td></tr>
+<tr><td><code>CreateTS</code></td><td>Creation time (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>UpdateDate</code></td><td>Date of the last change</td><td>datetime</td></tr>
+<tr><td><code>UpdateTS</code></td><td>Time of the last change (number in HHMMSS format)</td><td>int</td></tr>
+<tr><td><code>DocTime</code></td><td>Entry time (number in HHMM format)</td><td>smallint</td></tr>
+<tr><td><code>UserSign2</code></td><td>Internal number of the user who last changed the record</td><td>smallint</td></tr>
+<tr><td><code>Transfered</code></td><td>Transferred to the next year? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>GrosProfFC</code></td><td>Gross profit (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>GrossBase</code></td><td>Price list used to calculate the gross profit</td><td>smallint</td></tr>
+<tr><td><code>ImportEnt</code></td><td>Import file number</td><td>int</td></tr>
+<tr><td><code>CreateTran</code></td><td>Create a journal entry?</td><td>char (1)</td></tr>
+<tr><td><code>SummryType</code></td><td>Summary method in printing (N: No summary, I: By item, D: By document)</td><td>char (1)</td></tr>
+<tr><td><code>UpdCardBal</code></td><td>Which business partner balance is updated (N: None, O: Orders, D: Deliveries)</td><td>char (1)</td></tr>
+<tr><td><code>Instance</code></td><td>Instance number (for year transfer)</td><td>smallint</td></tr>
+<tr><td><code>Flags</code></td><td>Document flags (technical)</td><td>int</td></tr>
+<tr><td><code>InvntDirec</code></td><td>Inventory direction (X: Issue, E: Receipt)</td><td>char (1)</td></tr>
+<tr><td><code>ShowSCN</code></td><td>Show the business partner catalog number?</td><td>char (1)</td></tr>
+<tr><td><code>FatherCard</code></td><td>Consolidating business partner of the document</td><td>nvarchar (15)</td></tr>
+<tr><td><code>DiscSumSy</code></td><td>Document discount amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FatherType</code></td><td>Consolidation type (P: Payment, D: Delivery)</td><td>char (1)</td></tr>
+<tr><td><code>GrosProfSy</code></td><td>Gross profit (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>IsICT</code></td><td>Invoice and payment posted together (retail sale)?</td><td>char (1)</td></tr>
+<tr><td><code>Volume</code></td><td>Total volume</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VolUnit</code></td><td>Volume unit</td><td>smallint</td></tr>
+<tr><td><code>Weight</code></td><td>Total weight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WeightUnit</code></td><td>Weight unit</td><td>smallint</td></tr>
+<tr><td><code>Filler</code></td><td>Source warehouse (in transfer documents)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>DataSource</code></td><td>Source of the record (I: User interface, O: DI API, S: Service Layer, N: Unknown, among others)</td><td>char (1)</td></tr>
+<tr><td><code>StampNum</code></td><td>Stamp number</td><td>nvarchar (16)</td></tr>
+<tr><td><code>isCrin</code></td><td>Correction invoice?</td><td>char (1)</td></tr>
+<tr><td><code>selfInv</code></td><td>Invoice issued by the buyer (self-invoice)?</td><td>char (1)</td></tr>
+<tr><td><code>VatPaid</code></td><td>VAT paid to date</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPaidFC</code></td><td>VAT paid to date (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatPaidSys</code></td><td>VAT paid to date (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TotalExpSC</code></td><td>Freight total (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DunnLevel</code></td><td>Dunning level</td><td>int</td></tr>
+<tr><td><code>LogInstanc</code></td><td>Change log instance number</td><td>int</td></tr>
+<tr><td><code>Exported</code></td><td>Exported?</td><td>char (1)</td></tr>
+<tr><td><code>StationID</code></td><td>Number of the computer on which the document was entered</td><td>int</td></tr>
+<tr><td><code>NetProc</code></td><td>Net procedure?</td><td>char (1)</td></tr>
+<tr><td><code>AqcsTax</code></td><td>EU acquisition tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AqcsTaxFC</code></td><td>EU acquisition tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>AqcsTaxSC</code></td><td>EU acquisition tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscPr</code></td><td>Cash discount (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscnt</code></td><td>Cash discount amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscFC</code></td><td>Cash discount amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CashDiscSC</code></td><td>Cash discount amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaymentRef</code></td><td>Payment reference number</td><td>nvarchar (27)</td></tr>
+<tr><td><code>WTSumSC</code></td><td>Withholding tax amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDifFC</code></td><td>Rounding difference (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>RoundDifSy</code></td><td>Rounding difference (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CheckDigit</code></td><td>Check digit</td><td>char (1)</td></tr>
+<tr><td><code>Form1099</code></td><td>1099 form code (USA)</td><td>int</td></tr>
+<tr><td><code>Box1099</code></td><td>1099 box number (USA)</td><td>nvarchar (20)</td></tr>
+<tr><td><code>submitted</code></td><td>Sent?</td><td>char (1)</td></tr>
+<tr><td><code>PoPrss</code></td><td>Purchase order process started?</td><td>char (1)</td></tr>
+<tr><td><code>RevisionPo</code></td><td>Split the purchase order?</td><td>char (1)</td></tr>
+<tr><td><code>Segment</code></td><td>Number segment</td><td>smallint</td></tr>
+<tr><td><code>Pick</code></td><td>Included in a pick list?</td><td>char (1)</td></tr>
+<tr><td><code>BlockDunn</code></td><td>Block dunning letters? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PayBlock</code></td><td>Payment blocked? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>PayBlckRef</code></td><td>Internal number of the payment block reason</td><td>int</td></tr>
+<tr><td><code>MaxDscn</code></td><td>Maximum discount given?</td><td>char (1)</td></tr>
+<tr><td><code>Reserve</code></td><td>Reserve document?</td><td>char (1)</td></tr>
+<tr><td><code>Max1099</code></td><td>Maximum 1099 amount (USA)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CntrlBnk</code></td><td>Central bank indicator</td><td>nvarchar (15)</td></tr>
+<tr><td><code>PickRmrk</code></td><td>Picking remarks</td><td>nvarchar (254)</td></tr>
+<tr><td><code>ISRCodLine</code></td><td>Payment slip (ISR) code line (Switzerland)</td><td>nvarchar (53)</td></tr>
+<tr><td><code>ExpAppl</code></td><td>Freight carried to the target document</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpApplFC</code></td><td>Freight carried to the target document (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExpApplSC</code></td><td>Freight carried to the target document (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DeferrTax</code></td><td>Deferred tax?</td><td>char (1)</td></tr>
+<tr><td><code>LetterNum</code></td><td>Number of the tax exemption letter</td><td>nvarchar (20)</td></tr>
+<tr><td><code>WTApplied</code></td><td>Applied withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>WTAppliedF</code></td><td>Applied withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BoeReserev</code></td><td>Reserved for a bill of exchange?</td><td>char (1)</td></tr>
+<tr><td><code>AgentCode</code></td><td>Agent code</td><td>nvarchar (32)</td></tr>
+<tr><td><code>WTAppliedS</code></td><td>Applied withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSum</code></td><td>Equalization tax total (Spain)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSumF</code></td><td>Equalization tax total (Spain) (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EquVatSumS</code></td><td>Equalization tax total (Spain) (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VATFirst</code></td><td>VAT charged in the first installment?</td><td>char (1)</td></tr>
+<tr><td><code>NnSbAmnt</code></td><td>Amount not subject to withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NnSbAmntSC</code></td><td>Amount not subject to withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NbSbAmntFC</code></td><td>Amount not subject to withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExepAmnt</code></td><td>Amount exempt from withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExepAmntSC</code></td><td>Amount exempt from withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExepAmntFC</code></td><td>Amount exempt from withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>VatDate</code></td><td>VAT date</td><td>datetime</td></tr>
+<tr><td><code>CorrExt</code></td><td>Number of the corrected external document</td><td>nvarchar (25)</td></tr>
+<tr><td><code>CorrInv</code></td><td>Internal number of the corrected document</td><td>int</td></tr>
+<tr><td><code>NCorrInv</code></td><td>Next correction document</td><td>int</td></tr>
+<tr><td><code>CEECFlag</code></td><td>Block the target correction document?</td><td>char (1)</td></tr>
+<tr><td><code>BaseAmnt</code></td><td>Withholding tax base amount</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntSC</code></td><td>Withholding tax base amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseAmntFC</code></td><td>Withholding tax base amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TxInvRptNo</code></td><td>Tax invoice report number</td><td>nvarchar (10)</td></tr>
+<tr><td><code>TxInvRptDt</code></td><td>Tax invoice report date</td><td>datetime</td></tr>
+<tr><td><code>KVVATCode</code></td><td>VAT code of the tax invoice report</td><td>ntext</td></tr>
+<tr><td><code>WTDetails</code></td><td>Withholding tax details</td><td>nvarchar (100)</td></tr>
+<tr><td><code>SumAbsId</code></td><td>Internal number of the VAT summary report</td><td>int</td></tr>
+<tr><td><code>SumRptDate</code></td><td>Date of the VAT summary report</td><td>datetime</td></tr>
+<tr><td><code>ManualNum</code></td><td>Manually entered number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>UseShpdGd</code></td><td>Use the shipped goods account?</td><td>char (1)</td></tr>
+<tr><td><code>BaseVtAt</code></td><td>VAT in the withholding tax base</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtSC</code></td><td>VAT in the withholding tax base (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseVtAtFC</code></td><td>VAT in the withholding tax base (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NnSbVAt</code></td><td>VAT amount not subject to withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NnSbVAtSC</code></td><td>VAT amount not subject to withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NbSbVAtFC</code></td><td>VAT amount not subject to withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExptVAt</code></td><td>VAT amount exempt from withholding tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExptVAtSC</code></td><td>VAT amount exempt from withholding tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ExptVAtFC</code></td><td>VAT amount exempt from withholding tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LYPmtAt</code></td><td>Payments of the previous year</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LYPmtAtSC</code></td><td>Payments of the previous year (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LYPmtAtFC</code></td><td>Payments of the previous year (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmStatus</code></td><td>Status of the down payment invoice</td><td>char (1)</td></tr>
+<tr><td><code>DpmAmntSC</code></td><td>Down payment amount (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAmntFC</code></td><td>Down payment amount (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmDrawn</code></td><td>Drawn from the down payment?</td><td>char (1)</td></tr>
+<tr><td><code>PaidSum</code></td><td>Total paid</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSumFc</code></td><td>Total paid (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidSumSc</code></td><td>Total paid (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmApplFc</code></td><td>Down payment applied to the document (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmApplSc</code></td><td>Down payment applied to the document (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LPgFolioN</code></td><td>Folio number of the last page of the document</td><td>int</td></tr>
+<tr><td><code>Header</code></td><td>Opening text of the document</td><td>ntext</td></tr>
+<tr><td><code>Footer</code></td><td>Closing text of the document</td><td>ntext</td></tr>
+<tr><td><code>Posted</code></td><td>Posted? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>BPChCode</code></td><td>Channel business partner code</td><td>nvarchar (15)</td></tr>
+<tr><td><code>BPChCntc</code></td><td>Contact person of the channel business partner</td><td>int</td></tr>
+<tr><td><code>IsPaytoBnk</code></td><td>Payable to the bank?</td><td>char (1)</td></tr>
+<tr><td><code>BnkCntry</code></td><td>Country of the bank to be paid</td><td>nvarchar (3)</td></tr>
+<tr><td><code>BankCode</code></td><td>Code of the bank to be paid</td><td>nvarchar (30)</td></tr>
+<tr><td><code>BnkAccount</code></td><td>Bank account to be paid</td><td>nvarchar (50)</td></tr>
+<tr><td><code>BnkBranch</code></td><td>Branch of the bank to be paid</td><td>nvarchar (50)</td></tr>
+<tr><td><code>TrackNo</code></td><td>Shipment tracking number</td><td>nvarchar (30)</td></tr>
+<tr><td><code>VersionNum</code></td><td>Program version that created the record</td><td>nvarchar (11)</td></tr>
+<tr><td><code>BPNameOW</code></td><td>Business partner name changed manually?</td><td>char (1)</td></tr>
+<tr><td><code>BillToOW</code></td><td>Bill-to address changed manually?</td><td>char (1)</td></tr>
+<tr><td><code>ShipToOW</code></td><td>Ship-to address changed manually?</td><td>char (1)</td></tr>
+<tr><td><code>RetInvoice</code></td><td>Return invoice?</td><td>char (1)</td></tr>
+<tr><td><code>ClsDate</code></td><td>Closing date of the document</td><td>datetime</td></tr>
+<tr><td><code>MInvNum</code></td><td>Monthly invoice number</td><td>int</td></tr>
+<tr><td><code>MInvDate</code></td><td>Monthly invoice date</td><td>datetime</td></tr>
+<tr><td><code>SeqCode</code></td><td>Fiscal sequence code (Brazil)</td><td>smallint</td></tr>
+<tr><td><code>Serial</code></td><td>Fiscal serial number (Brazil)</td><td>int</td></tr>
+<tr><td><code>SeriesStr</code></td><td>Fiscal series string (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>SubStr</code></td><td>Fiscal subseries string (Brazil)</td><td>nvarchar (3)</td></tr>
+<tr><td><code>Model</code></td><td>Fiscal document model (Brazil)</td><td>nvarchar (6)</td></tr>
+<tr><td><code>TaxOnExp</code></td><td>Tax on freight</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExpFc</code></td><td>Tax on freight (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExpSc</code></td><td>Tax on freight (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExAp</code></td><td>Tax on the freight carried over</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExApF</code></td><td>Tax on the freight carried over (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TaxOnExApS</code></td><td>Tax on the freight carried over (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>LastPmnTyp</code></td><td>Type of the last payment</td><td>char (1)</td></tr>
+<tr><td><code>LndCstNum</code></td><td>Landed costs number</td><td>int</td></tr>
+<tr><td><code>UseCorrVat</code></td><td>Use the correction tax group?</td><td>char (1)</td></tr>
+<tr><td><code>BlkCredMmo</code></td><td>Block the target credit memo?</td><td>char (1)</td></tr>
+<tr><td><code>OpenForLaC</code></td><td>Open for landed cost distribution?</td><td>char (1)</td></tr>
+<tr><td><code>Excised</code></td><td>Excise duty processed? (India)</td><td>char (1)</td></tr>
+<tr><td><code>ExcRefDate</code></td><td>Excise duty reference date (India)</td><td>datetime</td></tr>
+<tr><td><code>ExcRmvTime</code></td><td>Excise duty removal time (India)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>SrvGpPrcnt</code></td><td>Gross profit percentage of the service document (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DepositNum</code></td><td>Deposit number</td><td>int</td></tr>
+<tr><td><code>CertNum</code></td><td>Certificate number</td><td>nvarchar (31)</td></tr>
+<tr><td><code>DutyStatus</code></td><td>Duty status (with or without payment)</td><td>char (1)</td></tr>
+<tr><td><code>AutoCrtFlw</code></td><td>Create the follow-up document automatically?</td><td>char (1)</td></tr>
+<tr><td><code>FlwRefDate</code></td><td>Reference date of the follow-up document</td><td>datetime</td></tr>
+<tr><td><code>FlwRefNum</code></td><td>Reference number of the follow-up document</td><td>nvarchar (100)</td></tr>
+<tr><td><code>VatJENum</code></td><td>Internal number of the VAT journal entry</td><td>int</td></tr>
+<tr><td><code>DpmVat</code></td><td>VAT of the down payment</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmVatFc</code></td><td>VAT of the down payment (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmVatSc</code></td><td>VAT of the down payment (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppVat</code></td><td>VAT of the applied down payment</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppVatF</code></td><td>VAT of the applied down payment (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>DpmAppVatS</code></td><td>VAT of the applied down payment (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InsurOp347</code></td><td>347 report insurance operation (Spain)</td><td>char (1)</td></tr>
+<tr><td><code>IgnRelDoc</code></td><td>Ignore related documents in archiving?</td><td>char (1)</td></tr>
+<tr><td><code>BuildDesc</code></td><td>Program build that created the record</td><td>nvarchar (50)</td></tr>
+<tr><td><code>ResidenNum</code></td><td>Residence number</td><td>char (1)</td></tr>
+<tr><td><code>Checker</code></td><td>Checked by</td><td>int</td></tr>
+<tr><td><code>Payee</code></td><td>Payee</td><td>int</td></tr>
+<tr><td><code>CopyNumber</code></td><td>Number of copies printed</td><td>int</td></tr>
+<tr><td><code>SSIExmpt</code></td><td>Exempt from SSI reporting?</td><td>char (1)</td></tr>
+<tr><td><code>PQTGrpSer</code></td><td>Series of the purchase quotation group</td><td>int</td></tr>
+<tr><td><code>PQTGrpNum</code></td><td>Number of the purchase quotation group</td><td>int</td></tr>
+<tr><td><code>PQTGrpHW</code></td><td>Purchase quotation group assigned manually?</td><td>char (1)</td></tr>
+<tr><td><code>ReopOriDoc</code></td><td>Should the return reopen the source order?</td><td>char (1)</td></tr>
+<tr><td><code>ReopManCls</code></td><td>Reopen manually closed orders?</td><td>char (1)</td></tr>
+<tr><td><code>DocManClsd</code></td><td>Document closed manually? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>ClosingOpt</code></td><td>Date option used for the closing entry</td><td>smallint</td></tr>
+<tr><td><code>SpecDate</code></td><td>Closing date given by the user</td><td>datetime</td></tr>
+<tr><td><code>Ordered</code></td><td>Included in a payment order? (Y: Yes, N: No)</td><td>char (1)</td></tr>
+<tr><td><code>NTSApprov</code></td><td>Approved by the tax authority? (South Korea)</td><td>char (1)</td></tr>
+<tr><td><code>NTSWebSite</code></td><td>e-tax website (South Korea)</td><td>smallint</td></tr>
+<tr><td><code>NTSeTaxNo</code></td><td>e-tax number (South Korea)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>NTSApprNo</code></td><td>Tax authority approval number (South Korea)</td><td>nvarchar (50)</td></tr>
+<tr><td><code>PayDuMonth</code></td><td>Due date start (such as E: End of month, H: Mid-month)</td><td>char (1)</td></tr>
+<tr><td><code>ExtraMonth</code></td><td>Months added to the due date</td><td>smallint</td></tr>
+<tr><td><code>ExtraDays</code></td><td>Days added to the due date</td><td>smallint</td></tr>
+<tr><td><code>CdcOffset</code></td><td>Cash discount day offset</td><td>smallint</td></tr>
+<tr><td><code>SignMsg</code></td><td>Input text of the digital signature</td><td>ntext</td></tr>
+<tr><td><code>SignDigest</code></td><td>Digital signature digest</td><td>ntext</td></tr>
+<tr><td><code>CertifNum</code></td><td>Signature certificate number</td><td>nvarchar (50)</td></tr>
+<tr><td><code>KeyVersion</code></td><td>Version of the signature key</td><td>int</td></tr>
+<tr><td><code>EDocGenTyp</code></td><td>Electronic document generation type</td><td>char (1)</td></tr>
+<tr><td><code>ESeries</code></td><td>Electronic series</td><td>smallint</td></tr>
+<tr><td><code>EDocExpFrm</code></td><td>Electronic document file format</td><td>int</td></tr>
+<tr><td><code>OnlineQuo</code></td><td>Create an online quotation?</td><td>char (1)</td></tr>
+<tr><td><code>POSEqNum</code></td><td>Cash register device number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>POSManufSN</code></td><td>Manufacturer serial number of the cash register</td><td>nvarchar (20)</td></tr>
+<tr><td><code>POSCashN</code></td><td>Cashier number</td><td>int</td></tr>
+<tr><td><code>EDocCntnt</code></td><td>Content of the electronic document</td><td>ntext</td></tr>
+<tr><td><code>EDocProces</code></td><td>Electronic document processing status</td><td>char (1)</td></tr>
+<tr><td><code>EDocErrCod</code></td><td>Electronic document error code</td><td>nvarchar (50)</td></tr>
+<tr><td><code>EDocErrMsg</code></td><td>Electronic document error message</td><td>ntext</td></tr>
+<tr><td><code>EDocCancel</code></td><td>Electronic document cancellation status</td><td>char (1)</td></tr>
+<tr><td><code>EDocTest</code></td><td>Test electronic document?</td><td>char (1)</td></tr>
+<tr><td><code>EDocPrefix</code></td><td>Electronic document prefix</td><td>nvarchar (10)</td></tr>
+<tr><td><code>CUP</code></td><td>Unique project code (Italy)</td><td>int</td></tr>
+<tr><td><code>CIG</code></td><td>Tender contract code (Italy)</td><td>int</td></tr>
+<tr><td><code>DpmAsDscnt</code></td><td>Down payment drawn as a discount?</td><td>char (1)</td></tr>
+<tr><td><code>Attachment</code></td><td>Attachment path</td><td>ntext</td></tr>
+<tr><td><code>SupplCode</code></td><td>Supplementary code</td><td>nvarchar (254)</td></tr>
+<tr><td><code>GTSRlvnt</code></td><td>Include in the Golden Tax System? (China)</td><td>char (1)</td></tr>
+<tr><td><code>BaseDisc</code></td><td>Document discount amount in the tax base</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseDiscSc</code></td><td>Document discount amount in the tax base (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseDiscFc</code></td><td>Document discount amount in the tax base (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>BaseDiscPr</code></td><td>Tax base discount rate (%)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SrvTaxRule</code></td><td>Apply the service tax rule? (India)</td><td>char (1)</td></tr>
+<tr><td><code>AnnInvDecR</code></td><td>Annual invoice declaration reference</td><td>int</td></tr>
+<tr><td><code>Supplier</code></td><td>Person who issued the goods</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Releaser</code></td><td>Person who approved the goods issue</td><td>int</td></tr>
+<tr><td><code>Receiver</code></td><td>Person who received the goods</td><td>int</td></tr>
+<tr><td><code>ToWhsCode</code></td><td>Target warehouse (in transfer documents)</td><td>nvarchar (8)</td></tr>
+<tr><td><code>AssetDate</code></td><td>Fixed asset value date</td><td>datetime</td></tr>
+<tr><td><code>Requester</code></td><td>Requesting user or employee</td><td>nvarchar (25)</td></tr>
+<tr><td><code>ReqName</code></td><td>Name of the requester</td><td>nvarchar (155)</td></tr>
+<tr><td><code>Branch</code></td><td>Branch of the requester</td><td>smallint</td></tr>
+<tr><td><code>Department</code></td><td>Department of the requester</td><td>smallint</td></tr>
+<tr><td><code>Email</code></td><td>Email of the requester</td><td>nvarchar (100)</td></tr>
+<tr><td><code>Notify</code></td><td>Notify the requester?</td><td>char (1)</td></tr>
+<tr><td><code>ReqType</code></td><td>Requester type (12: User, 171: Employee)</td><td>int</td></tr>
+<tr><td><code>OriginType</code></td><td>Origin of the document</td><td>char (1)</td></tr>
+<tr><td><code>IsReuseNum</code></td><td>Document number reused?</td><td>char (1)</td></tr>
+<tr><td><code>IsReuseNFN</code></td><td>Nota fiscal number reused? (Brazil)</td><td>char (1)</td></tr>
+<tr><td><code>DocDlvry</code></td><td>Sending status of the document</td><td>char (1)</td></tr>
+<tr><td><code>PaidDpm</code></td><td>Amount paid with down payments</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidDpmF</code></td><td>Amount paid with down payments (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>PaidDpmS</code></td><td>Amount paid with down payments (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EnvTypeNFe</code></td><td>Electronic invoice environment (Brazil)</td><td>int</td></tr>
+<tr><td><code>IsAlt</code></td><td>Amendment document?</td><td>char (1)</td></tr>
+<tr><td><code>AltBaseTyp</code></td><td>Type of the amended document</td><td>int</td></tr>
+<tr><td><code>AltBaseEnt</code></td><td>Internal number of the amended document</td><td>int</td></tr>
+<tr><td><code>AuthCode</code></td><td>Authorization code</td><td>nvarchar (250)</td></tr>
+<tr><td><code>StDlvDate</code></td><td>Shipment start date</td><td>datetime</td></tr>
+<tr><td><code>StDlvTime</code></td><td>Shipment start time</td><td>int</td></tr>
+<tr><td><code>EndDlvDate</code></td><td>Shipment end date</td><td>datetime</td></tr>
+<tr><td><code>EndDlvTime</code></td><td>Shipment end time</td><td>int</td></tr>
+<tr><td><code>VclPlate</code></td><td>Vehicle license plate</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ElCoStatus</code></td><td>Electronic communication status</td><td>nvarchar (10)</td></tr>
+<tr><td><code>AtDocType</code></td><td>Tax authority document type (Portugal)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>ElCoMsg</code></td><td>Electronic communication message</td><td>nvarchar (254)</td></tr>
+<tr><td><code>PrintSEPA</code></td><td>Print the SEPA direct debit notice?</td><td>char (1)</td></tr>
+<tr><td><code>FreeChrg</code></td><td>Amount given free of charge</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FreeChrgFC</code></td><td>Amount given free of charge (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FreeChrgSC</code></td><td>Amount given free of charge (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>NfeValue</code></td><td>Electronic invoice amount (Brazil)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FiscDocNum</code></td><td>Fiscal document number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>RelatedTyp</code></td><td>Object type of the related document</td><td>int</td></tr>
+<tr><td><code>RelatedEnt</code></td><td>Internal number of the related document</td><td>int</td></tr>
+<tr><td><code>CCDEntry</code></td><td>Internal number of the customs declaration</td><td>int</td></tr>
+<tr><td><code>NfePrntFo</code></td><td>Electronic invoice print format (Brazil)</td><td>int</td></tr>
+<tr><td><code>ZrdAbs</code></td><td>Number of the daily cash register summary</td><td>int</td></tr>
+<tr><td><code>POSRcptNo</code></td><td>Cash register receipt number</td><td>int</td></tr>
+<tr><td><code>FoCTax</code></td><td>Tax on the free delivery</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCTaxFC</code></td><td>Tax on the free delivery (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCTaxSC</code></td><td>Tax on the free delivery (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>TpCusPres</code></td><td>How the end consumer is present at the sale (Brazil)</td><td>int</td></tr>
+<tr><td><code>ExcDocDate</code></td><td>Excise duty document date</td><td>datetime</td></tr>
+<tr><td><code>FoCFrght</code></td><td>Freight of the free delivery</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCFrghtFC</code></td><td>Freight of the free delivery (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>FoCFrghtSC</code></td><td>Freight of the free delivery (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>InterimTyp</code></td><td>Interim account type</td><td>smallint</td></tr>
+<tr><td><code>PTICode</code></td><td>Point of issue code of the document (Argentina)</td><td>nvarchar (5)</td></tr>
+<tr><td><code>Letter</code></td><td>Folio letter (Argentina)</td><td>char (1)</td></tr>
+<tr><td><code>FolNumFrom</code></td><td>First folio number</td><td>int</td></tr>
+<tr><td><code>FolNumTo</code></td><td>Last folio number</td><td>int</td></tr>
+<tr><td><code>FolSeries</code></td><td>Folio series</td><td>int</td></tr>
+<tr><td><code>SplitTax</code></td><td>Split payment tax</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SplitTaxFC</code></td><td>Split payment tax (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>SplitTaxSC</code></td><td>Split payment tax (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>ToBinCode</code></td><td>Target bin location</td><td>nvarchar (228)</td></tr>
+<tr><td><code>PriceMode</code></td><td>Price type (net or gross)</td><td>char (1)</td></tr>
+<tr><td><code>PoDropPrss</code></td><td>Create a drop-ship purchase order?</td><td>char (1)</td></tr>
+<tr><td><code>PermitNo</code></td><td>Permit number</td><td>nvarchar (20)</td></tr>
+<tr><td><code>MYFtype</code></td><td>MYF report type (Greece)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>DocTaxID</code></td><td>Tax number on the document</td><td>nvarchar (32)</td></tr>
+<tr><td><code>DateReport</code></td><td>Reporting date</td><td>datetime</td></tr>
+<tr><td><code>RepSection</code></td><td>Tax return section</td><td>nvarchar (3)</td></tr>
+<tr><td><code>ExclTaxRep</code></td><td>Excluded from the control statement?</td><td>char (1)</td></tr>
+<tr><td><code>PosCashReg</code></td><td>Cash register registration number</td><td>int</td></tr>
+<tr><td><code>DmpTransID</code></td><td>Internal number of the down payment journal entry</td><td>nvarchar (20)</td></tr>
+<tr><td><code>ECommerBP</code></td><td>E-commerce operator business partner</td><td>nvarchar (15)</td></tr>
+<tr><td><code>EComerGSTN</code></td><td>Tax number of the e-commerce operator (India)</td><td>nvarchar (15)</td></tr>
+<tr><td><code>Revision</code></td><td>Revised document?</td><td>char (1)</td></tr>
+<tr><td><code>RevRefNo</code></td><td>Reference number of the original document</td><td>nvarchar (100)</td></tr>
+<tr><td><code>RevRefDate</code></td><td>Reference date of the original document</td><td>datetime</td></tr>
+<tr><td><code>RevCreRefN</code></td><td>Reference number of the original memo</td><td>nvarchar (100)</td></tr>
+<tr><td><code>RevCreRefD</code></td><td>Reference date of the original memo</td><td>datetime</td></tr>
+<tr><td><code>TaxInvNo</code></td><td>Tax invoice number</td><td>nvarchar (100)</td></tr>
+<tr><td><code>FrmBpDate</code></td><td>Date on which the document arrived from the vendor</td><td>datetime</td></tr>
+<tr><td><code>GSTTranTyp</code></td><td>Goods and services tax transaction type (India)</td><td>nvarchar (2)</td></tr>
+<tr><td><code>BaseType</code></td><td>Object type of the base document; -1 if there is none</td><td>int</td></tr>
+<tr><td><code>BaseEntry</code></td><td>Internal number of the base document</td><td>int</td></tr>
+<tr><td><code>ComTrade</code></td><td>Commission trade flag</td><td>char (1)</td></tr>
+<tr><td><code>UseBilAddr</code></td><td>Determine tax by the bill-to address? (India)</td><td>char (1)</td></tr>
+<tr><td><code>IssReason</code></td><td>Reason for issuing the memo</td><td>smallint</td></tr>
+<tr><td><code>ComTradeRt</code></td><td>Commission trade return?</td><td>char (1)</td></tr>
+<tr><td><code>SplitPmnt</code></td><td>Split payment?</td><td>char (1)</td></tr>
+<tr><td><code>SOIWizId</code></td><td>Declaration wizard number</td><td>int</td></tr>
+<tr><td><code>SelfPosted</code></td><td>Self-invoice created?</td><td>char (1)</td></tr>
+<tr><td><code>EnBnkAcct</code></td><td>Encrypted form of the bank account</td><td>ntext</td></tr>
+<tr><td><code>EncryptIV</code></td><td>Encryption initialization vector (technical)</td><td>nvarchar (100)</td></tr>
+<tr><td><code>DPPStatus</code></td><td>Personal data protection status (N: None, D: Erased)</td><td>char (1)</td></tr>
+<tr><td><code>SAPPassprt</code></td><td>Technical tracing data (SAP Passport)</td><td>ntext</td></tr>
+<tr><td><code>EWBGenType</code></td><td>Electronic waybill generation type (India)</td><td>char (1)</td></tr>
+<tr><td><code>CtActTax</code></td><td>Tax calculated by the recipient</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CtActTaxFC</code></td><td>Tax calculated by the recipient (foreign currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>CtActTaxSC</code></td><td>Tax calculated by the recipient (system currency)</td><td>numeric (19,6)</td></tr>
+<tr><td><code>EDocType</code></td><td>Electronic document type</td><td>char</td></tr>
+<tr><td><code>QRCodeSrc</code></td><td>Source text of the QR code</td><td>ntext</td></tr>
+<tr><td><code>AggregDoc</code></td><td>Aggregated document?</td><td>char</td></tr>
+<tr><td><code>DataVers</code></td><td>Data version (technical)</td><td>int</td></tr>
+<tr><td><code>QRCodeSPGn</code></td><td>Text of the payment QR code</td><td>ntext</td></tr>
+<tr><td><code>FCEPmnMean</code></td><td>Payment means of the electronic credit invoice (Argentina)</td><td>char</td></tr>
+<tr><td><code>NotRel4MI</code></td><td>Exclude from the monthly invoice?</td><td>char</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>Series</code></td><td><a href="NNM1.html"><code>NNM1</code></a></td><td>Series = Series</td></tr>
+<tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
+<tr><td><code>CntctCode</code></td><td><a href="OCPR.html"><code>OCPR</code></a></td><td>CntctCode = CntctCode</td></tr>
+<tr><td><code>OwnerCode</code></td><td><a href="OHEM.html"><code>OHEM</code></a></td><td>OwnerCode = empID</td></tr>
+<tr><td><code>SlpCode</code></td><td><a href="OSLP.html"><code>OSLP</code></a></td><td>SlpCode = SlpCode</td></tr>
+<tr><td><code>TrnspCode</code></td><td><a href="OSHP.html"><code>OSHP</code></a></td><td>TrnspCode = TrnspCode</td></tr>
+<tr><td><code>GroupNum</code></td><td><a href="OCTG.html"><code>OCTG</code></a></td><td>GroupNum = GroupNum</td></tr>
+<tr><td><code>PeyMethod</code></td><td><a href="OPYM.html"><code>OPYM</code></a></td><td>PeyMethod = PayMethCod</td></tr>
+<tr><td><code>DocCur</code></td><td><a href="OCRN.html"><code>OCRN</code></a></td><td>DocCur = CurrCode</td></tr>
+<tr><td><code>TransId</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransId = TransId</td></tr>
+<tr><td><code>CtlAccount</code></td><td><a href="OACT.html"><code>OACT</code></a></td><td>CtlAccount = AcctCode</td></tr>
+<tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
+<tr><td><code>Indicator</code></td><td><a href="OIDC.html"><code>OIDC</code></a></td><td>Indicator = Code</td></tr>
+<tr><td><code>FinncPriod</code></td><td><a href="OFPR.html"><code>OFPR</code></a></td><td>FinncPriod = AbsEntry</td></tr>
+<tr><td><code>draftKey</code></td><td><a href="ODRF.html"><code>ODRF</code></a></td><td>draftKey = DocEntry</td></tr>
+<tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
+<tr><td><code>AgrNo</code></td><td><a href="OOAT.html"><code>OOAT</code></a></td><td>AgrNo = AbsID</td></tr>
+<tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
+<tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="POR1.html"><code>POR1</code></a>, <a href="POR2.html"><code>POR2</code></a>, <a href="POR3.html"><code>POR3</code></a>, <a href="POR4.html"><code>POR4</code></a>, <a href="POR5.html"><code>POR5</code></a>, <a href="POR6.html"><code>POR6</code></a>, <a href="POR7.html"><code>POR7</code></a>, <a href="POR8.html"><code>POR8</code></a>, <a href="POR9.html"><code>POR9</code></a>, <a href="POR10.html"><code>POR10</code></a>, <a href="POR11.html"><code>POR11</code></a>, <a href="POR12.html"><code>POR12</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="POR21.html"><code>POR21</code></a></p>
+<p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#opor">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/OPOR.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>
