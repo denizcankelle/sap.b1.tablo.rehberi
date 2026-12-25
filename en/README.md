@@ -51,7 +51,9 @@ In the sales, purchasing, inventory document and draft modules, the child tables
 - [Checking against your own system](../dogrulama/README.md) (in Turkish)
 - [Versions and changes](CHANGELOG.md)
 
-Search and table equivalents across several ERP programs: [ERP Table Guide](https://denizcankelle.github.io/erp.tablo.rehberi/en/). If you use Logo: [Tiger](https://github.com/denizcankelle/tiger.tablo.rehberi), [Netsis](https://github.com/denizcankelle/netsis.tablo.rehberi).
+Search and table equivalents across all programs: [ERP Table Guide](https://denizcankelle.github.io/erp.tablo.rehberi/en/). If you use Logo: [Tiger](https://github.com/denizcankelle/tiger.tablo.rehberi), [Netsis](https://github.com/denizcankelle/netsis.tablo.rehberi).
+
+AI tools such as Claude can read table and field names straight from this guide: [AI connection (MCP)](https://github.com/denizcankelle/erp.tablo.rehberi/blob/main/mcp/README.md#english)
 
 ## Reading notes
 
