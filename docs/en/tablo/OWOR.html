@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m8">Production and MRP</a></nav>
 <h1><code>OWOR</code> table</h1>
 <p>Production order header. Part of the Production and MRP module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 2</a></p>
 <p class="not">Issues for production are made with <code>OIGE</code>/<code>IGE1</code> and receipts from production with <code>OIGN</code>/<code>IGN1</code>; in both, <code>BaseType = 202</code> and <code>BaseEntry</code> is the internal number of the production order.</p>
 <p>Primary key: <code>DocEntry</code></p>
 <h2>Fields</h2>
@@ -100,6 +101,8 @@
 <tr><td><code>OcrCode5</code></td><td><a href="OOCR.html"><code>OOCR</code></a></td><td>OcrCode5 = OcrCode</td></tr>
 <tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20production%20orders">Open production orders</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-acik-uretim-emirleri.html">SAP Business One: open production orders SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="WOR1.html"><code>WOR1</code></a>, <a href="WOR2.html"><code>WOR2</code></a>, <a href="WOR4.html"><code>WOR4</code></a>, <a href="WOR5.html"><code>WOR5</code></a>, <a href="WOR3.html"><code>WOR3</code></a>, <a href="PMG7.html"><code>PMG7</code></a>, <a href="PHA7.html"><code>PHA7</code></a>, <a href="AWOR.html"><code>AWOR</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/09-uretim.md#owor">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

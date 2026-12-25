@@ -2,6 +2,11 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.3.2 (2026-12-25)
+
+- Tablo sayfalarında o tabloyu kullanan hazır sorgular ve "Nasıl yapılır?" soruları listeleniyor
+- Ana sayfaya en çok kullanılan kodların bağlantısı eklendi
+
 ## 1.3.1 (2026-12-25)
 
 - Tipiyle çelişen 3 alan açıklaması düzeltildi

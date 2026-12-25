@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m0">Finance and Accounting</a></nav>
 <h1><code>JDT1</code> table</h1>
 <p>Journal entry lines. Part of the Finance and Accounting module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 8</a></p>
 <p class="not">Account balances, the trial balance and business partner statements come from this table.</p>
 <p class="not"><code>ShortName</code> holds the business partner code on business partner lines and the G/L account code on other lines. <code>Account</code> is always the G/L account (the control account for a business partner).</p>
 <p>Primary key: <code>TransId, Line_ID</code></p>
@@ -175,6 +176,8 @@
 <tr><td><code>BPLId</code></td><td><a href="OBPL.html"><code>OBPL</code></a></td><td>BPLId = BPLId</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Receivables%20aging%20by%20due%20date">Receivables aging (by due date)</a></li><li><a href="../?g=sorgular&amp;q=Business%20partner%20balances">Business partner balances</a></li><li><a href="../?g=sorgular&amp;q=Trial%20balance">Trial balance</a></li><li><a href="../?g=sorgular&amp;q=Cash%20and%20bank%20balances">Cash and bank balances</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-cari-bakiye.html">SAP Business One: business partner balance query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-kasa-banka-bakiyesi.html">SAP Business One: cash and bank balance SQL query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-mizan.html">SAP Business One: trial balance SQL query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-vadesi-gecen-alacaklar.html">SAP Business One: overdue receivables SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="ITR1.html"><code>ITR1</code></a>, <a href="AJD1.html"><code>AJD1</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/01-finans.md#jdt1">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

@@ -1,0 +1,14 @@
+[
+["sap-business-one-acik-satinalma-siparisleri", "SAP Business One açık satınalma siparişleri SQL sorgusu", "SAP Business One: open purchase orders SQL query", ["OPOR", "POR1"]],
+["sap-business-one-acik-satis-siparisleri", "SAP Business One açık satış siparişleri SQL sorgusu", "SAP Business One: open sales orders SQL query", ["ORDR", "RDR1"]],
+["sap-business-one-acik-uretim-emirleri", "SAP Business One açık üretim emirleri SQL sorgusu", "SAP Business One: open production orders SQL query", ["OWOR", "OITM"]],
+["sap-business-one-cari-bakiye", "SAP Business One cari bakiye sorgusu", "SAP Business One: business partner balance query", ["JDT1", "OCRD"]],
+["sap-business-one-cek-vadeleri", "SAP Business One vadesi gelen çekler SQL sorgusu", "SAP Business One: cheques due soon SQL query", ["OCRD", "OCHH", "VPM1", "OVPM"]],
+["sap-business-one-faturasiz-mal-girisleri", "SAP Business One faturası gelmemiş mal girişleri sorgusu", "SAP Business One: goods receipts without an invoice query", ["OPDN", "PDN1"]],
+["sap-business-one-hareketsiz-stok", "SAP Business One hareketsiz stok SQL sorgusu", "SAP Business One: slow-moving stock SQL query", ["OITM", "OINM"]],
+["sap-business-one-kasa-banka-bakiyesi", "SAP Business One kasa ve banka bakiyesi SQL sorgusu", "SAP Business One: cash and bank balance SQL query", ["OACT", "JDT1", "DSC1"]],
+["sap-business-one-mizan", "SAP Business One mizan SQL sorgusu", "SAP Business One: trial balance SQL query", ["JDT1", "OACT"]],
+["sap-business-one-satis-faturalari", "SAP Business One satış faturası ve satırları sorgusu", "SAP Business One: sales invoice and lines query", ["OINV", "INV1"]],
+["sap-business-one-stok-durumu", "SAP Business One depo bazında stok SQL sorgusu", "SAP Business One: stock by warehouse SQL query", ["OITW", "OITM", "OWHS"]],
+["sap-business-one-vadesi-gecen-alacaklar", "SAP Business One vadesi geçen alacaklar SQL sorgusu", "SAP Business One: overdue receivables SQL query", ["JDT1", "OCRD"]]
+]

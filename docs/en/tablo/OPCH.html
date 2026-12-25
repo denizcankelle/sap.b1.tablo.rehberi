@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
 <h1><code>OPCH</code> table</h1>
 <p>A/P invoice headers. Part of the Purchasing module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 2</a></p>
 <p class="not">Balance due: <code>DocTotal - PaidToDate</code>. Leave out cancellation documents with <code>CANCELED = &#x27;N&#x27;</code>.</p>
 <p>Primary key: <code>DocEntry</code></p>
 <h2>Fields</h2>
@@ -472,6 +473,8 @@
 <tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Purchase%20order%20goods%20receipt%20and%20invoice%20differences">Purchase order, goods receipt and invoice differences</a></li><li><a href="../?g=sorgular&amp;q=VAT%20check">VAT check</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="PCH1.html"><code>PCH1</code></a>, <a href="PCH2.html"><code>PCH2</code></a>, <a href="PCH3.html"><code>PCH3</code></a>, <a href="PCH4.html"><code>PCH4</code></a>, <a href="PCH5.html"><code>PCH5</code></a>, <a href="PCH6.html"><code>PCH6</code></a>, <a href="PCH7.html"><code>PCH7</code></a>, <a href="PCH8.html"><code>PCH8</code></a>, <a href="PCH9.html"><code>PCH9</code></a>, <a href="PCH10.html"><code>PCH10</code></a>, <a href="PCH11.html"><code>PCH11</code></a>, <a href="PCH12.html"><code>PCH12</code></a>, <a href="PCH19.html"><code>PCH19</code></a>, <a href="PCH21.html"><code>PCH21</code></a>, <a href="PCH13.html"><code>PCH13</code></a>, <a href="PCH15.html"><code>PCH15</code></a>, <a href="PCH25.html"><code>PCH25</code></a>, <a href="VPM2.html"><code>VPM2</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#opch">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

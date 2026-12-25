@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m4">Inventory and Warehouses</a></nav>
 <h1><code>OINM</code> table</h1>
 <p>Inventory transactions view (stock ledger). Part of the Inventory and Warehouses module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 3</a></p>
 <p class="not">In newer versions this is a view, not a table; it is built from <code>OIVL</code>, <code>OILM</code> and related tables. It is the easiest source for reports.</p>
 <p class="not">There is no cancellation field. The cancellation document writes a new transaction in the opposite direction, so the total comes out right.</p>
 <p>Primary key: <code>TransNum, Instance</code></p>
@@ -50,6 +51,8 @@
 <tr><td><code>Warehouse</code></td><td><a href="OWHS.html"><code>OWHS</code></a></td><td>Warehouse = WhsCode</td></tr>
 <tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Slow%20moving%20stock">Slow-moving stock</a></li><li><a href="../?g=sorgular&amp;q=Inventory%20turnover">Inventory turnover</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-hareketsiz-stok.html">SAP Business One: slow-moving stock SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="OIVK.html"><code>OIVK</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/05-stok.md#oinm">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

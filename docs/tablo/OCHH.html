@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m7">Banka, Kasa, Çek ve Senet</a></nav>
 <h1><code>OCHH</code> tablosu</h1>
 <p>Alınan çeklerin kartı (çek portföyü). SAP Business One veritabanında, Banka, Kasa, Çek ve Senet modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 2 hazır sorgu var</a></p>
 <p class="not">Portföydeki çekler: <code>Canceled = &#x27;N&#x27; AND Deposited = &#x27;N&#x27;</code>. Ciro edilenleri ayırmak için <code>Converted</code> alanına da bakın.</p>
 <p>Birincil anahtar: <code>CheckKey</code></p>
 <h2>Alanlar</h2>
@@ -57,6 +58,8 @@
 <tr><td><code>TransNum</code></td><td><a href="OJDT.html"><code>OJDT</code></a></td><td>TransNum = TransId</td></tr>
 <tr><td><code>Project</code></td><td><a href="OPRJ.html"><code>OPRJ</code></a></td><td>Project = PrjCode</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Vadesi%20gelen%20%C3%A7ekler">Vadesi gelen çekler</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/sap-business-one-cek-vadeleri.html">SAP Business One vadesi gelen çekler SQL sorgusu</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="RCT1.html"><code>RCT1</code></a>, <a href="DPS1.html"><code>DPS1</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/08-banka.md#ochh">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
