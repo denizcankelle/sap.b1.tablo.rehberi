@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m19">History (Change Logs)</a></nav>
 <h1><code>ACRD</code> table</h1>
 <p>History of OCRD: business partner master data: customer, vendor and lead records. Part of the History (Change Logs) module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">When a record changes, its previous version is written here. The fields are the same as in <code>OCRD</code>; only the main ones are listed here.</p>
 <p>Primary key: <code>CardCode, LogInstanc *</code></p>
 <h2>Fields</h2>
@@ -40,6 +41,8 @@
 <table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
 <tr><td><code>CardCode</code></td><td><a href="OCRD.html"><code>OCRD</code></a></td><td>CardCode = CardCode</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Business%20partner%20changes">Business partner changes</a></li></ul>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/20-gecmis.md#acrd">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
 <footer>
 <p>* not verified in open sources, - type unknown; check on your own system. The main fields are listed, not all of them. Not official SAP documentation. SAP and SAP Business One are trademarks of SAP SE.</p>

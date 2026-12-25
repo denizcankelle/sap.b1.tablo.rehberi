@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Tablo Rehberi</a> / <a href="../tablolar.html#m2">Satış</a></nav>
 <h1><code>OINV</code> tablosu</h1>
 <p>Müşteri faturası başlıkları. SAP Business One veritabanında, Satış modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 6 hazır sorgu var</a></p>
 <p class="not">Fatura listesi ve ciro için <code>CANCELED = &#x27;N&#x27;</code> filtresi koyun; böylece iptal edilen (Y) ve iptal eden (C) belgeler birlikte dışarıda kalır.</p>
 <p class="not"><code>DocTotal</code> KDV dahildir. KDV hariç satış için <code>INV1.LineTotal</code> toplamından belge indirimini düşün.</p>
 <p class="not">Kalan borç: <code>DocTotal - PaidToDate</code>. Taksitli faturalarda vade ve kalan tutar <code>INV6</code> tablosundadır.</p>
@@ -474,6 +475,8 @@
 <tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Ayl%C4%B1k%20sat%C4%B1%C5%9F">Aylık satış</a></li><li><a href="../?g=sorgular&amp;q=En%20%C3%A7ok%20satan%20kalemler">En çok satan kalemler</a></li><li><a href="../?g=sorgular&amp;q=Sat%C4%B1%C5%9F%20eleman%C4%B1%20baz%C4%B1nda%20sat%C4%B1%C5%9F">Satış elemanı bazında satış</a></li><li><a href="../?g=sorgular&amp;q=%C3%9Cr%C3%BCn%20k%C3%A2rl%C4%B1l%C4%B1%C4%9F%C4%B1">Ürün kârlılığı</a></li><li><a href="../?g=sorgular&amp;q=KDV%20kontrol%C3%BC">KDV kontrolü</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/sap-business-one-satis-faturalari.html">SAP Business One satış faturası ve satırları sorgusu</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="INV1.html"><code>INV1</code></a>, <a href="INV2.html"><code>INV2</code></a>, <a href="INV3.html"><code>INV3</code></a>, <a href="INV4.html"><code>INV4</code></a>, <a href="INV5.html"><code>INV5</code></a>, <a href="INV6.html"><code>INV6</code></a>, <a href="INV7.html"><code>INV7</code></a>, <a href="INV8.html"><code>INV8</code></a>, <a href="INV9.html"><code>INV9</code></a>, <a href="INV10.html"><code>INV10</code></a>, <a href="INV11.html"><code>INV11</code></a>, <a href="INV12.html"><code>INV12</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="INV21.html"><code>INV21</code></a>, <a href="INV13.html"><code>INV13</code></a>, <a href="INV14.html"><code>INV14</code></a>, <a href="INV15.html"><code>INV15</code></a>, <a href="INV25.html"><code>INV25</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="OINS.html"><code>OINS</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/moduller/03-satis.md#oinv">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m3">Purchasing</a></nav>
 <h1><code>OPOR</code> table</h1>
 <p>Purchase order headers. Part of the Purchasing module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 4</a></p>
 <p class="not">Open orders: <code>DocStatus = &#x27;O&#x27;</code> and <code>CANCELED = &#x27;N&#x27;</code>. The quantity not yet received is in <code>OpenQty</code> on the line.</p>
 <p>Primary key: <code>DocEntry</code></p>
 <h2>Fields</h2>
@@ -472,6 +473,8 @@
 <tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20purchase%20orders">Open purchase orders</a></li><li><a href="../?g=sorgular&amp;q=Purchase%20order%20goods%20receipt%20and%20invoice%20differences">Purchase order, goods receipt and invoice differences</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-acik-satinalma-siparisleri.html">SAP Business One: open purchase orders SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="POR1.html"><code>POR1</code></a>, <a href="POR2.html"><code>POR2</code></a>, <a href="POR3.html"><code>POR3</code></a>, <a href="POR4.html"><code>POR4</code></a>, <a href="POR5.html"><code>POR5</code></a>, <a href="POR6.html"><code>POR6</code></a>, <a href="POR7.html"><code>POR7</code></a>, <a href="POR8.html"><code>POR8</code></a>, <a href="POR9.html"><code>POR9</code></a>, <a href="POR10.html"><code>POR10</code></a>, <a href="POR11.html"><code>POR11</code></a>, <a href="POR12.html"><code>POR12</code></a>, <a href="POR19.html"><code>POR19</code></a>, <a href="POR21.html"><code>POR21</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/04-satin-alma.md#opor">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

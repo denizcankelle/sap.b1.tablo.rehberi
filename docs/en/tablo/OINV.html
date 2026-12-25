@@ -17,6 +17,7 @@
 <nav><a href="../">SAP Business One Table Guide</a> / <a href="../tablolar.html#m2">Sales</a></nav>
 <h1><code>OINV</code> table</h1>
 <p>A/R invoice headers. Part of the Sales module in the SAP Business One database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 6</a></p>
 <p class="not">For invoice lists and revenue, use the filter <code>CANCELED = &#x27;N&#x27;</code>; this leaves out both canceled (Y) and cancellation (C) documents.</p>
 <p class="not"><code>DocTotal</code> includes VAT. For sales excluding VAT, subtract the document discount from the total of <code>INV1.LineTotal</code>.</p>
 <p class="not">Balance due: <code>DocTotal - PaidToDate</code>. For invoices with installments, the due date and remaining amount are in <code>INV6</code>.</p>
@@ -474,6 +475,8 @@
 <tr><td><code>AtcEntry</code></td><td><a href="OATC.html"><code>OATC</code></a></td><td>AtcEntry = AbsEntry</td></tr>
 <tr><td><code>UserSign</code></td><td><a href="OUSR.html"><code>OUSR</code></a></td><td>UserSign = USERID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Monthly%20sales">Monthly sales</a></li><li><a href="../?g=sorgular&amp;q=Best%20selling%20items">Best-selling items</a></li><li><a href="../?g=sorgular&amp;q=Sales%20by%20sales%20employee">Sales by sales employee</a></li><li><a href="../?g=sorgular&amp;q=Item%20profitability">Item profitability</a></li><li><a href="../?g=sorgular&amp;q=VAT%20check">VAT check</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-satis-faturalari.html">SAP Business One: sales invoice and lines query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="INV1.html"><code>INV1</code></a>, <a href="INV2.html"><code>INV2</code></a>, <a href="INV3.html"><code>INV3</code></a>, <a href="INV4.html"><code>INV4</code></a>, <a href="INV5.html"><code>INV5</code></a>, <a href="INV6.html"><code>INV6</code></a>, <a href="INV7.html"><code>INV7</code></a>, <a href="INV8.html"><code>INV8</code></a>, <a href="INV9.html"><code>INV9</code></a>, <a href="INV10.html"><code>INV10</code></a>, <a href="INV11.html"><code>INV11</code></a>, <a href="INV12.html"><code>INV12</code></a>, <a href="INV19.html"><code>INV19</code></a>, <a href="INV21.html"><code>INV21</code></a>, <a href="INV13.html"><code>INV13</code></a>, <a href="INV14.html"><code>INV14</code></a>, <a href="INV15.html"><code>INV15</code></a>, <a href="INV25.html"><code>INV25</code></a>, <a href="RCT2.html"><code>RCT2</code></a>, <a href="OINS.html"><code>OINS</code></a></p>
 <p><a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/blob/main/en/modules/03-satis.md#oinv">Open on GitHub</a>, <a href="https://github.com/denizcankelle/sap.b1.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
