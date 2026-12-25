@@ -53,6 +53,8 @@ Satış, satın alma, stok belgeleri ve taslak modüllerinde her belge türünü
 
 Birden çok programda arama ve tablo karşılıkları: [ERP Tablo Rehberi](https://denizcankelle.github.io/erp.tablo.rehberi/). Logo kullanıyorsanız: [Tiger](https://github.com/denizcankelle/tiger.tablo.rehberi), [Netsis](https://github.com/denizcankelle/netsis.tablo.rehberi).
 
+Claude gibi yapay zekâ araçları tablo ve alan adlarını doğrudan bu rehberden okuyabilir: [yapay zekâ bağlantısı (MCP)](https://github.com/denizcankelle/erp.tablo.rehberi/blob/main/mcp/README.md)
+
 ## Okuma notları
 
 - Ana tablolarda (`OCRD`, `OITM`, `OITW`, `OINV`, `INV1`, `ORDR`, `ODLN`, `ORIN`, `OPOR`, `OPDN`, `OPCH` ve satırları, `OJDT`, `JDT1`, `OACT`, `ORCT`, `OVPM`, `OWOR`, `WOR1`, `OWHS`, `OITB`, `OCPR`, `CRD1`) anlamı kaynaklarda bulunan bütün alanlar yazıldı (7307 alandan 6940 tanesi). Diğer tablolarda anahtarlar ve öne çıkan alanlar vardır.
