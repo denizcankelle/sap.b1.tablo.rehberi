@@ -5883,5 +5883,8 @@
 "Şubeler (iş yerleri)": "Branches (places of business)",
 "Şubenin vergi kayıt numarası": "Tax registration number of the branch",
 "Şubenin vergi numarası": "Tax number of the branch",
-"Şubesinin kayıtlarına yetki": "Authorization to records of the branch"
+"Şubesinin kayıtlarına yetki": "Authorization to records of the branch",
+"Toptan satış vergisi": "Wholesale tax",
+"Perakende satış vergisi": "Retail tax",
+"Gerçekleşti mi?": "Fulfilled?"
 }

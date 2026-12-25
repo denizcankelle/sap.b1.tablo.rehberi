@@ -2,6 +2,11 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.3.1 (2026-12-25)
+
+- Tipiyle çelişen 3 alan açıklaması düzeltildi
+- İlişki şemaları artık sitede de var: her bağlantının alanı ve tablonun açıklamasıyla
+
 ## 1.3.0 (2026-12-23)
 
 - 4 yeni rapor (SQL Server ve HANA): kârlılık, stok devir hızı, satınalma performansı, KDV kontrolü

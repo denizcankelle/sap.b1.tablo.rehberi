@@ -477,7 +477,7 @@ Blanket agreements
 | `ListNum` | smallint |  | Price list number |
 | `PayMethod` | nvarchar | 15 | Payment method |
 | `BPCurr` | nvarchar | 3 | Currency |
-| `Fulfilled` | char | 1 | Fulfillment rate |
+| `Fulfilled` | char | 1 | Fulfilled? |
 | `Project` | nvarchar | 20 | Project code |
 | `Cancelled` | char | 1 | Canceled? (Y: Yes, N: No) |
 | `AtchEntry` | int |  | Record number of the attachments |

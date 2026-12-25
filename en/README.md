@@ -45,7 +45,7 @@ In the sales, purchasing, inventory document and draft modules, the child tables
 - [Quick start, object types (`ObjType`) and code lists](guide/tables.md)
 - [Ready-made reports](reports/README.md): aging, business partner balances, trial balance, stock, open orders, monthly sales, best-selling items, slow-moving stock, cash and bank, checks, purchasing differences, master data changes, pending approvals, expiration dates, production orders, sales by sales employee, profitability, inventory turnover, purchasing performance, VAT check. Each report is written separately for SQL Server and HANA.
 - How to: [SAP Business One: business partner balance query](https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-cari-bakiye.html), [SAP Business One: sales invoice and lines query](https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/sap-business-one-satis-faturalari.html)
-- [Table relationships](guide/relations.md)
+- [Table relationships](guide/relations.md) ([view on the site](https://denizcankelle.github.io/erp.tablo.rehberi/en/sema/sap-business-one.html))
 - [Common mistakes](guide/common-mistakes.md): canceled documents, `DocEntry` and `DocNum`, down payment invoices, double quotes in HANA
 - [Information specific to Türkiye](guide/turkey.md)
 - [Checking against your own system](../dogrulama/README.md) (in Turkish)
