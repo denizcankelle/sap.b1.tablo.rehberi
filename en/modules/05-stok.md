@@ -201,8 +201,8 @@ Item master data: material, service and fixed asset records
 | `CustomPer` | numeric | 19,6 | Customs rate (%) |
 | `Canceled` | char | 1 | Canceled? (Y: Yes, N: No) |
 | `MnufctTime` | int |  | Production time (days) |
-| `WholSlsTax` | char | 1 | Wholesale tax rate (%) |
-| `RetilrTax` | char | 1 | Retail tax rate (%) |
+| `WholSlsTax` | char | 1 | Wholesale tax |
+| `RetilrTax` | char | 1 | Retail tax |
 | `SpcialDisc` | numeric | 19,6 | Special discount (%) |
 | `DscountCod` | smallint |  | Discount code |
 | `TrackSales` | char | 1 | Sales tracked? |

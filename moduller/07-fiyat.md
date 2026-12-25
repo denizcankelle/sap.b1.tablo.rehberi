@@ -477,7 +477,7 @@ Kampanya türleri
 | `ListNum` | smallint |  | Fiyat listesi numarası |
 | `PayMethod` | nvarchar | 15 | Ödeme yöntemi |
 | `BPCurr` | nvarchar | 3 | Para birimi |
-| `Fulfilled` | char | 1 | Gerçekleşme oranı |
+| `Fulfilled` | char | 1 | Gerçekleşti mi? |
 | `Project` | nvarchar | 20 | Proje kodu |
 | `Cancelled` | char | 1 | İptal edildi mi (Y: Evet, N: Hayır) |
 | `AtchEntry` | int |  | Ek dosyaların kayıt numarası |

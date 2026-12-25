@@ -201,8 +201,8 @@ Kalem (stok) ana verileri: malzeme, hizmet ve duran varlık kartları
 | `CustomPer` | numeric | 19,6 | Gümrük oranı (%) |
 | `Canceled` | char | 1 | İptal edildi mi (Y: Evet, N: Hayır) |
 | `MnufctTime` | int |  | Üretim süresi (gün) |
-| `WholSlsTax` | char | 1 | Toptan satış vergi oranı (%) |
-| `RetilrTax` | char | 1 | Perakende satış vergi oranı (%) |
+| `WholSlsTax` | char | 1 | Toptan satış vergisi |
+| `RetilrTax` | char | 1 | Perakende satış vergisi |
 | `SpcialDisc` | numeric | 19,6 | Özel indirim (%) |
 | `DscountCod` | smallint |  | İndirim kodu |
 | `TrackSales` | char | 1 | Satışı izleniyor mu |

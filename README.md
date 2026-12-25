@@ -45,7 +45,7 @@ Satış, satın alma, stok belgeleri ve taslak modüllerinde her belge türünü
 - [Hızlı başlangıç, nesne türleri (`ObjType`) ve kod listeleri](b1/tablolar.md)
 - [Hazır raporlar](b1/raporlar/README.md): yaşlandırma, cari bakiyeleri, mizan, stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stoklar, kasa ve banka, çekler, satın alma farkları, kart değişiklikleri, onay bekleyenler, son kullanma tarihi, üretim emirleri, satış elemanı satışları, kârlılık, stok devir hızı, satınalma performansı, KDV kontrolü. Her rapor SQL Server ve HANA için ayrı yazıldı.
 - Nasıl yapılır? [SAP Business One cari bakiye sorgusu](https://denizcankelle.github.io/erp.tablo.rehberi/nasil/sap-business-one-cari-bakiye.html), [SAP Business One satış faturası ve satırları sorgusu](https://denizcankelle.github.io/erp.tablo.rehberi/nasil/sap-business-one-satis-faturalari.html)
-- [Tablo ilişki şeması](b1/iliski-semasi.md)
+- [Tablo ilişki şeması](b1/iliski-semasi.md) ([sitede görün](https://denizcankelle.github.io/erp.tablo.rehberi/sema/sap-business-one.html))
 - [Sık yapılan hatalar](b1/sik-yapilan-hatalar.md): iptal belgeleri, `DocEntry` ve `DocNum`, avans faturası, HANA'da çift tırnak
 - [Türkiye'ye özel bilgiler](b1/turkiye.md)
 - [Kendi sisteminizle doğrulama](dogrulama/README.md)
